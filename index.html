@@ -271,6 +271,24 @@ section.guide{padding:42px 0}
 @media(max-width:960px){.monitor{top:90px}}
 @media(max-width:760px){html{scroll-padding-top:65px}.stage{top:62px}.monitor{top:auto}.switch7{margin:18px auto 14px;font-size:15px}.guide .offers{gap:10px}.guide .offers a{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px}.guide .offers a span:last-child{display:none}.guide .offers a strong{font-size:22px}.guide .offers a .tag{font-size:16px}.guide .lead{font-size:15px}.hero .wrap{padding-top:25px}.hero p{font-size:15px}.more7 summary{font-size:16px}.hero .actions{margin-top:14px}}
 @media(max-height:560px){.stage{top:auto}}
+
+#styleHead{font-weight:700;font-size:16px}
+.refs8{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
+.refs8 button{padding:2px;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;line-height:1.4;font-weight:700;border-radius:13px;color:#334b48}
+.refs8 .artThumb{display:block;width:100%;aspect-ratio:9/16;border-radius:11px;background:#f9edd5 url('assets/styles.webp') var(--pos) 48% / 505% auto no-repeat;box-shadow:inset 0 0 0 1px #203d3825}
+.refs8 [aria-pressed=true] .artThumb{outline:3px solid #06605a;outline-offset:1px}
+.refs8 [aria-pressed=true]::before{content:'✓';position:absolute;right:5px;top:6px;width:22px;height:22px;border-radius:50%;background:#055851;color:white;font:bold 16px/22px Arial}
+.refs8 [aria-pressed=true]{color:#005b51}
+.refLabel{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;justify-content:space-between;margin-bottom:15px;border-bottom:1px solid #e2e8e4;padding-bottom:10px;font-size:15px}
+.refLabel span{font-size:12px;color:#63665d}
+#artView{border:none;background:#fffaf0;color:#073b3d;padding:12px 18px 18px;width:min(94vw,390px);max-height:94svh;border-radius:22px;text-align:center}
+#artView::backdrop{background:#031e22db}
+.head8{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.head8 button{font-size:23px;min-width:42px;min-height:42px}
+#save8{font-size:16px;color:#88421d;text-decoration:underline}
+#art8{display:block;margin:4px auto;max-height:59svh;height:auto;max-width:100%;border-radius:14px}
+#apply8{width:100%;justify-content:center;padding:10px}
+@media(max-width:420px){.refs8{gap:4px}.refs8 button{font-size:12px}.refLabel b{font-size:14px}.refLabel span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -336,15 +354,21 @@ section.guide{padding:42px 0}
 <div class="wrap">
 <div class="lab">
 <form id="maker">
-<div class="formTop"><label for="scriptText">١ · اكتب محتواك</label><button type="button" id="example5">مثال جاهز</button></div>
+<div id="artSelect">
+<div class="formTop"><span id="styleHead">١ · اختر أسلوب الإنتاج</span><button type="button" id="expandArt">كبّر المثال</button></div>
+<div class="refs8" role="group" aria-labelledby="styleHead"></div>
+<select hidden id="art5" aria-label="أسلوب الإنتاج"></select>
+<div class="refLabel" aria-live="polite"><b id="selected8"></b><span>نماذج مولّدة بالذكاء الاصطناعي</span></div>
+</div>
+<div class="formTop"><label for="scriptText">٢ · اكتب محتواك</label><button type="button" id="example5">مثال جاهز</button></div>
 <select id="kind6" aria-label="نوع المحتوى"><option value="script">نص يظهر على الشاشة</option><option value="quran">تلاوة قرآنية</option><option value="idea">فكرة أريد تحويلها لمشاهد</option></select>
 <div class="help6">كل سطر مشهد.</div>
 <textarea id="scriptText" dir="auto" rows="4" maxlength="3200" placeholder="مع كل موجةٍ بداية&#10;ومع كل فجرٍ أمل"></textarea>
 <div class="formTop"><button type="button" id="loadScene">استخدم مشهدي</button><span id="count5"></span></div>
 <details class="hint6"><summary>توقيت ووصف اختياري</summary><p>اكتب الثواني قبل كل سطر، وأضف توجيهك بعد العلامة | إن رغبت.</p><bdi dir="ltr">0–3.5</bdi> تشرق الشمس | لقطة من خلف الجبل<br><bdi dir="ltr">3.5–7</bdi> تحلّق الطيور</details>
-<div class="pair"><label>٢ · اختر الأداة<select id="model" dir="ltr"><option>ChatGPT</option><option>Claude</option><option>Muse</option></select></label>
+<div class="pair"><label>٣ · اختر الأداة<select id="model" dir="ltr"><option>ChatGPT</option><option>Claude</option><option>Muse</option></select></label>
 <label>المدة بالثواني<input id="seconds" type="number" min="0.1" max="300" step="any" value="15" required></label></div>
-<div id="timingHint" class="help6"></div><label>٣ · أسلوب الإنتاج<select id="art5"></select></label>
+<div id="timingHint" class="help6"></div>
 <details id="advanced6"><summary>المقاس والحركة والهوية</summary><div class="pair"><label>المقاس<select id="format5"><option>ريل عمودي 1080x1920</option><option>يوتيوب أفقي 1920x1080</option><option>منشور مربع 1080x1080</option></select></label>
 <label>الحركة<select id="pace5"><option>انسيابية</option><option>سريعة</option><option>هادئة</option></select></label></div>
 <label>الجمهور والهدف والتفاصيل <small>اختياري</small><textarea id="extra5" maxlength="700" rows="2" placeholder="مثلاً، إعلان دليل للمبتدئين، اختم بعبارة «علّق بكلمة دليل»"></textarea></label>
@@ -398,6 +422,12 @@ section.guide{padding:42px 0}
 <span><a href="https://www.instagram.com/nooralawwaleen/">إنستغرام ↗</a> · <a href="https://ko-fi.com/nooralawwaleen/shop">المكتبة المجانية ↗</a> · <a href="https://athar-phi-lake.vercel.app">أَثَر ↗</a></span>
 <a href="#home">العودة للأعلى ↑</a>
 </div></footer>
+<dialog id="artView" aria-labelledby="artTitle">
+<div class="head8"><b id="artTitle"></b><button id="close8" aria-label="إغلاق">×</button></div>
+<canvas id="art8" role="img" aria-label="مثال مولّد لسفينة عند الغروب"></canvas>
+<div class="head8"><button id="prev8" aria-label="الأسلوب السابق">→</button><button id="save8">تحميل المرجع</button><button id="next8" aria-label="الأسلوب التالي">←</button></div>
+<button class="btn" id="apply8">استخدم هذا الأسلوب</button>
+</dialog>
 <dialog id="recordBox" aria-labelledby="recordTitle"><h3 id="recordTitle">جاري تجهيز الفيديو</h3><progress id="meter" max="1" value="0"></progress><p id="recordNote"></p><div><a class="btn" id="downloadClip" hidden>تنزيل الفيديو</a><button id="cancelClip">إلغاء</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -951,6 +981,49 @@ const techniques=[
  ['HAND-DRAWN WHITEBOARD','Use warm ivory paper and expressive navy pen strokes with a single amber marker. Simplify each idea into an original recognizable drawing. Reveal the outer contour, inner construction marks, explanatory details and the single important highlight in that order.','Drive a visible pen nib along the exact arc length of each stroke. Lift it between disconnected paths. Show earlier strokes while the new idea builds. Never reveal a finished illustration through a rectangular wipe.'],
  ['CINEMATIC 3D','Construct real volumetric meshes with purposeful bevels and believable proportions. Use a perspective camera, matte textured materials, a soft area key, warm edge light, ambient occlusion and grounded contact shadows. Maintain consistent world units and near/far clipping.','Use a restrained 35–50 mm equivalent lens. Ease through one short dolly or orbit. Preserve depth ordering, contact points and inertia. Render geometry at each frame instead of deforming a flat image.']
 ];
+const artRules=[
+ ['Tactile cut-paper relief. Use visible cardstock edges, directional fibre and tiny variations in cut depth. No glossy plastic or flat icon shapes.','Separate the subject from its background with a narrow raised edge and a cast shadow that tracks the key light.','Move one near paper silhouette across the frame to reveal a second layer of action.','Settle the layered pieces with a subtle overlap. Preserve their thickness through the cut.'],
+ ['Graphic vector animation. Use clean silhouettes, a saturated accent and precise negative space. Keep surfaces flat and edges crisp.','Assemble the main silhouette from two or three precisely timed masks.','Animate the verb first. Let a secondary graphic trace its trajectory, then resolve into a stable composition.','Match the outgoing geometry to an incoming contour and settle the type on the grid.'],
+ ['Watercolor storybook. Use transparent pigments, soft atmospheric separation, fine pen accents and irregular pools of color.','Block in a pale distant wash, then bring the subject into focus through textured contour work.','Anchor the pigment grain to the illustration as the breeze moves a small foreground detail.','Resolve the composition as a painted spread. Hold the focal detail while the background recedes.'],
+ ['Whiteboard illustration. Use dark expressive outlines, a white drawing surface and just one golden marker accent. Preserve open areas.','Draw the main contour in a continuous, physically plausible pen stroke.','Build the action with short ink strokes and sparse directional hatching, in reading order.','Finish the key detail with one marker stroke and lift the pen clear of the caption.'],
+ ['Cinematic 3D realism. Use lifelike surfaces, controlled reflections and atmospheric light. No miniature podiums or toy proportions.','Establish depth with a near foreground edge, a grounded subject and a distant horizon.','Track the movement with restrained perspective change and physically motivated highlights.','Settle the camera on the focal plane and let secondary motion decay naturally.']
+];
+const refImage=new Image(),refDialog=$('#artView');
+let browse8=0;
+function pick8(i,refresh=true){
+ $('#art5').selectedIndex=i;
+ $$('.refs8 button').forEach((el,n)=>el.setAttribute('aria-pressed',String(i===n)));
+ $('#selected8').textContent=looks[i][1];
+ if(refresh){
+  if(dirty){$('#notice5').textContent='اضغط توليد لتطبيق الأسلوب على نسخة جديدة.';return}
+  generate5()
+ }
+}
+looks.forEach(([label,name],i)=>{
+ const b=document.createElement('button'),thumb=document.createElement('span');
+ b.type='button';b.setAttribute('aria-label',name);b.title=name;
+ thumb.className='artThumb';thumb.style.setProperty('--pos',(.12+24.94*i)+'%');
+ b.append(thumb,label);b.onclick=()=>pick8(i);$('.refs8').append(b)
+});
+function showRef(i){
+ browse8=(i+5)%5;$('#artTitle').textContent=looks[browse8][1];
+ if(!refImage.naturalWidth)return;
+ const canvas=$('#art8'),w=refImage.naturalWidth/5;canvas.width=Math.floor(w)-5;canvas.height=refImage.naturalHeight;
+ canvas.getContext('2d').drawImage(refImage,Math.round(w*browse8)+2,0,canvas.width,canvas.height,0,0,canvas.width,canvas.height);
+}
+refImage.onload=()=>{showRef(browse8);$('#expandArt').disabled=false};
+refImage.onerror=()=>{$('#expandArt').hidden=true;$$('.artThumb').forEach(x=>x.hidden=true)};
+$('#expandArt').disabled=true;refImage.src='assets/styles.webp';
+$('#expandArt').onclick=()=>{showRef($('#art5').selectedIndex);refDialog.showModal()};
+$('#close8').onclick=()=>refDialog.close();
+$('#prev8').onclick=()=>showRef(browse8-1);
+$('#next8').onclick=()=>showRef(browse8+1);
+$('#apply8').onclick=()=>{pick8(browse8);refDialog.close()};
+$('#save8').onclick=()=>{
+ const a=document.createElement('a');a.download='Noor-'+techniques[browse8][0].replaceAll(' ','-')+'.png';a.href=$('#art8').toDataURL('image/png');a.click()
+};
+pick8(0,false);
+
 const motifs={
  sea:['Open at wave height as a crest parts to expose the bow.','Wind fills the sail from the mast outward. The hull rises, rolls slightly, then drops with a trailing wake.','Track the reflection on the water into the horizon.'],
  seed:['Start in macro on a fissure opening in damp soil.','A shoot flexes through the crack. Two folded leaves unfurl at different speeds while grains of soil fall away.','Follow the leading leaf upward and hold its rim in the light.'],
@@ -1011,7 +1084,7 @@ function direct(r,i,n,s,prev){
  const framing=i===0?'Start with the subject already visible in frame one':i===n-1?'Resolve the sequence with a composed final shot':lenses[(i+s)%lenses.length];
  const action=r.note?'Stage the specified action with a clear cause, physical response and readable outcome.':beats[1];
  const exit=r.note?'Settle on the result of the directed action.':beats[2];
- return [title,label+' — «'+r.text+'»',framing+'.',span<1.5?'Single continuous beat — '+lead+' '+action:'At '+sec(r.start)+' s — '+lead+'\nAt '+sec(a)+' s — '+action+'\nAt '+sec(b)+' s — '+exit,i===n-1?'Finish cleanly at '+sec(r.end)+' s with a fully rendered frame.':'Carry screen direction through the cut at '+sec(r.end)+' s.'].join('\n')
+ return [title,label+' — «'+r.text+'»',framing+'.',artRules[s][1+i%3],span<1.5?'Single continuous beat — '+lead+' '+action:'At '+sec(r.start)+' s — '+lead+'\nAt '+sec(a)+' s — '+action+'\nAt '+sec(b)+' s — '+exit,i===n-1?'Finish cleanly at '+sec(r.end)+' s with a fully rendered frame.':'Carry screen direction through the cut at '+sec(r.end)+' s.'].join('\n')
 }
 function generate5(){
  updateCount();const list=parseShots(),d=+$('#seconds').value,model=$('#model').value,s=$('#art5').selectedIndex,extra=$('#extra5').value.trim(),timed=list.some(x=>x.start!==null);
@@ -1028,7 +1101,8 @@ function generate5(){
  '01   ROLE AND DELIVERABLE\n'+(muse?'Act as a short-film editor and timing supervisor. Inspect the attached material before editing. If only audio is available, return an exact timestamped transcript and a visual production brief per phrase for ChatGPT or Claude. If visuals are supplied, assemble a review cut. Never claim to have rendered media you cannot access.':'Act as a senior animation director, art director, Arabic typographer and creative front-end engineer. Build the finished animation in one self-contained HTML file. Include CSS, JS, original artwork and embedded fonts. Deliver working code, not a storyboard alone.'),
  '02   STORY AND VIEWER EXPERIENCE\n'+(idea?'Treat the quoted lines as concepts. Turn each one into a distinct visual event. Do not print the creative brief as a caption.':'Preserve every supplied phrase, spelling, punctuation and diacritic exactly. Keep captions in their original language. Do not display camera notes.')+' Establish a visual question in the first frame, reveal its cause through motion and resolve it in the last shot. When a cue is figurative, choose one grounded metaphor and carry it through the sequence.\n'+(extra?'Creator notes in the original language — «'+extra+'»':''),
  quran?'QURAN RECITATION REQUIREMENTS\nUse only the supplied Arabic verse text verbatim, including every diacritic and pause mark. Never reconstruct missing words. Do not invent translations, verse numbers, commentary or sources. If a translation or reference has been explicitly supplied, reproduce it exactly in a separate line. Use respectful natural scenery and restrained movement. Never depict Allah. Never personify the unseen. Use a light without human form for prophets if the narrative calls for it. Keep sacred text out of decorative masks, distortion and particle effects. Check each phrase against the recitation before calling the timing final.':'',
- '03   ART DIRECTION\n'+material+'\n'+motion+'\n'+(noor?'Use the Noor visual identity. Favor midnight navy #071D36, luminous gold #FFD76A and warm ivory #FFF4D9. For ink work, keep the background ivory. No lanterns, music, faces, or depictions of prophets or companions. Do not invent verses, religious sources or translations. Represent a prophet, if relevant, only with soft light without a body or outline.':'Select a coherent palette with a single focal accent. Keep wardrobe, scale, light source and object construction consistent across cuts.'),
+ '03   ART DIRECTION  /  '+name+'\n'+artRules[s][0]+'\n'+material+'\n'+motion+'\n'+(noor?'Use the Noor visual identity. Favor midnight navy #071D36, luminous gold #FFD76A and warm ivory #FFF4D9. For ink work, keep the background ivory. No lanterns, music, faces, or depictions of prophets or companions. Do not invent verses, religious sources or translations. Represent a prophet, if relevant, only with soft light without a body or outline.':'Select a coherent palette with a single focal accent. Keep wardrobe, scale, light source and object construction consistent across cuts.'),
+ 'If a style reference is attached, use its materials, lighting and visual language. Keep the subject and setting from the script. Do not introduce boats, waves or sunsets unless requested.',
  '04   CAMERA AND MOTION\n'+['Use continuous ease-in and ease-out, smooth tracking and stable horizons. Match motion vectors across cuts.','Lead with action. Stagger entrances by a few frames and cut on a meaningful gesture. Avoid repeated crash zooms, flashing or shake.','Use long, steady moves and soft changes of focus. Keep subtle secondary movement alive during holds.'][$('#pace5').selectedIndex]+' Use one dominant action per beat. Respect gravity, weight, overlap and natural follow-through. Keep the subject fully readable under captions.',
  imported?'05   STUDIO SETTINGS\n'+imported.info:'05   COMPOSITION\nCompose for '+(h>w?'a full-bleed vertical phone screen. Keep the right-side interaction rail and lower 18% clear of important details.':h===w?'a square feed. Keep the action inside a centered square with generous edge clearance.':'a widescreen frame. Balance opposing thirds and protect the centre from distracting detail.')+' No borders, mock phones or branding unless specified.',
  '06   SHOT LIST  /  '+(timed?'CREATOR TIME CODES':'ESTIMATED FROM WORD COUNTS')+'\nUse absolute seconds. '+(timed?'Honor the exact intervals. Keep the environment moving in gaps without showing the next line early.':'Check suggested cuts against the actual recording before final synchronization.')+' Source meaning and explicit scene notes override any suggested imagery.\n\n'+list.map((r,i)=>direct(r,i,list.length,s,list[i-1])).join('\n\n'),
@@ -1044,14 +1118,14 @@ function example5(){$('#noor5').disabled=false;
  imported=null;$('#kind6').value='script';$('#seconds').value=15;$('#scriptText').value='تسقط بذرة صغيرة في التربة\nتهطل الأمطار فتشقّ طريقها إلى الضوء\nوتكبر يومًا بعد يوم حتى تصبح شجرة';$('#extra5').value='';generate5()
 }
 function load5(){$('#noor5').disabled=false;
- $('#art5').selectedIndex=style;$('#seconds').value=state.dur;$('#format5').selectedIndex=0;
+ pick8(style,false);$('#seconds').value=state.dur;$('#format5').selectedIndex=0;
  $('#kind6').value=state.caption.trim()?'script':'idea';$('#scriptText').value=state.caption.trim()||motifs[state.scene][1];$('#extra5').value='';
  imported={scene:state.scene,info:'Rebuild the '+({sea:'sailing ship',baghdad:'Baghdad riverfront',seed:'germinating seed',duha:'sunrise over hills'})[state.scene]+' with the selected visual technique. Color grade — '+toneEN[$('#tone').selectedIndex]+'. Caption color '+state.color+' with a dark edge.'+(state.handle.trim()?' Place the signature «'+state.handle.trim()+'» just above the lower safe area.':'')+(buffer?' Original audio selection — '+offset().toFixed(2)+' to '+(offset()+state.dur).toFixed(2)+' s. Map the selection start to timeline zero.':'')};
  generate5();
 }
 $('#example5').onclick=example5;$('#loadScene').onclick=load5;$('#useScene').onclick=load5;
 $('#scriptText').onfocus=()=>{if($('#scriptText').value==='تسقط بذرة صغيرة في التربة\nتهطل الأمطار فتشقّ طريقها إلى الضوء\nوتكبر يومًا بعد يوم حتى تصبح شجرة')$('#scriptText').select()};
-$('#maker').oninput=e=>{
+$('#maker').oninput=e=>{if(e.target.id==='art5')pick8(e.target.selectedIndex,false);
  if(e.target.id==='kind6'){
  const q=e.target.value==='quran';$('#noor5').disabled=q;if(q)$('#noor5').checked=true;
  if(q&&$('#scriptText').value.startsWith('تسقط بذرة صغيرة'))$('#scriptText').value='';
