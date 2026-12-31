@@ -220,12 +220,37 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 }
 @media(max-height:560px){.stage{position:relative;top:auto}.buyBar{display:none}}
 #tone,#model{line-height:1.65;min-height:46px;padding-block:3px}
+.styles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.styles button{padding:4px;border-radius:12px;font-size:14px;font-weight:bold;border:2px solid transparent;line-height:1.4}
+.styles button[aria-pressed=true]{background:#fff0c9;border-color:#a86020}
+.styles canvas{width:100%;aspect-ratio:4/5;display:block;border-radius:8px;margin-bottom:5px}
+.styleLabel{font-size:15px;color:#37605c;min-height:52px;margin:8px 0 10px}
+#prompts{background:#f6efdc}
+.lab{display:grid;grid-template-columns:1fr 1fr;max-width:1060px;margin:36px auto 0;box-shadow:0 18px 60px #4b2f1414;border-radius:26px;overflow:hidden;background:white}
+.lab>*{min-width:0;padding:clamp(18px,3vw,36px)}
+.lab label{display:block;font-size:16px;font-weight:700}
+.lab :is(textarea,select,input:not([type=checkbox])){display:block;width:100%;border-radius:11px;border:1px solid #d9dccc;background:#fffcf6;color:#063b3e;font:500 16px/1.65 Tajawal,Arial,sans-serif;padding:10px;resize:vertical;margin-top:5px}
+.lab :is(select,input:not([type=checkbox])){height:48px}
+.lab .formTop,.lab .controls5{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.formTop button{color:#975019;font-size:14px;font-weight:700;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+#count5,.lab small{font-size:13px;color:#526764}
+#maker>label,.pair{margin-top:15px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lab .check5{display:flex;align-items:center;gap:9px;font-size:14px}.check5 input{accent-color:#0b5359;width:18px;height:18px;flex-shrink:0}
+#make5{justify-content:center;width:100%;margin-top:18px}
+.result5{background:linear-gradient(145deg,#0c4848,#041d26);color:white;display:flex;flex-direction:column;gap:12px}
+#tag5{font-size:15px;color:#ffda90}
+#tip5,#notice5{color:#c7e8dc;font-size:15px}
+#output5{background:#031e25b0;border:1px solid #ffffff38;color:#fffaea;padding:17px;flex:auto;line-height:1.85}
+#txt5{font-size:16px;color:#ffe0a1}#err5{color:#a33119;font-size:15px}
+#notice5{min-height:26px}.lab :focus-visible{outline:3px solid #d89336;outline-offset:1px}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.lab .btn{font-size:16px;padding:12px 18px}#output5{height:45svh;flex:none}.styles{gap:2px}.styles button{font-size:12px;padding:2px}.styles canvas{margin-bottom:3px}.styleLabel{font-size:14px}.lab select{padding-inline:4px!important}.pair{gap:8px}}
+@media(max-width:375px){.pair{grid-template-columns:1fr}.styles button{font-size:11px}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>استوديو نور</a>
-<nav><a href="#scenes">المشاهد</a><a href="#how">طريقة العمل</a><a href="#try">التجربة</a><a href="#guide">الدليل</a><a href="#faq">الأسئلة</a></nav>
+<nav><a href="#scenes">المشاهد</a><a href="#how">الطريقة</a><a href="#try">الاستوديو</a><a href="#prompts">مولّد البرومبتات</a><a href="#guide">الدليل</a><a href="#faq">الأسئلة</a></nav>
 <a class="btn gold" href="#guide">احصل على الدليل</a>
 </div></header>
 <main id="home">
@@ -235,7 +260,7 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 <div class="eyebrow">من صُنّاع نور الأولين</div>
 <h1>خذ مقطعًا صوتيًا،<br><em>واصنع منه ريلًا</em></h1>
 <p>اختر صوتًا من جوالك، اكتب عبارتك وشاهدها تتحرّك. جرّب التصدير مجانًا، وتعلّم في الدليل كيف تبني مشاهدك من الصفر.</p>
-<div class="actions"><a class="btn" href="#try"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg>جرّب مشهدك مجانًا</a><a class="textlink" href="#guide">تصفّح الدليل ↓</a></div>
+<div class="actions"><a class="btn" href="#try"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg>جرّب مشهدك مجانًا</a><a class="textlink" href="#prompts">مولّد البرومبتات ↓</a></div>
 </div></div>
 <button id="motion" aria-label="إيقاف حركة الغلاف">Ⅱ</button></section>
 <div class="tools"><div class="wrap"><span>الأدوات اللي نستخدمها</span><b>ChatGPT</b><i>✦</i><b>Claude</b><i>✦</i><b>Muse <small>from Meta</small></b></div></div>
@@ -269,11 +294,12 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 <div class="example"><button class="textlink" id="copyStep">انسخ الأمر</button><button id="nextStep">الخطوة التالية ←</button></div></div></div></section>
 <section class="pad studio" id="try"><div class="wrap">
 <div class="intro"><div class="eyebrow">تجربة مباشرة</div>
-<h2>كيف تبدو عبارتك في مشهد؟</h2>
-<p>اختر مشهدًا، أضف صوتًا تملك حق استخدامه، واضبط بداية المقطع. جرّب حتى ١٠ ثوانٍ من غير تسجيل.</p></div>
+<h2>فكرة واحدة بخمسة أساليب</h2>
+<p>بدّل أسلوب الإنتاج وشاهد الفرق. اختر مشهدًا وأضف صوتًا تملك حق استخدامه. جرّب حتى ١٠ ثوانٍ من غير تسجيل.</p></div>
 <div class="workspace">
 <div class="editor">
-<div class="sound">
+<div class="styles" role="group" aria-label="أسلوب الإنتاج"></div>
+<div class="styleLabel" aria-live="polite"></div><div class="sound">
 <input id="audioFile" type="file" accept="audio/*,.m4a,.wav,.mp3,.aac,.ogg" hidden>
 <div class="soundRow"><button id="pick" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-9v6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>أضف صوتًا</span></button><button id="drop" hidden>إزالة</button></div>
 <div id="audioNote" role="status">اختياري · يبقى الملف على جهازك</div>
@@ -300,8 +326,8 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 </div></div>
 <div class="line"><label for="length" style="margin:0">مدة الحركة</label><output id="duration" dir="ltr">6 s</output></div>
 <input type="range" id="length" min="3" max="10" value="6" dir="ltr">
-<div class="line"><label for="model">الأمر المناسب لـ</label><select id="model" dir="ltr"><option>ChatGPT</option><option>Claude</option><option>Muse</option></select></div>
-<div class="actions"><button class="btn" id="exportClip">تصدير فيديو</button><button class="textlink" id="brief">انسخ وصف المشهد</button><button class="textlink" id="save">حفظ PNG</button><button class="textlink" id="reset">إعادة ضبط</button></div>
+
+<div class="actions"><button class="btn" id="exportClip">تصدير فيديو</button><a href="#prompts" class="textlink" id="useScene">حوّله لبرومبت ↓</a><button class="textlink" id="save">حفظ PNG</button><button class="textlink" id="reset">إعادة ضبط</button></div>
 <p id="feedback" role="status"></p><small>الفيديو عمودي بدقة 540×960، بصيغة يحددها متصفحك. أضف ملفًا لتضمين صوته أو صدّر المشهد صامتًا.</small>
 </div>
 <div class="stage"><div class="monitor">
@@ -312,6 +338,33 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 </div>
 </div></section>
 
+<section id="prompts" class="pad">
+<div class="wrap">
+<div class="intro"><div class="eyebrow">أداة مجانية من نور الأولين</div>
+<h2>مولّد البرومبتات الاحترافية</h2>
+<p>اكتب فكرتك أو قسّم النص إلى أسطر. كل سطر يصبح مشهدًا بتوقيت مقترح. يتكوّن البرومبت على جهازك من قوالب قابلة للتعديل.</p></div>
+<div class="lab">
+<form id="maker">
+<div class="formTop"><label for="scriptText">الفكرة أو النص</label><button type="button" id="example5">جرّب مثالًا</button></div>
+<textarea id="scriptText" dir="auto" rows="4" maxlength="3200" placeholder="مع كل موجةٍ بداية&#10;ومع كل فجرٍ أمل"></textarea>
+<div class="formTop"><button type="button" id="loadScene">استورد إعدادات الاستوديو</button><span id="count5"></span></div>
+<div class="pair"><label>الأداة<select id="model" dir="ltr"><option>ChatGPT</option><option>Claude</option><option>Muse</option></select></label>
+<label>مدة الفيديو بالثواني<input id="seconds" type="number" min="1" max="300" step=".1" value="15" required></label></div>
+<label>أسلوب الإنتاج<select id="art5"></select></label>
+<div class="pair"><label>المقاس<select id="format5"><option>ريل عمودي 1080x1920</option><option>يوتيوب أفقي 1920x1080</option><option>منشور مربع 1080x1080</option></select></label>
+<label>الحركة<select id="pace5"><option>انسيابية</option><option>سريعة</option><option>هادئة</option></select></label></div>
+<label>الجمهور والهدف والتفاصيل <small>اختياري</small><textarea id="extra5" maxlength="700" rows="2" placeholder="مثلاً، إعلان دليل للمبتدئين، اختم بعبارة «علّق بكلمة دليل»"></textarea></label>
+<label class="check5"><input type="checkbox" id="noor5" checked>هوية نور الأولين وضوابط المحتوى الديني</label>
+<button type="submit" class="btn" id="make5">توليد البرومبت</button>
+<p id="err5" role="alert"></p>
+</form>
+<div class="result5">
+<div class="formTop"><label for="output5">البرومبت الجاهز</label><b id="tag5" dir="ltr"></b></div>
+<p id="tip5"></p>
+<textarea id="output5" rows="15" spellcheck="false" aria-label="البرومبت القابل للتعديل"></textarea>
+<div class="controls5"><button class="btn gold" id="brief">نسخ البرومبت</button><button id="txt5">حفظ TXT ↓</button></div>
+<p role="status" id="notice5"></p>
+</div></div></div></section>
 <section class="pad"><div class="wrap">
 <div class="intro"><div class="eyebrow">لماذا تبدو مقاطعنا هكذا؟</div>
 <h2>تفاصيل تصنع فرقًا في الريل</h2></div>
@@ -345,7 +398,7 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 <div><b>تصدير MP4</b> صامت من المشاريع المعدّلة</div>
 <div><b>ابدأ من هنا</b> افتح 00-START.html بعد فكّ الضغط</div>
 </div>
-<div class="compare"><div><h3>التجربة المجانية</h3><p>٤ خلفيات جاهزة و١٢ طابعًا لونيًا. جرّب عبارة واحدة مع صوتك واحفظ لقطة أو فيديو قصيرًا على متصفح يدعم التسجيل.</p></div><div><h3>داخل الدليل</h3><p>تعلّم بناء مشاهد جديدة لكل عبارة، وربطها بتوقيت الكلام. عدّل ملفات المشاريع وصدّر الفيديو ثم أضف الصوت في المونتاج.</p></div></div>
+<div class="compare"><div><h3>التجربة المجانية</h3><p>٥ أساليب إنتاج و٤ مشاهد و١٢ طابعًا لونيًا، مع مولّد برومبتات مجاني. جرّب عبارة واحدة مع صوتك واحفظ لقطة أو فيديو قصيرًا على متصفح يدعم التسجيل.</p></div><div><h3>داخل الدليل</h3><p>تعلّم بناء مشاهد جديدة لكل عبارة، وربطها بتوقيت الكلام. عدّل ملفات المشاريع وصدّر الفيديو ثم أضف الصوت في المونتاج.</p></div></div>
 <div class="offers">
 <a href="https://ko-fi.com/s/9ce343364f"><span class="tag">النسخة العربية</span><strong>$7.99</strong><span>شراء عبر Ko-fi ↗</span></a>
 <a href="https://ko-fi.com/s/41b12e6b64"><span class="tag">English version</span><strong>$7.99</strong><span>Buy on Ko-fi ↗</span></a>
@@ -461,7 +514,7 @@ function drawDuha(c,w,h,t){
 const drawers={sea:drawSea,baghdad:drawBaghdad,seed:drawSeed,duha:drawDuha};
 function render(cv,t,withText){
  const c=cv.getContext('2d'),w=cv.width,h=cv.height;
- c.save();drawers[state.scene](c,w,h,t);c.restore();if($('#tone').selectedIndex){c.save();c.filter=filters[$('#tone').selectedIndex];c.drawImage(cv,0,0);c.restore()}
+ c.save();paintStyle(c,w,h,t,style);c.restore();if($('#tone').selectedIndex){c.save();c.filter=filters[$('#tone').selectedIndex];c.drawImage(cv,0,0);c.restore()}
  if(withText){
   c.textAlign='center';c.direction='rtl';
   c.font='700 42px "Amiri","Tajawal",serif';
@@ -472,7 +525,7 @@ function render(cv,t,withText){
    if(c.measureText(test).width>w*.84&&lines[lines.length-1])lines.push(word);else lines[lines.length-1]=test});
   lines.slice(0,3).forEach((ln,i)=>{c.lineWidth=5;c.strokeStyle='#04161dcc';c.strokeText(ln,w/2,h*.14+i*58,w*.88);c.fillText(ln,w/2,h*.14+i*58,w*.88)});
   c.shadowBlur=8;c.font='700 25px Arial';c.fillStyle='rgba(255,248,234,.92)';c.direction='ltr';
-  c.fillText(state.handle,w/2,h*.92,w*.8);c.shadowBlur=0;
+  c.lineWidth=4;c.strokeStyle='#031b27a6';c.strokeText(state.handle,w/2,h*.92,w*.8);c.fillText(state.handle,w/2,h*.92,w*.8);c.shadowBlur=0;
  }
 }
 const main=$("#scene");
@@ -496,13 +549,6 @@ async function copyText(text,button){
  catch{window.prompt('انسخ النص التالي',text)}
 }
 $('#copyStep').onclick=()=>copyText(steps[current][1],$('#copyStep'));
-$('#brief').onclick=()=>{
- const place={sea:'سفينة شراعية تتهادى بين أمواج في ضوء شمس برتقالية',seed:'بذرة تنبت من التربة وتتفتح أوراقها',baghdad:'قباب بغداد ومآذنها وانعكاس ضوئها على النهر',duha:'شمس ترتفع خلف التلال وطيور تحلق في السماء'}[state.scene];
- const text='أنشئ مشهدًا رأسيًا صامتًا في ملف HTML مستقل بمقاس 1080×1920 ومدته '+state.dur+' ثوانٍ. ارسم بطبقات الورق المقصوص '+place+'، بطابع '+$('#tone').value+' وحركة كاميرا هادئة. '+(state.caption.trim()?'أظهر النص «'+state.caption+'» كما هو بخط أميري في الثلث العلوي بلون '+state.color+' مع ظل داكن. ':'بدون عنوان. ')+(state.handle.trim()?'ضع توقيع «'+state.handle+'» أسفل المشهد بعيدًا عن حافة الشاشة. ':'')+'بلا موسيقى أو وجوه أو فوانيس. أضف دالة window.seek(t) لعرض أي لحظة بالثواني.';
- const model=$('#model').value;
- const prompt=model==='Muse'?'أرفقت مشهدًا عن '+place+' بمدة '+state.dur+' ثانية. '+(buffer?'استخدم من الملف الصوتي الأصلي الجزء من '+offset()+' إلى '+(offset()+state.dur).toFixed(2)+' ثانية. ':'حافظ على صمت الفيديو. ')+'طابق الحركة مع عبارة «'+state.caption+'» وجهّز معاينة ريل عمودي قبل النشر.':text+(model==='Claude'?' اعرض النتيجة كمعاينة HTML تفاعلية في Artifact.':' أرفق ملف HTML قابلًا للتنزيل مع شرح اختباره.');
- copyText(prompt,$('#brief'));$('#feedback').textContent=model==='Muse'?'أرفق المشهد في Muse وأضف الصوت الأصلي إن اخترته، ثم الصق الأمر.':'الصق الوصف في '+model+' ثم افتح ملف HTML الناتج في المتصفح.';
-};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(reduce){state.playing=false;state.t=.78;$('#play').textContent='▶';$('#motion').hidden=true}
 $('#motion').onclick=()=>{const a=$('.art').getAnimations({subtree:true}),pause=a[0]?.playState==='running';a.forEach(x=>pause?x.pause():x.play());$('#motion').textContent=pause?'▶':'Ⅱ';$('#motion').setAttribute('aria-label',pause?'تشغيل حركة الغلاف':'إيقاف حركة الغلاف')};
@@ -545,7 +591,7 @@ $$('.swatches button').forEach(b=>b.onclick=()=>{state.color=b.dataset.color;$$(
 $('#length').oninput=()=>{if(source)pauseStudio();syncTrim()};
 $('#scrub').oninput=e=>{if(state.playing)$('#play').click();state.t=+e.target.value};
 $('#play').onclick=()=>state.playing?pauseStudio():startStudio();
-$('#reset').onclick=()=>{clearAudio();$('#model').selectedIndex=0;$('#feedback').textContent='';$('#tone').selectedIndex=0;$('.choices button').click();$('.swatches button').click();$('#length').value=6;$('#length').oninput({target:$('#length')});state.t=0;state.caption=captions[state.scene];$('#caption').value=state.caption;state.handle='@nooralawwaleen';$('#handle').value=state.handle};
+$('#reset').onclick=()=>{clearAudio();setStyle(0);$('#feedback').textContent='';$('#tone').selectedIndex=0;$('.choices button').click();$('.swatches button').click();$('#length').value=6;$('#length').oninput({target:$('#length')});state.t=0;state.caption=captions[state.scene];$('#caption').value=state.caption;state.handle='@nooralawwaleen';$('#handle').value=state.handle};
 $('#save').onclick=async()=>{await document.fonts.ready;render(main,state.t,true);const a=document.createElement('a');a.download='noor-studio-'+state.scene+'.png';a.href=main.toDataURL('image/png');a.click()};
 $$('.cover').forEach(b=>b.onclick=()=>{$$('.cover').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#coverNote').textContent=b.dataset.note});
 let ac,buffer,source,startAt=0,recording=null,job=0,downloadURL,peaks=[];
@@ -645,10 +691,207 @@ $('#exportClip').onclick=async()=>{
  }catch{stopClip(true);stream?.getTracks().forEach(t=>t.stop());report('التسجيل غير متاح هنا. جرّب متصفحًا حديثًا أو احفظ صورة PNG.');$('#cancelClip').textContent='إغلاق'}
 };
 function buyBar(){
- const h=innerHeight,trial=$('#try').getBoundingClientRect();
- $('.buyBar').hidden=scrollY<h*.75||$('#guide').getBoundingClientRect().top<h||(trial.top<h&&trial.bottom>0);
+ const h=innerHeight,trial=$('#try').getBoundingClientRect(),gen=$('#prompts').getBoundingClientRect();
+ $('.buyBar').hidden=scrollY<h*.75||(gen.top<h&&gen.bottom>0)||$('#guide').getBoundingClientRect().top<h||(trial.top<h&&trial.bottom>0);
 }
 addEventListener('scroll',buyBar,{passive:true});addEventListener('resize',buyBar);buyBar();
+let style=0;
+const looks=[
+ ['قص ورقي','القص الورقي السينمائي','طبقات ورق مقصوص وظلال ناعمة وعمق بين المقدمة والخلفية.','ابنِ ثلاث طبقات على الأقل بحواف ورقية وظلال تماس. حرّك المقدمة أسرع من الأفق ومرّر الضوء على الحواف.'],
+ ['موشن','موشن جرافيك','أشكال هندسية تتجمّع بإيقاع سريع لتكوّن المشهد.','استخدم شبكة محاذاة وأشكالًا هندسية واضحة. ابنِ العناصر بحركات متتابعة مع تباطؤ عند الوصول، واربط الانتقالات بشكل مشترك.'],
+ ['قصصي','الرسوم القصصية','ألوان دافئة وتفاصيل مرسومة بخطوط حبر.','صمّم لوحات كتاب مصوّر بخطوط حبر وألوان مائية وتظليل متقاطع. حافظ على اتساق المكان والشخصيات وحرّك تفاصيل البيئة.'],
+ ['يدوي','الرسم اليدوي','تظهر الخطوط تدريجيًا كأنها تُرسم على السبورة أمامك.','استخدم سبورة بيضاء وحبرًا داكنًا ولون إبراز واحدًا. ارسم المسارات تدريجيًا من موضع سن القلم ثم أكمل التفاصيل حسب ترتيب السرد.'],
+ ['ثلاثي الأبعاد','السينما ثلاثية الأبعاد','مجسّمات هندسية مبسّطة بمنظور متحرّك وإضاءة جانبية.','ابنِ هندسة ثلاثية الأبعاد فعلية بكاميرا منظور وضوء رئيسي وإضاءة حواف وظلال تماس. حرّك الكاميرا في قوس قصير حول مركز الحدث، وتجنّب تمديد صورة مسطحة.']
+];
+const tau=Math.PI*2;
+function graphic(c,t,k,scene){
+ const ink=k===3?'#17364c':'#593728',story=k===2,pen=k===3,phase=t*tau;
+ const bg=pen?'#fffefa':story?'#f7db9e':'#182456';
+ const palette=story?['#db692d','#ffedba','#598a80','#204f52','#bb4824']:['#ff6356','#ffda58','#36c7c6','#2460ad','#fa9673'];
+ c.fillStyle=bg;c.fillRect(0,0,540,960);
+ c.lineJoin='round';c.lineCap='round';
+ if(story||pen){
+  c.fillStyle=pen?'#dee8e7':'#dbb987';
+  for(let i=0;i<540;i+=22)for(let j=0;j<960;j+=22)c.fillRect(i,j,2,2);
+ }else{
+  c.strokeStyle='#ffffff17';c.lineWidth=1;
+  for(let a=0;a<960;a+=54){c.strokeRect(a,0,54,960);c.strokeRect(0,a,540,54)}
+ }
+ let n=0,lastPoint,tip;
+ function shape(col,points,line=false){
+  const index=n++,p=pen?Math.min(1,Math.max(0,(t*1.35-index*.047)*5)):1;
+  if(!p)return;
+  c.save();
+  if(k===1){
+   let s=1-Math.pow(1-Math.min(1,Math.max(0,t*6-index*.058)),3);
+   c.translate(270,540);c.scale(s,s);c.translate(-270,-540)
+  }
+  c.beginPath();c.moveTo(...points[0]);
+  const end=(points.length-1)*p;
+  for(let i=1;i<=Math.ceil(end);i++){
+   const a=points[i-1],b=points[i],f=Math.min(1,end-i+1);
+   lastPoint=[a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1])];c.lineTo(...lastPoint);if(p<1&&!tip&&i===Math.ceil(end))tip=lastPoint
+  }
+  if(!line&&p===1){
+   c.closePath();c.fillStyle=pen?(col===0?'#ffe8ab':'#fffefa'):palette[col];c.fill();
+   if(story){c.save();c.clip();c.strokeStyle='#5b34241c';c.lineWidth=2;const hatch=new Path2D();for(let i=-500;i<850;i+=16){hatch.moveTo(i,0);hatch.lineTo(i+400,960)}c.stroke(hatch);c.restore()}
+  }
+  if(story||pen||line){c.strokeStyle=story||pen?ink:palette[col];c.lineWidth=line?5:3;c.stroke()}
+  c.restore()
+ }
+ function oval(color,x,y,r,h=r){shape(color,Array.from({length:49},(_,i)=>[x+r*Math.cos(i*tau/48),y+h*Math.sin(i*tau/48)]))}
+ function rect(col,x,y,w,h){shape(col,[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]])}
+ const sy=scene==='duha'?610-240*t:400+9*Math.sin(phase);
+ oval(0,scene==='seed'?397:274,sy,scene==='seed'?60:122);
+ if(story||k===1){for(let i=0;i<9;i++){let x=(i*93+t*50)%620-42,y=295+i%4*46;rect(1,x,y,30+i*4,5)}}
+ shape(2,[[-30,625],[115,445],[290,612],[458,480],[560,590],[560,960],[-30,960]]);
+ if(scene==='sea'){
+  const dx=40*Math.sin(phase),dy=10*Math.sin(phase*2);
+  const boat=(col,pts)=>shape(col,pts.map(([x,y])=>[x+dx,y+dy]));
+  boat(3,[[90,592],[460,592],[392,678],[150,678],[90,592]]);
+  boat(4,[[260,321],[268,321],[268,593],[260,593]]);
+  boat(1,[[250,335],[107,570],[250,570],[250,335]]);
+  boat(4,[[282,366],[420,570],[282,570],[282,366]]);
+  for(let i=0;i<4;i++)oval(1,199+dx+i*46,622+dy,8)
+ }else if(scene==='baghdad'){
+  for(let i=0;i<4;i++){let x=68+134*i,y=470+79*(i%2);oval(i%2?1:4,x,y,61);rect(3,x-62,y,124,260);rect(0,x-11,y+34,22,51)}
+ }else if(scene==='seed'){
+  const y=710-275*Math.min(1,.22+t);
+  oval(3,270,794,420,112);shape(3,[[270,725],[270,y]],true);
+  for(let j of [-1,1])shape(2,[[270,y+60],[270+100*j,y+40],[270+150*j,y-70],[270+55*j,y-37],[270,y+60]]);
+  oval(1,270,y-15,30);
+ }else{
+  for(let i=0;i<4;i++){let x=80+i*115+24*Math.sin(phase),y=303+(i%3)*42;shape(1,[[x-32,y],[x,y+12*Math.cos(phase+i)],[x+32,y]],true)}
+ }
+ for(let i=0;i<4;i++){
+  const pts=Array.from({length:39},(_,j)=>[j*15,(scene==="seed"?716:646)+i*77+Math.sin(j*.31+phase+i)*24]);
+  shape(i%2?3:2,[...pts,[570,970],[0,970]]);
+ }
+ if(pen&&tip){c.save();c.translate(...tip);c.rotate(.57);c.fillStyle='#f8b545';c.fillRect(-8,-107,16,90);c.fillStyle=ink;c.beginPath();c.moveTo(-8,-17);c.lineTo(8,-17);c.lineTo(0,0);c.fill();c.restore()}
+}
+function solids(c,t,scene){
+ const a=.48*Math.sin(t*tau)+.22,ct=Math.cos(a),st=Math.sin(a),faces=[];
+ sky(c,540,960,['#11152d','#6a4774','#ffc292']);
+ const project=([x,y,z])=>{const u=x*ct-z*st,v=z*ct+x*st,d=1000-v*.96+y*.28;return [270+930*u/d,551-930*(y*.96-v*.28)/d,d]};
+ function face(points,color){
+  const p=points.map(project),depth=p.reduce((s,v)=>s+v[2],0)/p.length+(points.every(q=>q[1]<=-38)?600:0);faces.push({p,color,depth});
+ }
+ function pillar(x,y,z,r,h,top,base,n=16){
+  const ring=(Y,R,i)=>[x+R*Math.cos(i*tau/n),Y,z+R*Math.sin(i*tau/n)];
+  for(let i=0;i<n;i++){const light=45+23*Math.cos(i*tau/n+1.1);face([ring(y,r,i),ring(y,r,i+1),ring(y+h,top,i+1),ring(y+h,top,i)],'hsl('+base+' 62% '+light+'%)')}
+  if(top)face(Array.from({length:n},(_,i)=>ring(y+h,top,i)),'hsl('+base+' 66% 73%)')
+ }
+ const sun=c.createRadialGradient(310,354,12,310,354,210);sun.addColorStop(0,'#ffd895');sun.addColorStop(1,'#ffad6900');c.fillStyle=sun;c.fillRect(0,90,540,540);
+ pillar(0,-126,0,245,65,245,195,40);pillar(0,-62,0,246,9,246,37,40);pillar(0,-53,0,246,15,246,180,40);
+ if(scene==='sea'){
+  let y=12*Math.sin(t*tau*2);
+  const boat=(x,z,h)=>[x,h+y,z];
+  for(let j of [-1,1]){
+   face([boat(-190,0,32),boat(-96,j*58,32),boat(101,j*58,32),boat(190,0,32),boat(100,j*35,-33),boat(-100,j*35,-33)],j===1?'#a84925':'#e98546');
+   face([boat(-190,0,32),boat(-96,j*58,32),boat(101,j*58,32),boat(190,0,32)],'#ffc07c')
+  }
+  pillar(0,y+32,0,6,245,5,25);
+  for(let j of [-1,1])for(let i=0;i<10;i++){
+   const sail=(f,h)=>boat(j*(10+f*136),35*Math.sin(f*Math.PI),h);
+   face([sail(i/10,52),sail((i+1)/10,52),boat(j*10,0,j===1?258:222)],'hsl('+(j===1?40:26)+' 92% '+(68+17*Math.cos(i*.28))+ '%)')
+  }
+ }else if(scene==='baghdad'){
+  for(let i=-1;i<2;i++){const h=i?105:170;pillar(i*137,-38,0,69,h,69,28,8);pillar(i*137,h-38,0,70,41,50,177);pillar(i*137,h+3,0,50,35,0,40);pillar(i*137,h+38,0,3,28,2,40)}
+ }else if(scene==='seed'){
+  const h=70+176*t;pillar(0,-38,0,109,70,130,21);pillar(0,32,0,8,h,5,142);
+  for(let j of [-1,1]){const leaf=[[0,h*.77,0],[j*67,h+37,31],[j*139,h+80,0],[j*103,h-9,-33]];face(leaf.slice(0,3),'#9fc967');face([leaf[0],leaf[2],leaf[3]],'#178573')}
+ }else{
+  pillar(0,-38,-88,137,112,0,166,7);pillar(-110,-38,12,103,152,0,190,7);pillar(109,-38,54,120,108,0,183,7);
+  for(let i=-6;i<6;i++)pillar(0,110+142*t+i*12,-58,Math.sqrt(36-i*i)*12,12,Math.sqrt(36-(i+1)**2)*12,38)
+ }
+ faces.sort((a,b)=>b.depth-a.depth).forEach(({p,color})=>{c.beginPath();p.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=c.strokeStyle=color;c.lineWidth=.65;c.fill();c.stroke()})
+}
+function paintStyle(c,w,h,t,k){
+ if(!k)return drawers[state.scene](c,w,h,t);
+ c.save();c.scale(w/540,h/960);if(k===4)solids(c,t,state.scene);else graphic(c,t,k,state.scene);c.restore()
+}
+function setStyle(i){
+ style=i;$$('.styles button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('.styleLabel').textContent=looks[i][1]+' · '+looks[i][2];
+ if(!state.playing&&state.t<.1)state.t=.68;
+}
+looks.forEach(([title,name],i)=>{
+ const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=144;cv.height=180;b.setAttribute('aria-label',name);b.append(cv,title);b.onclick=()=>setStyle(i);$('.styles').append(b);
+ $('#art5').add(new Option(name,i));
+});
+function thumbs(){
+ $$('.styles canvas').forEach((cv,i)=>{const c=cv.getContext('2d');c.save();c.translate(0,-58);paintStyle(c,144,256,.74,i);c.restore()})
+}
+setStyle(0);thumbs();ocean.addEventListener('load',thumbs);$('.choices').addEventListener('click',thumbs);
+const presets={
+ sea:'سفينة شراعية تتهادى فوق الموج، ثم تظهر الشمس خلف الشراع.',
+ seed:'تنشق التربة وتخرج ساق صغيرة تنفتح عليها ورقتان.',
+ baghdad:'تظهر قباب بغداد فوق النهر وتتوالى أضواء النوافذ.',
+ duha:'تطلع الشمس من وراء التلال ويمر سرب طيور في الضوء.'
+};
+let imported='',dirty=false;
+const lines5=()=>$('#scriptText').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+function updateCount(){
+ $('#count5').textContent=lines5().length+' / 24 مشهد';
+}
+function timing5(lines,seconds){
+ const ticks=Math.round(seconds*10);
+ const weights=lines.map(x=>x.split(/\s+/).length),total=weights.reduce((a,b)=>a+b,0);
+ let sum=0,last=0;
+ return lines.map((line,i)=>{
+  sum+=weights[i];
+  const end=(i+1)*10+Math.round((ticks-lines.length*10)*sum/total);
+  const span='['+(last/10).toFixed(1)+' – '+(end/10).toFixed(1)+' s]';last=end;
+  const action=lines.length===1?'ابدأ بالفعل الرئيسي، ثم أظهر أثره في لقطة واحدة.':i===0?'ابدأ بلقطة قريبة على أهم عنصر في العبارة وافتح الكادر تدريجيًا.':i===lines.length-1?'أظهر النتيجة واترك نهاية ثابتة تكفي لقراءة العبارة.':'أكمل الفعل السابق وانتقل إلى العنصر الجديد عند بداية العبارة.';
+  return span+' «'+line+'»\n'+action
+ }).join('\n\n')
+}
+function generate5(){
+ const lines=lines5(),seconds=+$('#seconds').value,model=$('#model').value,look=looks[$('#art5').selectedIndex],extra=$('#extra5').value.trim(),pace=$('#pace5').selectedIndex;
+ const error=!lines.length?'اكتب فكرتك أولًا.':lines.length>24?'قسّم المشروع إلى ٢٤ مشهدًا أو أقل.':seconds<lines.length?'خصّص ثانية على الأقل لكل مشهد، أو اجمع بعض الأسطر.':!$('#seconds').checkValidity()?'اختر مدة بين ثانية و٣٠٠ ثانية.':'';
+ $('#err5').textContent=error;
+ if(error){$('#notice5').textContent='لم يتغيّر البرومبت السابق. راجع الحقول.';return false}
+ if(dirty&&!confirm('استبدال تعديلاتك في البرومبت بالنص الجديد؟'))return false;
+ const muse=model==='Muse',noor=$('#noor5').checked;
+ const body=[
+ muse?'اعمل محرّر فيديو. راجع المواد المرفقة وحدّد ما ينقص قبل التركيب. إذا كان المرفق صوتًا فقط، ابدأ بتفريغه مع التوقيت وأعد وصفًا مرئيًا لكل عبارة لتسليمه إلى ChatGPT أو Claude.':'اعمل مخرج رسوم متحركة ومطوّر واجهات. أنشئ المشهد الفعلي في ملف HTML واحد مستقل يحتوي على CSS وJavaScript، مع معاينة وتشغيل وإيقاف وشريط زمني خارج مساحة التصوير.',
+ 'المخرجات المطلوبة\n'+$('#format5').value+'، المدة الكلية '+seconds+' ثانية. حافظ على النسبة، واحتفظ بهامش آمن للنص ١٠٪ أفقيًا و١٥٪ رأسيًا.',
+ 'الإخراج البصري — '+look[1]+'\n'+look[3],
+ 'الإيقاع والكاميرا\n'+['حركة انسيابية تتسارع ثم تهدأ بلطف. انتقل عبر عنصر مشترك مع ثبات خط الأفق.','ابدأ بالحركة فورًا. غيّر التكوين عند تغيّر المعنى بقطع واضح وتجنّب الزوم المتكرر.','استخدم لقطة طويلة واقترابًا بطيئًا وتفاصيل بيئية دقيقة مع انتقالات هادئة.'][pace],
+ noor?'هوية نور الأولين\nكحلي ليلي وذهب دافئ، وخط أميري عربي واضح. حافظ على النص والتشكيل دون زيادة. لا تجسّد الأنبياء أو الصحابة، وتجنّب الوجوه والفوانيس والموسيقى. لا تضف آيات أو أحاديث أو مصادر من عندك.':'ثبّت لوحة الألوان والخط والشخصيات عبر اللقطات، واختر خلفية متباينة مع الكتابة.',
+ imported,
+ extra?'الجمهور والهدف ومتطلبات الإخراج\n'+extra:'',
+ 'خطة المشاهد المقترحة بالثواني\n'+timing5(lines,seconds),
+ 'اربط كل عبارة بفعل مرئي يشرحها. إذا كان السطر توجيهًا بصريًا فنفّذه دون طباعته. راعِ اتجاه العربية ووصل الحروف واقسم النص الطويل إلى عبارات قصيرة دون حذف.',
+ muse?'عند توفر المشاهد والصوت، طابق كل لقطة مع بداية العبارة المسموعة. اعتمد توقيت التسجيل الفعلي عند التعارض واذكر الفرق. استخدم الصوت المرفق مرة واحدة فقط دون تكرار أو توليد أصوات، واترك الفيديو صامتًا إن لم يوجد تسجيل. جهّز معاينة للمراجعة قبل أي نشر.':'الفيديو صامت. حمّل الخطوط قبل أول إطار. اجعل الحركة مستقلة عن معدل الإطارات ووفّر window.seek(t) بالثواني. افحص البداية والمنتصف والنهاية، وتحقق من عدم اقتطاع العناوين أو ظهور إطار فارغ.',
+ model==='Claude'?'اعرض الملف داخل HTML Artifact مع إتاحة الكود كاملًا للنسخ.':model==='ChatGPT'?'قدّم ملف HTML قابلًا للتنزيل إن أمكن، أو الكود الكامل في كتلة واحدة، ثم خطوات المعاينة والتصدير.':''
+ ];
+ $('#output5').value=body.filter(Boolean).join('\n\n');$('#output5').scrollTop=0;$('#tag5').textContent=model;
+ $('#tip5').textContent=muse?'أرفق ملفاتك في Muse بنفسك، ثم الصق البرومبت.':'عدّل النص أدناه ثم انسخه إلى '+model+' لإنشاء ملف المشهد.';
+ $('#notice5').textContent='تم تجهيز '+lines.length+' من المشاهد · التوقيت تقديري حسب عدد الكلمات.';dirty=false;return true;
+}
+function example5(){
+ imported='';$('#seconds').value=15;$('#scriptText').value='تسقط بذرة صغيرة في التربة\nتهطل الأمطار فتشقّ طريقها إلى الضوء\nوتكبر يومًا بعد يوم حتى تصبح شجرة';$('#extra5').value='مقطع قصصي عن الصبر. تتبّع البذرة نفسها في كل لقطة.';updateCount();generate5()
+}
+function load5(){
+ $('#art5').selectedIndex=style;$('#seconds').value=state.dur;$('#format5').selectedIndex=0;
+ $('#scriptText').value=state.caption.trim()||presets[state.scene];$('#extra5').value='';
+ imported='إعدادات الاستوديو\n'+presets[state.scene]+' الطابع اللوني «'+$('#tone').value+'». لون النص '+state.color+' مع ظل داكن.'+(state.handle.trim()?' ضع توقيع '+state.handle.trim()+' ضمن الهامش الآمن.':'')+(buffer?' الجزء المختار من التسجيل الأصلي من '+offset().toFixed(2)+' إلى '+(offset()+state.dur).toFixed(2)+' ثانية. يبدأ زمن المشهد عند الصفر.':'');
+ updateCount();generate5();
+}
+$('#example5').onclick=example5;$('#loadScene').onclick=load5;$('#useScene').onclick=load5;
+$('#maker').oninput=e=>{
+ if(['scriptText','seconds'].includes(e.target.id)&&imported){imported='';$("#tip5").textContent='تغيّر النص أو التوقيت. سيُستخدم النص الجديد دون تفاصيل المشهد المستورد.';}
+ updateCount();$('#notice5').textContent='تغيّرت الإعدادات. اضغط توليد البرومبت لتحديث النتيجة.';
+};
+$('#maker').onsubmit=e=>{e.preventDefault();if(generate5()&&innerWidth<=900)$('.result5').scrollIntoView({block:'start'})};
+$('#output5').oninput=()=>{dirty=true;$('#notice5').textContent='عدّلت النص. النسخ والحفظ يشملان تعديلاتك.'};
+$('#brief').onclick=()=>{if($('#output5').value.trim())copyText($('#output5').value,$('#brief'))};
+$('#txt5').onclick=()=>{
+ const value=$('#output5').value;if(!value.trim())return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',value],{type:'text/plain;charset=utf-8'}));a.download='Noor-'+$('#tag5').textContent+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+example5();
 </script>
 </body>
 </html>
