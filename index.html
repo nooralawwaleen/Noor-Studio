@@ -255,29 +255,41 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 @media(max-width:960px){.mini6{display:flex;position:sticky;top:76px;justify-content:space-evenly;background:#073b3d;color:#fff9ef;font-size:14px;z-index:18;padding:9px 2px;gap:3px}html{scroll-padding-top:125px}.monitor{top:132px}}
 @media(max-width:760px){.mini6{top:62px}.stage{top:102px}.monitor{top:auto}html{scroll-padding-top:110px}.lab{margin-top:18px}.lab #output5{font-size:16px;min-height:220px;height:38svh}.stage canvas{height:min(28svh,235px)}.editor{padding-top:12px}.styles button{align-self:start}.hero .actions{gap:13px}.workspace{margin-top:18px}section.pad{padding:44px 0}.intro p{font-size:16px}.intro h2{font-size:30px}.styleLabel{font-size:13px}.bar{min-height:62px}}
 @media(max-height:560px){.mini6{position:static}.stage{position:relative;top:auto}html{scroll-padding-top:80px}}
+html{scroll-padding-top:80px}
+.switch7{display:flex;gap:4px;max-width:390px;width:90%;margin:28px auto 20px;background:#efe9d8;border-radius:28px;padding:5px;font-weight:700;font-size:16px;text-align:center}
+.switch7 a{flex:1;border-radius:24px;padding:9px 3px}
+.switch7 [aria-current=true]{color:white;background:#073b3d}
+#try,#prompts{padding:0 0 36px;background:none;border:0}
+.workspace,.lab{margin-top:0}
+.guide h2{font-size:clamp(28px,3vw,42px);margin:0 0 6px}
+.guide .lead{font-size:17px;margin-bottom:22px}
+section.guide{padding:42px 0}
+.guide .offers a{padding:18px 22px;gap:5px}
+.guide .offers strong{font-size:30px}.guide small{margin-top:15px}
+.more7{max-width:940px;padding:14px 0 32px}.more7 summary{font-size:18px}.more7 .gallery,.more7 .flow{margin-top:20px}.more7 p a{text-decoration:underline}
+.styleLabel{font-size:14px;margin:4px 0 12px}
+@media(max-width:960px){.monitor{top:90px}}
+@media(max-width:760px){html{scroll-padding-top:65px}.stage{top:62px}.monitor{top:auto}.switch7{margin:18px auto 14px;font-size:15px}.guide .offers{gap:10px}.guide .offers a{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px}.guide .offers a span:last-child{display:none}.guide .offers a strong{font-size:22px}.guide .offers a .tag{font-size:16px}.guide .lead{font-size:15px}.hero .wrap{padding-top:25px}.hero p{font-size:15px}.more7 summary{font-size:16px}.hero .actions{margin-top:14px}}
+@media(max-height:560px){.stage{top:auto}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>استوديو نور</a>
-<nav><a href="#try">الاستوديو</a><a href="#prompts">مولّد البرومبتات</a><a href="#scenes">أعمالنا</a><a href="#how">الطريقة</a><a href="#faq">الأسئلة</a></nav>
+<nav><a href="#try">الاستوديو</a><a href="#prompts">مولّد البرومبت</a><a href="#scenes">أعمالنا</a></nav>
 <a class="btn gold" href="#guide">احصل على الدليل</a>
-</div></header><nav class="mini6" aria-label="التنقل السريع"><a href="#try">الاستوديو</a><a href="#prompts">البرومبت</a><a href="#scenes">أعمالنا</a><a href="#how">الطريقة</a></nav>
-<main id="home">
+</div></header><main id="home">
 <section class="hero">
 <div class="art" aria-hidden="true"><svg viewBox="0 0 600 250" preserveAspectRatio="none"><g fill="none" stroke="#49301d" stroke-linecap="round" stroke-width="1.6"><path d="M197 80q6 -2 10 3q1 -7 9 -9"/><path d="M225 60q4 -2 7 2q2 -5 6 -5"/><path d="M228 91q5 -1 7 3q2 -5 8 -5"/></g></svg></div>
 <div class="wrap"><div class="pitch">
 <div class="eyebrow">من صُنّاع نور الأولين</div>
 <h1>خذ مقطعًا صوتيًا،<br><em>واصنع منه ريلًا</em></h1>
-<p>اختر صوتًا من جوالك، اكتب عبارتك وشاهدها تتحرّك. جرّب التصدير مجانًا، وتعلّم في الدليل كيف تبني مشاهدك من الصفر.</p>
+<p>جرّب مشهدًا بصوتك أو اكتب برومبت بالإنجليزية.</p>
 <div class="actions"><a class="btn" href="#try"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg>جرّب الاستوديو</a><a class="textlink" href="#prompts">اكتب برومبت ↓</a></div>
 </div></div>
 <button id="motion" aria-label="إيقاف حركة الغلاف">Ⅱ</button></section>
-<div class="tools"><div class="wrap"><span>الأدوات اللي نستخدمها</span><b>ChatGPT</b><i>✦</i><b>Claude</b><i>✦</i><b>Muse <small>from Meta</small></b></div></div>
-<section class="pad studio" id="try"><div class="wrap">
-<div class="intro"><div class="eyebrow">تجربة مباشرة</div>
-<h2>فكرة واحدة بخمسة أساليب</h2>
-<p>بدّل أسلوب الإنتاج وشاهد الفرق. اختر مشهدًا وأضف صوتًا تملك حق استخدامه. جرّب حتى ١٠ ثوانٍ من غير تسجيل.</p></div>
+<div class="switch7" aria-label="الأدوات المجانية"><a href="#try">تجربة المشاهد</a><a href="#prompts">مولّد البرومبت</a></div>
+<section class="studio" id="try" aria-label="الاستوديو"><div class="wrap">
 <div class="workspace">
 <div class="editor">
 <h3>١ · اختر الأسلوب</h3><div class="styles" role="group" aria-label="أسلوب الإنتاج"></div>
@@ -310,7 +322,7 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 <input type="range" id="length" min="3" max="10" value="6" dir="ltr">
 
 <div class="actions"><button class="btn" id="exportClip">تصدير فيديو</button><a href="#prompts" class="textlink" id="useScene">برومبت المشهد ↓</a><button class="textlink" id="save">حفظ PNG</button><button class="textlink" id="reset">إعادة ضبط</button></div>
-<p id="feedback" role="status"></p><small>الفيديو عمودي بدقة 540×960، بصيغة يحددها متصفحك. أضف ملفًا لتضمين صوته أو صدّر المشهد صامتًا.</small>
+<p id="feedback" role="status"></p><small>حتى ١٠ ثوانٍ · 540×960 · الصيغة حسب المتصفح</small>
 </div>
 <div class="stage"><div class="monitor">
 <canvas id="scene" width="540" height="960" aria-label="معاينة المشهد المتحرك"></canvas>
@@ -322,19 +334,16 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 
 <section id="prompts" class="pad">
 <div class="wrap">
-<div class="intro"><div class="eyebrow">أداة مجانية من نور الأولين</div>
-<h2>مولّد البرومبتات الاحترافية</h2>
-<p>اكتب بالعربي واحصل على تعليمات إنتاج بالإنجليزية. تبقى عباراتك الأصلية كما كتبتها. يعمل المولّد بقوالب محلية مجانًا.</p></div>
 <div class="lab">
 <form id="maker">
 <div class="formTop"><label for="scriptText">١ · اكتب محتواك</label><button type="button" id="example5">مثال جاهز</button></div>
 <select id="kind6" aria-label="نوع المحتوى"><option value="script">نص يظهر على الشاشة</option><option value="quran">تلاوة قرآنية</option><option value="idea">فكرة أريد تحويلها لمشاهد</option></select>
-<div class="help6">كل سطر مشهد. استبدل المثال بنصّك.</div>
+<div class="help6">كل سطر مشهد.</div>
 <textarea id="scriptText" dir="auto" rows="4" maxlength="3200" placeholder="مع كل موجةٍ بداية&#10;ومع كل فجرٍ أمل"></textarea>
-<div class="formTop"><button type="button" id="loadScene">استورد إعدادات الاستوديو</button><span id="count5"></span></div>
-<details class="hint6"><summary>عندك توقيت دقيق أو وصف للّقطة؟</summary><p>اكتب الثواني قبل كل سطر، وأضف توجيهك بعد العلامة | إن رغبت.</p><bdi dir="ltr">0–3.5</bdi> تشرق الشمس | لقطة من خلف الجبل<br><bdi dir="ltr">3.5–7</bdi> تحلّق الطيور</details>
+<div class="formTop"><button type="button" id="loadScene">استخدم مشهدي</button><span id="count5"></span></div>
+<details class="hint6"><summary>توقيت ووصف اختياري</summary><p>اكتب الثواني قبل كل سطر، وأضف توجيهك بعد العلامة | إن رغبت.</p><bdi dir="ltr">0–3.5</bdi> تشرق الشمس | لقطة من خلف الجبل<br><bdi dir="ltr">3.5–7</bdi> تحلّق الطيور</details>
 <div class="pair"><label>٢ · اختر الأداة<select id="model" dir="ltr"><option>ChatGPT</option><option>Claude</option><option>Muse</option></select></label>
-<label>مدة الفيديو بالثواني<input id="seconds" type="number" min="0.1" max="300" step="any" value="15" required></label></div>
+<label>المدة بالثواني<input id="seconds" type="number" min="0.1" max="300" step="any" value="15" required></label></div>
 <div id="timingHint" class="help6"></div><label>٣ · أسلوب الإنتاج<select id="art5"></select></label>
 <details id="advanced6"><summary>المقاس والحركة والهوية</summary><div class="pair"><label>المقاس<select id="format5"><option>ريل عمودي 1080x1920</option><option>يوتيوب أفقي 1920x1080</option><option>منشور مربع 1080x1080</option></select></label>
 <label>الحركة<select id="pace5"><option>انسيابية</option><option>سريعة</option><option>هادئة</option></select></label></div>
@@ -350,26 +359,26 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 <div class="controls5"><button class="btn gold" id="brief">نسخ البرومبت</button><button id="txt5">حفظ TXT ↓</button></div>
 <p role="status" id="notice5"></p>
 </div></div></div></section>
-<section class="pad" id="scenes"><div class="wrap">
-<div class="intro"><div class="eyebrow">من مقاطعنا المنشورة</div>
-<h2>شاهد ما صنعناه بهذه الطريقة</h2>
-<p>اختر غلافًا لمشاهدة الريل الأصلي على إنستغرام.</p></div>
-<div class="gallery">
-<a href="https://www.instagram.com/reel/DhiEboAvy0v/"><figure><img src="assets/ya-man-yara.jpg" alt="غلاف مقطع يا من يرى دبيب النملة السوداء" loading="lazy"><figcaption>يا من يرى<span>مناجاة: «يا من يرى دبيب النملة السوداء»</span><b>1,594,402 مشاهدة</b></figcaption></figure></a>
-<a href="https://www.instagram.com/reel/DhiwRemuRWI/"><figure><img src="assets/la-tadu.jpg" alt="غلاف مقطع لا تدع على ولدك" loading="lazy"><figcaption>لا تدعُ على ولدك<span>ادعُ لولدك، لا عليه</span><b>50,742 مشاهدة</b></figcaption></figure></a>
-<a href="https://www.instagram.com/reel/DhhYZxcO8Y2/"><figure><img src="assets/arba-kalimat.jpg" alt="غلاف مقطع أربع كلمات: اللهم اغفر لي وارحمني وعافني وارزقني" loading="lazy"><figcaption>أربع كلمات<span>اللهم اغفر لي وارحمني وعافني وارزقني</span><b>41,283 مشاهدة</b></figcaption></figure></a>
-<a href="https://www.instagram.com/reel/DhjebxNzcmL/"><figure><img src="assets/man-sam.jpg" alt="غلاف مقطع من صام يوما" loading="lazy"><figcaption>من صام يومًا<span>فضل صيام يوم في سبيل الله</span><b>2,890 مشاهدة</b></figcaption></figure></a>
-<a href="https://www.instagram.com/reel/Dhg1Q-HPXI9/"><figure><img src="assets/tark-alsalah.jpg" alt="غلاف مقطع ترك الصلاة أعظم من الزنا" loading="lazy"><figcaption>ترك الصلاة<span>وترك الصلاة أعظم من الزنا</span><b>5,662 مشاهدة</b></figcaption></figure></a>
+<section class="pad guide" id="guide"><div class="wrap">
+<h2>دليل صناعة الريلز</h2>
+<p class="lead">٣٢ صفحة مصوّرة · ١٥ برومبت · ٤ مشاريع للتطبيق</p>
+<div class="offers">
+<a href="https://ko-fi.com/s/9ce343364f"><span class="tag">النسخة العربية</span><strong>$7.99</strong><span>شراء عبر Ko-fi ↗</span></a>
+<a href="https://ko-fi.com/s/41b12e6b64"><span class="tag">English version</span><strong>$7.99</strong><span>Buy on Ko-fi ↗</span></a>
+<a class="best" href="https://ko-fi.com/s/b645c2bb0b"><span class="tag">النسختان معًا · وفّر $3.99</span><strong>$11.99</strong><span>شراء عبر Ko-fi ↗</span></a>
 </div>
-<p class="views-note">أرقام المشاهدات من إنستغرام @nooralawwaleen حتى ٣٠ ديسمبر ٢٠٢٦.</p>
+<small>دفعة واحدة عبر Ko-fi · تحميل مباشر</small>
 </div></section>
-
-<section class="pad" id="how" style="padding-top:10px"><div class="wrap flow">
-<div>
-<div class="eyebrow">طريقة العمل</div>
-<h2>من الصوت إلى الريل، خطوة خطوة</h2>
-<p style="color:var(--mut)">لا نولّد الصوت ولا نستبدله. نبدأ من صوت حقيقي مسموح لك باستخدامه، ونرسم حوله مشهدًا يليق بكل عبارة.</p>
-<div class="lessons" role="group" aria-label="مراحل صناعة المقطع">
+<div class="wrap more7">
+<details id="scenes"><summary>شاهد أعمالنا على إنستغرام</summary><div class="gallery">
+<a href="https://www.instagram.com/reel/DhiEboAvy0v/"><figure><img src="assets/ya-man-yara.jpg" alt="غلاف مقطع يا من يرى دبيب النملة السوداء" loading="lazy"></figure></a>
+<a href="https://www.instagram.com/reel/DhiwRemuRWI/"><figure><img src="assets/la-tadu.jpg" alt="غلاف مقطع لا تدع على ولدك" loading="lazy"></figure></a>
+<a href="https://www.instagram.com/reel/DhhYZxcO8Y2/"><figure><img src="assets/arba-kalimat.jpg" alt="غلاف مقطع أربع كلمات: اللهم اغفر لي وارحمني وعافني وارزقني" loading="lazy"></figure></a>
+<a href="https://www.instagram.com/reel/DhjebxNzcmL/"><figure><img src="assets/man-sam.jpg" alt="غلاف مقطع من صام يوما" loading="lazy"></figure></a>
+<a href="https://www.instagram.com/reel/Dhg1Q-HPXI9/"><figure><img src="assets/tark-alsalah.jpg" alt="غلاف مقطع ترك الصلاة أعظم من الزنا" loading="lazy"></figure></a>
+</div>
+</details>
+<details id="how"><summary>كيف نصنع الريل؟</summary><div class="flow"><div><div class="lessons" role="group" aria-label="مراحل صناعة المقطع">
 <button aria-pressed="true"><b>١</b>تفريغ الصوت <span>Muse</span></button>
 <button aria-pressed="false"><b>٢</b>كتابة وصف المشهد <span>ChatGPT</span></button>
 <button aria-pressed="false"><b>٣</b>تحريك المشهد <span>ChatGPT / Claude</span></button>
@@ -377,91 +386,18 @@ header{background:#fff9ebf7}.brand .mark{background:url(sun.svg) center/contain;
 <div class="lesson"><div class="example"><span>مثال تطبيقي</span><b dir="ltr" id="number">01 / 04</b></div>
 <canvas width="750" height="330" id="sample" aria-label="مثال بصري لمراحل تحويل عبارة إلى مشهد"></canvas>
 <div aria-live="polite"><h3 id="topic"></h3><p id="ask"></p></div>
-<div class="example"><button class="textlink" id="copyStep">انسخ الأمر</button><button id="nextStep">الخطوة التالية ←</button></div></div></div></section>
-<section class="pad"><div class="wrap">
-<div class="intro"><div class="eyebrow">لماذا تبدو مقاطعنا هكذا؟</div>
-<h2>تفاصيل تصنع فرقًا في الريل</h2></div>
-<div class="cards">
-<div class="card"><div class="ic">◍</div><h3>مكان حقيقي لكل عبارة</h3><p>بحر ومدينة وبذرة وشروق: المشهد يشرح ما يُقال، لا يزيّنه فقط.</p></div>
-<div class="card"><div class="ic">✎</div><h3>كل كلمة في لحظتها</h3><p>تظهر العبارة مع نطقها تمامًا، فيُقرأ المقطع حتى وهو صامت.</p></div>
-<div class="card"><div class="ic">♡</div><h3>صوت حقيقي دائمًا</h3><p>لا أصوات مولّدة في المقاطع القصيرة؛ الصدق يبدأ من الصوت.</p></div>
-<div class="card"><div class="ic">☾</div><h3>ضوابط تحترم المحتوى</h3><p>بلا موسيقى، وبلا تجسيد للأنبياء والصحابة، والمصدر مذكور.</p></div>
+<div class="example"><button class="textlink" id="copyStep">انسخ الأمر</button><button id="nextStep">الخطوة التالية ←</button></div></div></div></details>
+<details id="faq"><summary>الشراء والمساعدة</summary>
+<p>فكّ ضغط الحزمة وافتح <bdi>00-START.html</bdi> على الكمبيوتر. اشتراكات الأدوات والصوت غير مشمولة.</p>
+<p>تحتاج مساعدة بعد الشراء؟ أرسل كلمة «مساعدة» <a href="https://www.instagram.com/nooralawwaleen/">على الخاص في إنستغرام</a>.</p>
+</details>
 </div>
-
-<div class="intro" style="margin-top:84px"><div class="eyebrow">الغلاف</div>
-<h2>ماذا يفهم المشاهد من الغلاف؟</h2>
-<p>ثلاثة أغلفة حقيقية من مقاطعنا المنشورة. اختر واحدًا لترى لماذا يعمل.</p></div>
-<div class="covers">
-<button class="cover" aria-pressed="true" data-note="«يا من يرى»: مشهد واحد ضخم (النملة) وعنوان قصير يثير الفضول — وصل إلى 1,594,402 مشاهدة على إنستغرام حتى ٣٠ ديسمبر ٢٠٢٦."><img src="assets/ya-man-yara.jpg" alt="غلاف يا من يرى" loading="lazy"><span class="cap"><span>من مقاطعنا</span><b>يا من يرى دبيب النملة السوداء</b><span>@nooralawwaleen</span></span></button>
-<button class="cover" aria-pressed="false" data-note="«أربع كلمات»: العبارة نفسها هي العنوان، ومشهد سجود ليلي يشرحها قبل أن يبدأ الصوت."><img src="assets/arba-kalimat.jpg" alt="غلاف أربع كلمات" loading="lazy"><span class="cap"><span>من مقاطعنا</span><b>اللهم اغفر لي وارحمني وعافني وارزقني</b><span>@nooralawwaleen</span></span></button>
-<button class="cover" aria-pressed="false" data-note="«من صام يومًا»: تباين النار والمائدة يلخّص وعد الحديث في صورة واحدة."><img src="assets/man-sam.jpg" alt="غلاف من صام يوما" loading="lazy"><span class="cap"><span>من مقاطعنا</span><b>من صام يومًا</b><span>@nooralawwaleen</span></span></button>
-</div>
-<p id="coverNote">«يا من يرى»: مشهد واحد ضخم (النملة) وعنوان قصير يثير الفضول — وصل إلى 1,594,402 مشاهدة على إنستغرام حتى ٣٠ ديسمبر ٢٠٢٦.</p>
-</div></section>
-
-<section class="pad guide" id="guide"><div class="wrap">
-<div class="eyebrow">دليل استوديو نور</div>
-<h2>أسرار صناعة مقاطع نور الأولين</h2>
-<p class="lead">كتاب من ٣٢ صفحة وشرح مصوّر يأخذك من أول صوت إلى أول ريل منشور، بنفس الطريقة التي نصنع بها مقاطع القناة.</p>
-<div class="includes">
-<div><b>٣٢ صفحة</b> شرحًا مصوّرًا خطوة بخطوة</div>
-<div><b>١٥ أمرًا</b> جاهزًا للنسخ والتعديل</div>
-<div><b>٤ مشاريع</b> تدريب: البحر وبغداد والبذرة والضحى</div>
-<div><b>أدوات توقيت</b> لمطابقة الكلمات مع الصوت</div>
-<div><b>تصدير MP4</b> صامت من المشاريع المعدّلة</div>
-<div><b>ابدأ من هنا</b> افتح 00-START.html بعد فكّ الضغط</div>
-</div>
-<div class="compare"><div><h3>التجربة المجانية</h3><p>٥ أساليب إنتاج و٤ مشاهد و١٢ طابعًا لونيًا، مع مولّد برومبتات مجاني. جرّب عبارة واحدة مع صوتك واحفظ لقطة أو فيديو قصيرًا على متصفح يدعم التسجيل.</p></div><div><h3>داخل الدليل</h3><p>تعلّم بناء مشاهد جديدة لكل عبارة، وربطها بتوقيت الكلام. عدّل ملفات المشاريع وصدّر الفيديو ثم أضف الصوت في المونتاج.</p></div></div>
-<div class="offers">
-<a href="https://ko-fi.com/s/9ce343364f"><span class="tag">النسخة العربية</span><strong>$7.99</strong><span>شراء عبر Ko-fi ↗</span></a>
-<a href="https://ko-fi.com/s/41b12e6b64"><span class="tag">English version</span><strong>$7.99</strong><span>Buy on Ko-fi ↗</span></a>
-<a class="best" href="https://ko-fi.com/s/b645c2bb0b"><span class="tag">النسختان معًا · وفّر $3.99</span><strong>$11.99</strong><span>شراء عبر Ko-fi ↗</span></a>
-</div>
-<small>دفعة واحدة بالدولار للدليل، والتحميل مباشرة بعد الشراء من Ko-fi. اشتراكات أدوات الذكاء الاصطناعي والتسجيلات الصوتية غير مشمولة.</small>
-</div></section>
-
-<section class="pad"><div class="wrap">
-<div class="free">
-<div>
-<div class="eyebrow">مكتبة نور</div>
-<h2>كتبنا صارت مجانية</h2>
-<p>قصص الصحابة وحزم نور على Ko-fi متاحة الآن مجانًا للجميع. الدليل وحده يبقى مدفوعًا، لأنه يعلّمك الصناعة نفسها.</p>
-<p style="margin-top:24px"><a class="btn" href="https://ko-fi.com/nooralawwaleen/shop">تصفّح المكتبة المجانية ↗</a></p>
-</div>
-<div class="shelf">
-<div>سلمان الفارسي <span>مجاني</span></div>
-<div>بلال بن رباح <span>مجاني</span></div>
-<div>صهيب الرومي <span>مجاني</span></div>
-<div>حزمة نور والمكتبة الكاملة <span>مجاني</span></div>
-</div>
-</div>
-</div></section>
-
-<section class="pad" id="faq" style="padding-top:6px"><div class="wrap">
-<div class="eyebrow">أسئلة قبل أن تبدأ</div>
-<h2>قبل ما تبدأ</h2>
-<details><summary>وين يروح الملف الصوتي؟</summary><p>يفتحه المتصفح على جهازك فقط. نستخدم منه المدة التي اخترتها، ولا نرفع الملف أو نفرّغ كلامه تلقائيًا. اكتب عبارتك بنفسك، واضغط إزالة متى ما حبيت.</p></details>
-<details><summary>كيف أحفظ الفيديو؟</summary><p>اضغط تصدير فيديو، واترك الصفحة مفتوحة إلى أن ينتهي المشهد. اضغط تنزيل الفيديو بعدها. إذا ما دعم متصفحك التسجيل، جرّب متصفحًا آخر أو احفظ لقطة PNG.</p></details>
-<details><summary>هل أقدر أجرّب من الجوال؟</summary><p>نعم، التجربة هنا تعمل من الجوال. لتعديل مشاريع الدليل بعد التحميل وتصدير MP4 ننصح بمتصفح كروم على الكمبيوتر.</p></details>
-<details><summary>هل لازم أشترك بالمنصات كلها؟</summary><p>لا. التجربة وملفات التدريب تعمل محليًا على جهازك. لتوليد مشاهد جديدة اختر الأدوات المتاحة لك، وتختلف المزايا حسب حسابك. الموقع لا يتصل بحساباتك تلقائيًا.</p></details>
-<details><summary>هل يولّد الدليل صوتًا؟</summary><p>لا، وهذا مقصود. تبدأ من صوتك أو صوت متحدث أذن لك باستخدامه، لأن الصدق يبدأ من الصوت الحقيقي.</p></details>
-<details><summary>وش أفتح بعد الشراء؟</summary><p>فكّ ضغط ابدأ من هنا وافتح 00-START.html ثم جرّب مشروع البذرة أولًا. ريل دعاء يونس مثال من القناة ولا يدخل ضمن الحزمة.</p></details>
-<details><summary>كيف أستلم الملف؟</summary><p>بعد الدفع على Ko-fi يفتح لك رابط التحميل مباشرة، ويصلك أيضًا على بريدك.</p></details>
-<details><summary>كيف أطلب المساعدة؟</summary><p>بعد الشراء أرسل كلمة «مساعدة» على الخاص في إنستغرام واذكر الخطوة التي وقفت معك: <a class="textlink" href="https://www.instagram.com/nooralawwaleen/" dir="ltr">@nooralawwaleen ↗</a></p></details>
-</div></section>
-
-<section class="final"><div class="wrap">
-<h2>صوتك يستحق مشهدًا يليق به</h2>
-<p>جرّب مشهدًا الآن مجانًا، وإذا أعجبك الإحساس فالدليل يعلّمك الطريقة كاملة من أول عبارة إلى النشر.</p>
-<a class="btn gold" href="#guide">احصل على الدليل</a>
-</div></section>
 </main>
 <footer><div class="wrap">
 <span>© نور الأولين · Noor Al-Awwaleen</span>
-<span><a href="https://www.instagram.com/nooralawwaleen/">إنستغرام ↗</a> · <a href="https://ko-fi.com/nooralawwaleen">Ko-fi ↗</a> · <a href="https://athar-phi-lake.vercel.app">أَثَر ↗</a></span>
+<span><a href="https://www.instagram.com/nooralawwaleen/">إنستغرام ↗</a> · <a href="https://ko-fi.com/nooralawwaleen/shop">المكتبة المجانية ↗</a> · <a href="https://athar-phi-lake.vercel.app">أَثَر ↗</a></span>
 <a href="#home">العودة للأعلى ↑</a>
 </div></footer>
-<a class="buyBar" hidden href="#guide">تصفّح الدليل <b dir="ltr">$7.99</b></a>
 <dialog id="recordBox" aria-labelledby="recordTitle"><h3 id="recordTitle">جاري تجهيز الفيديو</h3><progress id="meter" max="1" value="0"></progress><p id="recordNote"></p><div><a class="btn" id="downloadClip" hidden>تنزيل الفيديو</a><button id="cancelClip">إلغاء</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -709,11 +645,30 @@ $('#exportClip').onclick=async()=>{
   if(sound)sound.start(r.begin,offset(),state.dur);
  }catch{stopClip(true);stream?.getTracks().forEach(t=>t.stop());report('التسجيل غير متاح هنا. جرّب متصفحًا حديثًا أو احفظ صورة PNG.');$('#cancelClip').textContent='إغلاق'}
 };
-function buyBar(){
- const h=innerHeight,trial=$('#try').getBoundingClientRect(),gen=$('#prompts').getBoundingClientRect();
- $('.buyBar').hidden=scrollY<h*.75||(gen.top<h&&gen.bottom>0)||$('#guide').getBoundingClientRect().top<h||(trial.top<h&&trial.bottom>0);
+const switch7=$('.switch7');
+function panels7(move){
+ const hash=location.hash;
+ if(hash==='#try'||hash==='#prompts'||!hash||hash==='#home'){
+  const prompts=hash==='#prompts';
+  if(prompts&&source)pauseStudio();
+  $('#try').hidden=prompts;$('#prompts').hidden=!prompts;
+  $$('.switch7 a').forEach(a=>a.setAttribute('aria-current',a.hash===(prompts?'#prompts':'#try')?'true':'false'));
+  if(move&&['#try','#prompts'].includes(hash))switch7.scrollIntoView({block:'start',behavior:'instant'});
+ }
+ if(['#scenes','#how','#faq'].includes(hash)){
+  $(hash).open=true;if(move)$(hash).scrollIntoView({block:'start'})
+ }
 }
-addEventListener('scroll',buyBar,{passive:true});addEventListener('resize',buyBar);buyBar();
+panels7(false);
+addEventListener('hashchange',()=>panels7(true));
+document.addEventListener('click',event=>{
+ const a=event.target.closest('a[href^="#"]');
+ if(!a||event.ctrlKey||event.metaKey||event.shiftKey)return;
+ if(['#try','#prompts','#how','#scenes','#faq'].includes(a.hash)){
+  event.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);panels7(true)
+ }
+});
+addEventListener('load',()=>{if(location.hash)panels7(true)});
 let style=0;
 const looks=[
  ['قص ورقي','القص الورقي السينمائي','طبقات ورق مقصوص وظلال ناعمة وعمق بين المقدمة والخلفية.','ابنِ ثلاث طبقات على الأقل بحواف ورقية وظلال تماس. حرّك المقدمة أسرع من الأفق ومرّر الضوء على الحواف.'],
@@ -978,7 +933,7 @@ function paintStyle(c,w,h,t,k){
 }
 function setStyle(i){
  style=i;$$('.styles button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('.styleLabel').textContent=looks[i][1]+' · '+looks[i][2];
+ $('.styleLabel').textContent=looks[i][1];
  if(!state.playing&&state.t<.1)state.t=.68;
 }
 looks.forEach(([title,name],i)=>{
@@ -1029,7 +984,7 @@ function updateCount(){
  $('#count5').textContent=list.length+' / 24 مشهد';
  $('#seconds').readOnly=timed;
  if(timed)$('#seconds').value=list.at(-1).end;
- $('#timingHint').textContent=timed?'المدة من آخر توقيت كتبته':'التوقيت تقديري حسب طول كل سطر';
+ $('#timingHint').textContent=timed?'المدة من آخر توقيت كتبته':'توقيت تقديري';
 }
 function schedule(list,d){
  if(list[0].start!==null)return;
