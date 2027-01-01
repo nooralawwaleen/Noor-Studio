@@ -377,7 +377,34 @@ html[dir=ltr] body,html[dir=ltr] .hero h1,.dintro h2{font-family:Tajawal,Arial,s
 .dark11 .dcard input[type=color]{padding:3px}
 body:has(#director:not([hidden])) #pro10{display:none}
 #dshots .drow label:last-child{flex:1.65}
-@media(max-width:760px){html[dir=ltr] .pitch{text-align:center}.hero .art{right:auto!important;transform-origin:center}html[dir=ltr] .hero .art{transform:none}.dcard .drow select{font-size:16px!important}.stage{top:calc(62px + env(safe-area-inset-top))}.hero .actions{justify-content:center}}</style></head>
+@media(max-width:760px){html[dir=ltr] .pitch{text-align:center}.hero .art{right:auto!important;transform-origin:center}html[dir=ltr] .hero .art{transform:none}.dcard .drow select{font-size:16px!important}.stage{top:calc(62px + env(safe-area-inset-top))}.hero .actions{justify-content:center}}</style><style>#quick12{max-width:620px;padding:22px 0 44px;--qink:#073f40;--qcard:#fff;--qtint:#edf5ef;--qedge:#c6dad2;color:var(--qink)}
+.dark11 #quick12{--qink:#f6edda;--qcard:#112e33;--qtint:#173d42;--qedge:#48666b}
+body.guided12 :is(nav,#guide,.more7,#install11,#installHelp,footer,#upsell11){display:none!important}
+.qtop,.qline,.qfoot,#qintro{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#quick12 button:not(.btn),#quick12 a{color:var(--qink);font-weight:700;min-height:38px;display:inline-flex;align-items:center;justify-content:center}
+.qtop{font-size:15px}.qtop button,#qexample{text-decoration:underline;text-underline-offset:4px}
+#qprogress{width:100%;display:block;height:7px;border-radius:12px;overflow:hidden;border:none;appearance:none;background:var(--qedge);margin:6px 0 18px;accent-color:#c8812c}
+#qprogress::-webkit-progress-bar{background:var(--qedge)}#qprogress::-webkit-progress-value{background:#d38b32;border-radius:12px;transition:width .25s}
+.qpanel{background:var(--qcard);border-radius:22px;padding:clamp(15px,4vw,30px);box-shadow:0 12px 38px #04232210}
+#quick12 h2{font:900 clamp(24px,5vw,32px)/1.4 Tajawal,Arial,sans-serif;outline:none;margin:0 0 8px;color:inherit}
+#quick12 :is(input,textarea,select){display:block;border:1px solid var(--qedge);width:100%;border-radius:13px;padding:11px;color:inherit;background:var(--qcard);font:500 17px/1.55 Tajawal,Arial,sans-serif}
+#quick12 #qout{font:15px/1.6 Arial,sans-serif;max-height:34svh}
+#quick12 :is(input,textarea,select):focus-visible{outline:2px solid #ce8d40}
+#quick12 p,#qintro{font-size:16px;line-height:1.6;margin:6px 0 12px}
+#qintro,#quick12 .qh,#qback,#qclose{background:var(--qtint);border-radius:14px;padding:10px 14px}
+#quick12 .qh{border-radius:50%;min-width:36px;padding:4px;font-size:18px}
+.qline{font-size:16px;font-weight:700;margin:8px 0 5px}
+.qfoot{margin-top:18px}.qfoot .btn{flex:1;justify-content:center;font-size:17px;padding:12px}
+#qstyles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#qstyles button{flex-direction:column;gap:3px;line-height:1.25;border:2px solid transparent;padding:4px;border-radius:13px;font-size:14px}
+#qstyles span{display:block;width:100%;height:clamp(68px,16vw,102px);border-radius:9px}
+#qstyles button[aria-pressed=true]{background:var(--qtint);border-color:#d28b30}
+#qmore{padding:12px 0 0}#qmore summary{font-size:15px;cursor:pointer}
+#qnote{display:block;text-align:center;margin-top:10px;font-size:14px}
+#qerror:not(:empty){background:#ffe6d3;color:#762700;padding:8px;border-radius:10px}
+@media(max-width:500px){#quick12{padding-top:6px}#qstyles button{font-size:12px}.qpanel{padding:15px}#quick12 p,#qintro{font-size:15px}.qline{font-size:15px}}
+#qnext{white-space:nowrap}@media(max-width:370px){#quick12 #qnext{font-size:15px;padding-inline:6px}}
+</style></head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>استوديو نور</a>
@@ -389,10 +416,46 @@ body:has(#director:not([hidden])) #pro10{display:none}
 <div class="wrap"><div class="pitch">
 <div class="eyebrow">من صُنّاع نور الأولين</div>
 <h1>خذ مقطعًا صوتيًا،<br><em>واصنع منه ريلًا</em></h1>
-<p>جرّب مشهدًا مجانًا أو حوّل فكرتك إلى برومبت إنجليزي.</p>
-<div class="actions"><a class="btn" href="#director"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg><span data-en="Open Director">ابدأ مع المخرج</span></a><a class="textlink" href="#try" data-en="Try a scene ↓">جرّب مشهدًا ↓</a></div>
+<p data-en="Turn your idea into an English prompt in three steps.">حوّل فكرتك إلى برومبت إنجليزي في ٣ خطوات.</p>
+<div class="actions"><a class="btn" href="#start"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg><span data-en="Start creating your reel">ابدأ صناعة مقطعك</span></a></div>
 </div></div>
 <button id="motion" aria-label="إيقاف حركة الغلاف">Ⅱ</button></section>
+<section id="quick12" class="wrap" hidden>
+<div class="qtop"><a href="#home" data-en="Home">الرئيسية</a><span id="qstep"></span><button id="qtour" data-en="How it works">كيف أبدأ؟</button></div>
+<progress id="qprogress" max="3" value="1"></progress>
+<div id="qintro" hidden><span data-en="Enter a line, pick a style, then copy the English prompt into your AI tool.">اكتب جملة، اختر شكل المقطع، ثم انسخ البرومبت الإنجليزي للأداة اللي تستخدمها.</span><button id="qclose" data-en="Got it">فهمت</button></div>
+<div class="qpanel">
+<h2 tabindex="-1" id="qtitle"></h2>
+<div id="qone">
+<div class="qline"><label for="qtext" data-en="One scene per line">كل سطر مشهد</label><button id="qexample" data-en="Try an example">جرّب مثالًا</button></div>
+<textarea id="qtext" dir="auto" rows="4" maxlength="8000" data-hint="A small boat sails into the sunrise…" placeholder="مثلاً، قارب صغير يبحر مع شروق الشمس…"></textarea>
+<div class="qline"><label for="qkind" data-en="How should the text be used?">كيف نستخدم النص؟</label><button class="qh" aria-controls="qabout">؟</button></div>
+<p id="qabout" hidden data-en="Ideas guide the visuals. Captions appear exactly as written. Recitation preserves the verse and its marks.">الفكرة تصف المشهد. العبارة تظهر كما كتبتها. التلاوة تحفظ نص الآية وتشكيلها.</p>
+<select id="qkind"><option value="idea" data-en="Idea for the visuals">فكرة للمشهد</option><option value="script" data-en="Exact on-screen captions">عبارات تظهر على الشاشة</option><option value="quran" data-en="Quran recitation">تلاوة قرآنية</option></select>
+</div>
+<div id="qtwo" hidden>
+<div class="qline"><span id="qchosen"></span><button class="qh" aria-controls="qstylehelp">؟</button></div>
+<p id="qstylehelp" hidden></p>
+<div id="qstyles"></div>
+<div class="qline"><label for="qapp" data-en="Where will you paste your prompt?">وين بتستخدم البرومبت؟</label><button class="qh" aria-controls="qapphelp">؟</button></div>
+<p id="qapphelp" hidden data-en="ChatGPT and Claude get HTML animation instructions. Muse gets a transcription or editing brief for your media.">لإنشاء مشاهد HTML اختر ChatGPT أو Claude. لتفريغ الصوت أو مونتاج ملفاتك اختر Muse.</p>
+<select id="qapp" dir="ltr"><option>ChatGPT</option><option>Claude</option><option>Muse</option></select>
+<details id="qmore"><summary data-en="Advanced options">خيارات متقدمة</summary>
+<div class="qline"><label for="qseconds" data-en="Duration in seconds">المدة بالثواني</label><button class="qh" aria-controls="qtimehelp">؟</button></div>
+<p id="qtimehelp" hidden data-en="Leave blank for automatic timing, or allow at least one second per scene.">اتركها فارغة للتوقيت التلقائي، أو حدد ثانية على الأقل لكل مشهد.</p>
+<input type="number" id="qseconds" min="1" max="300" step="any">
+<div class="qline"><label for="qformat" data-en="Frame">المقاس</label><button class="qh" aria-controls="qframehelp">؟</button></div>
+<p id="qframehelp" hidden data-en="Vertical for Reels, landscape for YouTube, square for posts.">العمودي للريلز والأفقي ليوتيوب والمربع للمنشورات.</p><select id="qformat"></select>
+<div class="qline"><label for="qpace" data-en="Pace">الإيقاع</label><button class="qh" aria-controls="qpacehelp">؟</button></div>
+<p id="qpacehelp" hidden data-en="Smooth is a good default. Use fast for action and calm for reflective scenes.">الانسيابي مناسب للبداية، والسريع للحركة، والهادئ للتأمل.</p><select id="qpace"></select>
+</details>
+</div>
+<div id="qthree" hidden><p id="qtip"></p><textarea id="qout" aria-label="English prompt" dir="ltr" lang="en" rows="8"></textarea></div>
+<p id="qerror" role="alert"></p>
+<div class="qfoot"><button id="qback" data-en="Back">رجوع</button><button id="qnext" class="btn"></button></div>
+<small id="qnote" role="status"></small>
+</div>
+</section>
 <div class="switch7" aria-label="الأدوات المجانية"><a href="#director" data-en="Director">المخرج</a><a href="#try">تجربة المشاهد</a><a href="#prompts">مولّد البرومبت</a></div>
 <div class="tools10"><button id="pro10" aria-pressed="false">إعدادات المحترف</button><button id="projects10" aria-expanded="false" aria-controls="shelf">مشاريعي</button><a href="#how">كيف أبدأ؟</a></div>
 <div id="shelf" class="wrap" hidden>
@@ -856,6 +919,7 @@ function panels7(move){
  if(['#scenes','#how','#faq','#clients11'].includes(hash)){
   $(hash).open=true;if(move)$(hash).scrollIntoView({block:'start'})
  }
+ window.showQuick12?.(move);
 }
 panels7(false);
 addEventListener('hashchange',()=>panels7(true));
@@ -1404,7 +1468,7 @@ function schedule(list,d){
  list.forEach((r,i)=>{sum+=weights[i];r.start=last;r.end=last=+(i+1+(d-list.length)*sum/total).toFixed(3)})
 }
 const sec=n=>Number.isInteger(n)?n+'.0':String(n);
-function direct(r,i,n,s,prev){
+function direct(r,i,n,s,prev,kind,imported){
  const text=r.text.normalize('NFD').replace(/[\u064B-\u065F\u0670\u0640]/g,'');
  const key=imported?.scene||cueRules.find(([re])=>re.test(text))?.[1];
  const lenses=['Wide establishing view with foreground occlusion','Medium tracking shot at subject height','Extreme close-up on the point of change','Overhead view revealing the spatial relationship','Low-angle reveal with a stable horizon'];
@@ -1417,24 +1481,18 @@ function direct(r,i,n,s,prev){
  const span=r.end-r.start,a=+(r.start+span*.18).toFixed(3),b=+(r.start+span*.8).toFixed(3);
  const repeated=key&&prev&&cueRules.some(([re,id])=>id===key&&re.test(prev.text));
  const title='SCENE '+String(i+1).padStart(2,'0')+'  ['+sec(r.start)+' – '+sec(r.end)+' s]';
- const label=$('#kind6').value==='idea'?'Creative brief':'Verbatim source';
- const guided=$('#kind6').value==='idea'&&/^[A-Za-z]/.test(r.text);
+ const label=kind==='idea'?'Creative brief':'Verbatim source';
+ const guided=kind==='idea'&&/^[A-Za-z]/.test(r.text);
  const lead=guided&&!r.note?'Stage the supplied visual event directly. Begin just before the main action.':r.note?'Follow this shot direction exactly — «'+r.note+'».':repeated?'Continue the existing action from a new angle. Do not reset its progress.':beats[0];
  const framing=i===0?'Start with the subject already visible in frame one':i===n-1?'Resolve the sequence with a composed final shot':lenses[(i+s)%lenses.length];
  const action=guided&&!r.note?'Animate this specific event — '+r.text+'.':r.note?'Stage the specified action with a clear cause, physical response and readable outcome.':beats[1];
  const exit=guided&&!r.note?'Hold the resulting composition long enough to register the change.':r.note?'Settle on the result of the directed action.':beats[2];
  return [title,label+' — «'+r.text+'»',framing+'.',artRules[s][1+i%3],span<1.5?'Single continuous beat — '+lead+' '+action:'At '+sec(r.start)+' s — '+lead+'\nAt '+sec(a)+' s — '+action+'\nAt '+sec(b)+' s — '+exit,i===n-1?'Finish cleanly at '+sec(r.end)+' s with a fully rendered frame.':'Carry screen direction through the cut at '+sec(r.end)+' s.'].join('\n')
 }
-function generate5(){
- updateCount();const list=parseShots(),d=+$('#seconds').value,model=$('#model').value,s=$('#art5').selectedIndex,extra=$('#extra5').value.trim(),timed=list.some(x=>x.start!==null);
- const error=!list.length||list.some(x=>!x.text)?(EN?'Enter a line or idea for each shot.':'اكتب فكرة أو عبارة في كل سطر.'):list.length>150?(EN?'Use up to 150 shots.':'استخدم ١٥٠ مشهدًا أو أقل.'):timed&&list.some((x,i)=>x.start===null||x.end<=x.start||(i&&x.start<list[i-1].end))?(EN?'Enter non-overlapping start and end times for every line.':'اكتب بداية ونهاية لكل سطر بالثواني، بالترتيب ومن دون تداخل.'):!timed&&d<list.length?(EN?'Allow at least one second per line or enter exact times.':'أضف ثانية لكل سطر على الأقل أو اكتب التوقيت يدويًا.'):d<.1||d>300?(EN?'Choose a duration up to 300 seconds.':'اختر مدة حتى ٣٠٠ ثانية.'):'';
- $('#err5').textContent=error;
- if(error){$('#basic10').textContent='';if(!dirty)$('#output5').value='';$('#notice5').textContent=(EN?'Check the input to refresh the result.':'صحّح المدخلات لتحديث النتيجة.');return false}
- if(dirty&&!confirm((EN?'Replace your edits with the new prompt?':'استبدال تعديلاتك بالبرومبت الجديد؟')))return false;
- schedule(list,d);
- const [name,material,motion]=techniques[s],muse=model==='Muse',noor=$('#noor5').checked||$('#kind6').value==='quran',idea=$('#kind6').value==='idea';
- const [w,h]=[[1080,1920],[1920,1080],[1080,1080]][$('#format5').selectedIndex];
- const quran=$('#kind6').value==='quran';
+function compose12(list,d,model,s,extra,timed,kind,identity,fmt,pace,imported){
+ const [name,material,motion]=techniques[s],muse=model==='Muse',noor=identity||kind==='quran',idea=kind==='idea';
+ const [w,h]=[[1080,1920],[1920,1080],[1080,1080]][fmt];
+ const quran=kind==='quran';
  const brand=storage11('brand');
  const parts=[
  (noor?'NOOR AL-AWWALEEN':'ORIGINAL PRODUCTION')+'  /  '+name+'\n'+model+'  •  '+w+' × '+h+' px  •  '+sec(d)+' seconds  •  '+list.length+' shots',
@@ -1443,16 +1501,26 @@ function generate5(){
  quran?'QURAN RECITATION REQUIREMENTS\nUse only the supplied Arabic verse text verbatim, including every diacritic and pause mark. Never reconstruct missing words. Do not invent translations, verse numbers, commentary or sources. If a translation or reference has been explicitly supplied, reproduce it exactly in a separate line. Use respectful natural scenery and restrained movement. Never depict Allah. Never personify the unseen. Use a light without human form for prophets if the narrative calls for it. Keep sacred text out of decorative masks, distortion and particle effects. Check each phrase against the recitation before calling the timing final.':'',
  '03   ART DIRECTION  /  '+name+'\n'+artRules[s][0]+'\n'+material+'\n'+motion+'\n'+(noor?'Use the Noor visual identity. Favor midnight navy #071D36, luminous gold #FFD76A and warm ivory #FFF4D9. For ink work, keep the background ivory. No lanterns, music, faces, or depictions of prophets or companions. Do not invent verses, religious sources or translations. Represent a prophet, if relevant, only with soft light without a body or outline.':'Select a coherent palette with a single focal accent. Keep wardrobe, scale, light source and object construction consistent across cuts.'),
  'If a style reference is attached, use its materials, lighting and visual language. Keep the subject and setting from the script. Do not introduce boats, waves or sunsets unless requested.',
- '04   CAMERA AND MOTION\n'+['Use continuous ease-in and ease-out, smooth tracking and stable horizons. Match motion vectors across cuts.','Lead with action. Stagger entrances by a few frames and cut on a meaningful gesture. Avoid repeated crash zooms, flashing or shake.','Use long, steady moves and soft changes of focus. Keep subtle secondary movement alive during holds.'][$('#pace5').selectedIndex]+' Use one dominant action per beat. Respect gravity, weight, overlap and natural follow-through. Keep the subject fully readable under captions.',
+ '04   CAMERA AND MOTION\n'+['Use continuous ease-in and ease-out, smooth tracking and stable horizons. Match motion vectors across cuts.','Lead with action. Stagger entrances by a few frames and cut on a meaningful gesture. Avoid repeated crash zooms, flashing or shake.','Use long, steady moves and soft changes of focus. Keep subtle secondary movement alive during holds.'][pace]+' Use one dominant action per beat. Respect gravity, weight, overlap and natural follow-through. Keep the subject fully readable under captions.',
  imported?'05   STUDIO SETTINGS\n'+imported.info:'05   COMPOSITION\nCompose for '+(h>w?'a full-bleed vertical phone screen. Keep the right-side interaction rail and lower 18% clear of important details.':h===w?'a square feed. Keep the action inside a centered square with generous edge clearance.':'a widescreen frame. Balance opposing thirds and protect the centre from distracting detail.')+' No borders, mock phones or branding unless specified.',
  brand&&!imported?'BRAND KIT\n'+brandLine11(brand):'',
- '06   SHOT LIST  /  '+(timed?'CREATOR TIME CODES':'ESTIMATED FROM WORD COUNTS')+'\nUse absolute seconds. '+(timed?'Honor the exact intervals. Keep the environment moving in gaps without showing the next line early.':'Check suggested cuts against the actual recording before final synchronization.')+' Source meaning and explicit scene notes override any suggested imagery.\n\n'+list.map((r,i)=>direct(r,i,list.length,s,list[i-1])).join('\n\n'),
+ '06   SHOT LIST  /  '+(timed?'CREATOR TIME CODES':'ESTIMATED FROM WORD COUNTS')+'\nUse absolute seconds. '+(timed?'Honor the exact intervals. Keep the environment moving in gaps without showing the next line early.':'Check suggested cuts against the actual recording before final synchronization.')+' Source meaning and explicit scene notes override any suggested imagery.\n\n'+list.map((r,i)=>direct(r,i,list.length,s,list[i-1],kind,imported)).join('\n\n'),
  '07   TYPE AND TIMING\n'+(idea?'Use only concise titles explicitly requested by the creator. Otherwise keep the picture free of text.':'Show the full phrase on its first cue without a fade delay. Clear it at the end cue. If word timestamps exist, highlight only the current word. Never invent word-level sync.')+' Shape Arabic as complete right-to-left runs in '+(imported?.font||brand?.font||'Amiri')+'. Wrap at word boundaries and measure actual glyphs including diacritics. Keep text within 82% of frame width. Use an unobtrusive contrast treatment and a stable baseline. Set any supplied English translation separately below the Arabic.',
  '08   DELIVERY AND AUDIO\n'+(muse?'Use the authorized original track exactly once. Check for audio already embedded in the footage. Align cuts with speech and preserve natural pauses. If sound is missing, leave the preview silent. Provide a time-coded review list and wait for approval before posting.':'Silent output. Use a fixed '+w+' × '+h+' render surface and a single time-based render(t) function. Expose window.seek(t) in seconds. Seed procedural details once so seeking and replay are reproducible. Wait for document.fonts.ready and asset decoding. No external requests. Keep play, pause, replay, scrub and video download controls outside the exported frame. Detect MediaRecorder support, prefer a compatible MP4 or WebM codec and match the extension to the actual format.'),
  '09   FINAL CHECK\nInspect the first frame, every cut and the exact final frame. Check RTL shaping, clipped highlights, repeated text, empty frames, timing drift and total runtime. Report any unverified checks. '+(muse?'Return a preview and any missing media requirements.':model==='Claude'?'Present one runnable HTML Artifact with complete source.':'Return one downloadable HTML file, or one complete HTML code block if file delivery is unavailable.')
  ];
+ return {prompt:parts.map(x=>x.trim()).filter(Boolean).join('\n\n'),name,muse}
+}
+function generate5(){
+ updateCount();const list=parseShots(),d=+$('#seconds').value,model=$('#model').value,s=$('#art5').selectedIndex,extra=$('#extra5').value.trim(),timed=list.some(x=>x.start!==null);
+ const error=!list.length||list.some(x=>!x.text)?(EN?'Enter a line or idea for each shot.':'اكتب فكرة أو عبارة في كل سطر.'):list.length>150?(EN?'Use up to 150 shots.':'استخدم ١٥٠ مشهدًا أو أقل.'):timed&&list.some((x,i)=>x.start===null||x.end<=x.start||(i&&x.start<list[i-1].end))?(EN?'Enter non-overlapping start and end times for every line.':'اكتب بداية ونهاية لكل سطر بالثواني، بالترتيب ومن دون تداخل.'):!timed&&d<list.length?(EN?'Allow at least one second per line or enter exact times.':'أضف ثانية لكل سطر على الأقل أو اكتب التوقيت يدويًا.'):d<.1||d>300?(EN?'Choose a duration up to 300 seconds.':'اختر مدة حتى ٣٠٠ ثانية.'):'';
+ $('#err5').textContent=error;
+ if(error){$('#basic10').textContent='';if(!dirty)$('#output5').value='';$('#notice5').textContent=(EN?'Check the input to refresh the result.':'صحّح المدخلات لتحديث النتيجة.');return false}
+ if(dirty&&!confirm((EN?'Replace your edits with the new prompt?':'استبدال تعديلاتك بالبرومبت الجديد؟')))return false;
+ schedule(list,d);
+ const {prompt,name,muse}=compose12(list,d,model,s,extra,timed,$('#kind6').value,$('#noor5').checked,$('#format5').selectedIndex,$('#pace5').selectedIndex,imported);
  $('#basic10').textContent='Make a '+sec(d)+'-second '+name+' video about '+list.map(x=>x.text).join(' / ')+'.';
- $('#output5').value=parts.map(x=>x.trim()).join('\n\n');$('#output5').scrollTop=0;$('#tag5').textContent=model+' · EN';
+ $('#output5').value=prompt;$('#output5').scrollTop=0;$('#tag5').textContent=model+' · EN';
  $('#tip5').textContent=muse?(EN?'Attach your materials in Muse and paste the prompt.':'أرفق موادك في Muse والصق البرومبت.'):(EN?'Paste the prompt in ':'انسخ البرومبت والصقه في ')+model+(EN?' to create the scene.':' لإنشاء المشهد.');
  $('#notice5').textContent=timed?(EN?'Your time codes are preserved.':'استخدمنا توقيتك كما كتبته.'):(EN?'Check estimated timing against your audio.':'راجع التوقيت التقديري مع الصوت قبل النشر.');dirty=false;return true;
 }
@@ -1769,4 +1837,71 @@ for(const {credit,url,approved} of approvedReels11)if(approved&&/^https:\/\/www\
  const a=el11('a','▶ '+credit,'btn');a.href=url;a.target='_blank';a.rel='noopener';$('#readers11').append(a)
 }
 if(EN)Array.from($('#part11').options).forEach(o=>o.textContent=o.textContent.replace('-AR.','-EN.'));
+(()=>{
+ const hashes=['#start','#style','#result'],root=$('#quick12'),draft=storage11('quick12',{}),ids=['qtext','qkind','qapp','qseconds','qformat','qpace'];
+ let style12=draft.style??storage11('brand')?.style??0,stage=0,last=draft.last||'',edited=draft.edited??null;
+ for(const [a,b] of [['qformat','format5'],['qpace','pace5']])$('#'+a).replaceChildren(...Array.from($('#'+b).options,x=>new Option(x.textContent,x.index)));
+ ids.forEach(id=>{if(draft[id]!=null)$('#'+id).value=draft[id]});
+ const fields=()=>Object.fromEntries(ids.map(id=>[id,$('#'+id).value]));
+ function save(){const ok=keep11('quick12',{...fields(),style:style12,last,edited});$('#qnote').textContent=ok?tr('تُحفظ مسودتك تلقائيًا في هذا المتصفح.','Draft saved in this browser.') :tr('الحفظ التلقائي غير متاح. انسخ النتيجة قبل المغادرة.','Storage unavailable. Copy the result before leaving.')}
+ const lines=()=>$('#qtext').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ function auto(){return Math.min(300,lines().reduce((sum,x)=>sum+Math.max(4,Math.ceil(x.split(/\s+/).length/2.4)),0)||4)}
+ const descriptions=EN?['Paper layers and soft shadows.','Clean shapes and rhythmic transitions.','A warm watercolor storybook.','A drawing that appears stroke by stroke.','Perspective, textured materials and light.','Hand-inked outlines and vivid skies.','Backlit silhouettes with strong contrast.']:['طبقات ورق وظلال ناعمة.','أشكال واضحة وانتقالات إيقاعية.','ألوان مائية دافئة مثل كتب القصص.','رسم يظهر تدريجيًا مع حركة القلم.','منظور وعمق وإضاءة على المجسمات.','خطوط مرسومة وسماء زاهية.','ظلال واضحة أمام إضاءة خلفية.'];
+ function select(i){
+ style12=i;$('#qchosen').textContent=looks[i][1];$('#qstylehelp').textContent=descriptions[i];
+ $$('#qstyles button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))
+ }
+ order10.forEach(i=>{
+ const b=button11(looks[i][0],()=>{select(i);save()});b.dataset.i=i;b.setAttribute('aria-label',looks[i][1]);
+ const swatch=el11('span');const paint=()=>swatch.style.background='center / cover url('+$$('.styles canvas')[i].toDataURL()+')';paint();if(!i&&!ocean.naturalWidth)ocean.addEventListener('load',paint,{once:true});b.prepend(swatch);$('#qstyles').append(b)
+ });select(style12);
+ $$('.qh').forEach(b=>{const p=$('#'+b.getAttribute('aria-controls'));b.setAttribute('aria-expanded','false');b.textContent=EN?'?':'؟';b.setAttribute('aria-label',tr('شرح ','Help for ')+b.previousElementSibling.textContent);b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)}});
+ $('#qtour').onclick=()=>$('#qintro').hidden=!$('#qintro').hidden;
+ $('#qclose').onclick=()=>{$('#qintro').hidden=true;keep11('seen12',true)};
+ $('#qexample').onclick=()=>{if(lines().length&&!confirm(tr('استبدال النص بالمثال؟','Replace your text with the example?')))return;$('#qtext').value=tr('يتمايل قارب صغير فوق الأمواج\nتشرق الشمس خلف الجبال\nيتحوّل البحر إلى مرآة ذهبية','A small boat rocks on the waves\nThe sun rises behind the hills\nThe sea becomes a golden mirror');$('#qkind').value='idea';$('#qerror').textContent='';save()};
+ root.oninput=e=>{if(e.target.id==='qout')edited=e.target.value;$('#qerror').textContent='';save()};
+ function generate(){
+ const f=fields(),list=lines().map(text=>({text,note:'',start:null,end:null})),d=+f.qseconds||auto(),key=JSON.stringify([f,style12,storage11('brand')]);
+ if(last!==key||edited===null){
+ schedule(list,d);
+ edited=compose12(list,d,f.qapp,style12,'',false,f.qkind,f.qkind==='quran',+f.qformat,+f.qpace,null).prompt;last=key
+ }
+ $('#qout').value=edited;$('#qout').scrollTop=0;
+ $('#qtip').textContent=f.qapp==='Muse'?tr('أرفق الصوت أو المشاهد في Muse ثم الصق البرومبت.','Attach audio or visuals in Muse, then paste the prompt.'):tr('الصق البرومبت في ','Paste your prompt into ')+f.qapp+tr(' واطلب منه ملف HTML للمشهد.',' to create your animated HTML file.');
+ save()
+ }
+ function show(move){
+ let i=hashes.indexOf(location.hash);document.body.classList.toggle('guided12',i>=0);
+ root.hidden=i<0;$('.switch7').hidden=i>=0;
+ if(i<0)return;
+ if(i>0&&(!lines().length||lines().length>150))i=0;
+ if(i===2&&invalid())i=1;
+ if(hashes[i]!==location.hash)history.replaceState(null,'',hashes[i]);
+ stage=i;$('.hero').hidden=true;
+ ['qone','qtwo','qthree'].forEach((id,k)=>$('#'+id).hidden=k!==i);
+ $('#qintro').hidden=i!==0||storage11('seen12',false);if(!i)keep11('seen12',true);
+ $('#qprogress').value=i+1;$('#qprogress').setAttribute('aria-label',tr('التقدّم','Progress'));
+ $('#qstep').textContent=tr('الخطوة ','Step ')+(i+1)+tr(' من 3',' of 3');
+ $('#qtitle').textContent=(EN?['What’s your idea?','Pick your style','Your prompt is ready']:['وش فكرة مقطعك؟','اختر شكل المقطع','برومبتك جاهز'])[i];
+ $('#qnext').textContent=(EN?['Choose a style →','Create my prompt →','Copy prompt']:['التالي · اختر الأسلوب ←','أنشئ البرومبت ←','نسخ البرومبت'])[i];
+ $('#qerror').textContent='';$('#qseconds').placeholder=tr('تلقائي · ','Auto · ')+auto()+' s';
+ if(i===2)generate();else save();
+ if(move){window.scrollTo({top:0,behavior:'instant'});$('#qtitle').focus({preventScroll:true})}
+ }
+ function invalid(){const sec=$('#qseconds');return !sec.validity.valid||!!sec.value&&+sec.value<lines().length}
+ const go=i=>{location.hash=hashes[i]||'#home'};
+ $('#qback').onclick=()=>{if(stage>0&&history.state?.fromQuick===stage-1)history.back();else go(stage-1)};
+ $('#qnext').onclick=async()=>{
+ const error=$('#qerror');
+ if(stage===0&&(!lines().length||lines().length>150)){error.textContent=tr('اكتب من سطر إلى ١٥٠ سطرًا أو جرّب المثال.','Enter 1–150 lines or try the example.');$('#qtext').focus();return}
+ if(stage===1&&invalid()){$('#qmore').open=true;error.textContent=tr('اترك المدة فارغة أو اختر بين ','Leave duration blank or choose ')+lines().length+tr(' و٣٠٠ ثانية.',' to 300 seconds.');$('#qseconds').focus();return}
+ if(stage===2){
+ const out=$('#qout');if(!out.value.trim()){error.textContent=tr('البرومبت فارغ. ارجع لتعديله.','Empty prompt. Go back to edit.');edited=null;save();return}
+ try{await navigator.clipboard.writeText(out.value);$('#qnote').textContent=tr('تم النسخ ✓ الصقه الآن في ','Copied ✓ Paste into ')+$('#qapp').value}
+ catch{out.focus();out.select();error.textContent=tr('حدّدنا البرومبت. اختر «نسخ» من القائمة.','Prompt selected. Choose Copy from the menu.')}
+ return}
+ history.pushState({fromQuick:stage},'',hashes[stage+1]);panels7(true)
+ };
+ window.showQuick12=show;show(false)
+})();
 </script></body></html>
