@@ -648,7 +648,7 @@ html[dir=ltr] #home13>*:before{content:'→'}
 <section class="pad guide" id="guide"><div class="wrap">
 <h2>دليل صناعة الريلز</h2>
 <p class="lead">٣٢ صفحة مصوّرة · ١٥ برومبت · ٤ مشاريع للتطبيق</p>
-<details id="parts11"><summary data-en="Explore the bundle files">وش داخل الحزمة؟</summary><select aria-label="Bundle files" id="part11"></select><p id="partInfo"></p></details><button id="aOpen" data-unlock data-en="I have an activation code">عندي كود تفعيل</button><span class="note14" id="pending14" data-en="Guide files are available after payment. Pro activation is pending Muse setup. Contact us with your order number.">ملفات الدليل متاحة بعد الدفع. تفعيل Pro بانتظار ربط Muse. تواصل معنا برقم الطلب.</span><details id="features15"><summary data-en="What does Pro unlock?">وش يفتح لك Pro؟</summary>
+<details id="parts11"><summary data-en="Explore the bundle files">وش داخل الحزمة؟</summary><select aria-label="Bundle files" id="part11"></select><p id="partInfo"></p></details><button id="aOpen" data-unlock data-en="I have an activation code">عندي كود تفعيل</button><span class="note14" id="pending14" data-en="After purchase, DM us your order number on Instagram. Once verified, you’ll receive a Muse code to activate Pro.">بعد الشراء، أرسل رقم طلبك على خاص إنستغرام. بعد التحقق من الطلب، يوصلك كود Muse لتفعيل Pro.</span><details id="features15"><summary data-en="What does Pro unlock?">وش يفتح لك Pro؟</summary>
 <p data-en="Free · 2 styles, 3 ideas, one saved project and a 10-second timeline.">المجاني · أسلوبان، ٣ أفكار، مشروع محفوظ واحد وتوقيت حتى ١٠ ثوانٍ.</p>
 <p data-en="Pro · 7 styles, 32 ideas, brand kit, SRT import and timelines up to 5 minutes.">Pro · ٧ أساليب، ٣٢ فكرة، هوية بصرية، استيراد SRT وتوقيت حتى ٥ دقائق.</p>
 <p data-en="Export prompts for ChatGPT, Claude and Muse, plus your shot list and restorable timeline in one ZIP.">حمّل برومبتات ChatGPT وClaude وMuse مع قائمة المشاهد ونسخة قابلة للاستعادة في حزمة ZIP واحدة.</p>
@@ -1883,8 +1883,8 @@ async function status15(){
  try{
  const r=await accessStatus();
  if(r.active){proURL14();return}
- $('#live15').textContent=r.ready?tr('التفعيل متاح بكود Muse.','Activation available with a Muse code.'):tr('تفعيل Pro ينتظر ربط Muse. شراء الدليل لا يفتح الأدوات فورًا.','Muse setup pending. Buying the guide does not immediately unlock Pro.');
- if(r.ready)$('#pending14').textContent=tr('لاستلام كودك تواصل معنا برقم الطلب بعد الشراء.','Contact us with your order number for your code.');
+ $('#live15').textContent=r.ready?tr('التفعيل متاح بكود Muse.','Activation available with a Muse code.'):tr('التفعيل غير متاح حاليًا. حاول لاحقًا أو راسلنا على إنستغرام.','Activation is unavailable. Try again later or message us on Instagram.');
+
  }catch{$('#live15').textContent=tr('تعذّر التحقق من خدمة التفعيل الآن.','Activation service unavailable.')}
 }
 auth14.onclose=()=>$('#aCode').value='';
@@ -1903,7 +1903,7 @@ $('#aForm').onsubmit=async e=>{
  const r=await accessStatus({code:$('#aCode').value.replace(/\s+/g,'')});
  if(r.active){if(!(await accessStatus()).active){msg.textContent=tr('اسمح بملفات تعريف الارتباط وأعد المحاولة.','Allow cookies and retry.');return}
  save10();remember11();proURL14();return}
- msg.textContent=r.ready===false?tr('بانتظار ربط Muse. احتفظ بالكود وتواصل معنا.','Muse setup pending. Keep your code and contact us.'):tr('تعذّر التحقق. تأكد من نسخ الكود كاملًا.','Check that you copied the complete code.')
+ msg.textContent=r.ready===false?tr('التفعيل غير متاح حاليًا. احتفظ بالكود وتواصل معنا.','Activation unavailable. Keep your code and contact us.'):tr('تعذّر التحقق. تأكد من نسخ الكود كاملًا.','Check that you copied the complete code.')
  }catch{msg.textContent=tr('تعذّر الاتصال بخدمة التفعيل.','Activation service unavailable.')}finally{checking14=false}
 };
 if(location.hash==='#activate'||location.search.includes('activate=1'))open14();
