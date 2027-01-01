@@ -289,8 +289,40 @@ section.guide{padding:42px 0}
 #art8{display:block;margin:4px auto;max-height:59svh;height:auto;max-width:100%;border-radius:14px}
 #apply8{width:100%;justify-content:center;padding:10px}
 @media(max-width:420px){.refs8{gap:4px}.refs8 button{font-size:12px}.refLabel b{font-size:14px}.refLabel span{font-size:11px}}
+.tools10,.project10{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.tools10{margin:0 auto 15px;font-size:14px}.tools10 button,.tools10 a,.project10 button,.pick10,.gallery button{border-radius:24px;padding:6px 13px;background:#e4eee8;color:#084e49;font-weight:700}
+.tools10 [aria-pressed=true],.pick10:hover,.project10 button:hover{background:#064944;color:white}
+#shelf{max-width:680px;margin:0 auto 16px;padding:15px;background:white;border-radius:16px}
+.project10 select{flex:1;min-width:100px;width:auto}.project10{margin-top:9px}
+#saved10,#shelf small,#library10 small{font-size:13px;color:#546c64}
+#library10{margin-bottom:14px;background:#f7f4e9;border-radius:14px;padding:10px 13px}
+#library10 summary{font-weight:800;color:#075652;cursor:pointer}
+#cards10{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+#cards10 button{border-radius:9px;background:white;color:#073b3d;padding:9px;text-align:right;font-weight:700;line-height:1.45}
+#cards10 button:hover{box-shadow:inset 0 0 0 2px #efa544}
+#cards10 small{display:block;font-weight:500}
+#compare10{margin-bottom:14px}#basic10{padding:12px;background:#fff5df;border-radius:12px;font:15px/1.6 Arial;white-space:pre-wrap;overflow-wrap:anywhere}
+.gallery .work10{flex:0 0 min(60vw,210px);scroll-snap-align:start;text-align:center;min-width:0}
+.gallery .work10 a{display:block}.gallery .work10 figure{height:auto}.work10 button{font-size:14px;margin-top:8px}
+.fast10{display:block;font-size:14px;margin:8px auto 1px;color:#08635a;text-decoration:underline}
+#lessonAction{display:inline-block;margin:10px 0;color:#07615c;text-decoration:underline}
+#pro10{font-size:14px}
+body:not(.pro10) .hint6,body:not(.pro10) #advanced6,body:not(.pro10) #edit6{display:none}
+#edit6 select{max-width:100%}
 </style>
-</head>
+<style>
+.styles,.refs8{display:flex!important;overflow-x:auto;gap:7px;scroll-snap-type:x proximity;padding:5px}
+.styles button,.refs8 button{flex:0 0 calc((100% - 28px)/5);min-width:54px;scroll-snap-align:start}
+.styles canvas{width:100%}
+</style><style>
+#shelf input,#shelf select,#category10{border:1px solid #ccdcd5;background:#fffdf6;padding:10px 12px;border-radius:12px;font:500 16px Tajawal;color:#063f40}
+#category10{width:100%;margin-top:10px}
+#shelf button{font-size:15px}
+.moreStyles10{float:left;font-size:13px;color:#995024;text-decoration:underline;padding:2px}
+.styles.all10,.refs8.all10{flex-wrap:wrap;justify-content:center}
+.styles.all10 button,.refs8.all10 button{min-width:0}
+#maker{scroll-margin-top:7px}
+</style></head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>استوديو نور</a>
@@ -302,15 +334,21 @@ section.guide{padding:42px 0}
 <div class="wrap"><div class="pitch">
 <div class="eyebrow">من صُنّاع نور الأولين</div>
 <h1>خذ مقطعًا صوتيًا،<br><em>واصنع منه ريلًا</em></h1>
-<p>جرّب مشهدًا بصوتك أو اكتب برومبت بالإنجليزية.</p>
+<p>جرّب مشهدًا مجانًا أو حوّل فكرتك إلى برومبت إنجليزي.</p>
 <div class="actions"><a class="btn" href="#try"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg>جرّب الاستوديو</a><a class="textlink" href="#prompts">اكتب برومبت ↓</a></div>
 </div></div>
 <button id="motion" aria-label="إيقاف حركة الغلاف">Ⅱ</button></section>
 <div class="switch7" aria-label="الأدوات المجانية"><a href="#try">تجربة المشاهد</a><a href="#prompts">مولّد البرومبت</a></div>
+<div class="tools10"><button id="pro10" aria-pressed="false">إعدادات المحترف</button><button id="projects10" aria-expanded="false" aria-controls="shelf">مشاريعي</button><a href="#how">كيف أبدأ؟</a></div>
+<div id="shelf" class="wrap" hidden>
+<b>مشاريعي</b> · <span id="saved10" role="status"></span>
+<div class="project10"><input id="name10" maxlength="40" placeholder="اسم المشروع" aria-label="اسم المشروع" style="flex:1;min-width:110px"><button id="store10">حفظ نسخة</button></div>
+<div class="project10"><select id="list10" aria-label="المشاريع المحفوظة"></select><button id="open10">فتح</button><button id="delete10">حذف</button></div>
+<small>تُحفظ المسودة تلقائيًا في هذا المتصفح فقط. أعد إرفاق الصوت عند العودة.</small></div>
 <section class="studio" id="try" aria-label="الاستوديو"><div class="wrap">
 <div class="workspace">
 <div class="editor">
-<h3>١ · اختر الأسلوب</h3><div class="styles" role="group" aria-label="أسلوب الإنتاج"></div>
+<h3>١ · اختر الأسلوب<button class="moreStyles10" type="button" aria-expanded="false">كل الأساليب</button></h3><div class="styles" role="group" aria-label="أسلوب الإنتاج"></div>
 <div class="styleLabel" aria-live="polite"></div><h3>٢ · اختر المشهد</h3><div class="choices" role="group" aria-label="اختر المشهد">
 <button data-scene="sea" aria-pressed="true">رحلة البحر</button>
 <button data-scene="baghdad" aria-pressed="false">بغداد</button>
@@ -328,7 +366,7 @@ section.guide{padding:42px 0}
 <div class="soundRow"><label for="offset">بداية الصوت</label><output id="stamp" dir="ltr"></output></div>
 <input id="offset" type="range" min="0" max="0" step=".01" value="0" dir="ltr">
 </div></div>
-<details id="edit6"><summary>ألوان المشهد والتوقيع</summary><div class="line"><label for="tone" style="margin:0">طابع المشهد</label><select id="tone"><option>الأصلي</option><option>دفء الغروب</option><option>ضوء القمر</option><option>حبر قديم</option><option>ألوان هادئة</option><option>سينمائي</option><option>أبيض وأسود</option><option>ضباب الصباح</option><option>زمردي</option><option>وردي</option><option>نحاسي</option><option>ألوان زاهية</option></select></div><label for="handle">اسم حسابك</label>
+<details id="edit6"><summary>الخط والكاميرا والألوان</summary><div class="pair"><label>الخط<select id="font10"><option>تلقائي</option><option>أميري</option><option>تجوال</option></select></label><label>الكاميرا<select id="cam10"><option>الأصلية</option><option>اقتراب هادئ</option><option>ابتعاد هادئ</option><option>تتبّع أفقي</option></select></label></div><div class="line"><label for="tone" style="margin:0">طابع المشهد</label><select id="tone"><option>الأصلي</option><option>دفء الغروب</option><option>ضوء القمر</option><option>حبر قديم</option><option>ألوان هادئة</option><option>سينمائي</option><option>أبيض وأسود</option><option>ضباب الصباح</option><option>زمردي</option><option>وردي</option><option>نحاسي</option><option>ألوان زاهية</option></select></div><label for="handle">اسم حسابك</label>
 <input type="text" id="handle" maxlength="26" dir="ltr" value="@nooralawwaleen">
 <div class="line"><span>لون العبارة</span><div class="swatches">
 <button style="--c:#f2cd7e" data-color="#f2cd7e" aria-label="ذهبي" aria-pressed="true"></button>
@@ -354,15 +392,15 @@ section.guide{padding:42px 0}
 <div class="wrap">
 <div class="lab">
 <form id="maker">
-<div id="artSelect">
+<details id="library10"><summary>مكتبة البرومبتات · ٣٢ فكرة جاهزة</summary><select id="category10" aria-label="تصنيف الأفكار"><option>تأملات دينية</option><option>تاريخ وحضارة</option><option>علوم وتعليم</option><option>قصص قصيرة</option></select><div id="cards10"></div><small>اختر فكرة لفتح مشاهدها وتعديلها قبل النسخ.</small></details><div id="artSelect">
 <div class="formTop"><span id="styleHead">١ · اختر أسلوب الإنتاج</span><button type="button" id="expandArt">كبّر المثال</button></div>
 <div class="refs8" role="group" aria-labelledby="styleHead"></div>
 <select hidden id="art5" aria-label="أسلوب الإنتاج"></select>
-<div class="refLabel" aria-live="polite"><b id="selected8"></b><span>نماذج مولّدة بالذكاء الاصطناعي</span></div>
+<button class="moreStyles10" type="button" aria-expanded="false">كل الأساليب</button><div class="refLabel" aria-live="polite"><b id="selected8"></b></div>
 </div>
 <div class="formTop"><label for="scriptText">٢ · اكتب محتواك</label><button type="button" id="example5">مثال جاهز</button></div>
 <select id="kind6" aria-label="نوع المحتوى"><option value="script">نص يظهر على الشاشة</option><option value="quran">تلاوة قرآنية</option><option value="idea">فكرة أريد تحويلها لمشاهد</option></select>
-<div class="help6">كل سطر مشهد.</div>
+<div class="help6">كل سطر مشهد. جرّب فكرة من المكتبة أو اكتب نصّك.</div>
 <textarea id="scriptText" dir="auto" rows="4" maxlength="3200" placeholder="مع كل موجةٍ بداية&#10;ومع كل فجرٍ أمل"></textarea>
 <div class="formTop"><button type="button" id="loadScene">استخدم مشهدي</button><span id="count5"></span></div>
 <details class="hint6"><summary>توقيت ووصف اختياري</summary><p>اكتب الثواني قبل كل سطر، وأضف توجيهك بعد العلامة | إن رغبت.</p><bdi dir="ltr">0–3.5</bdi> تشرق الشمس | لقطة من خلف الجبل<br><bdi dir="ltr">3.5–7</bdi> تحلّق الطيور</details>
@@ -379,7 +417,7 @@ section.guide{padding:42px 0}
 <div class="result5">
 <div class="formTop"><label for="output5">برومبت قابل للتعديل</label><b id="tag5" dir="ltr"></b></div>
 <p id="tip5"></p>
-<textarea id="output5" dir="ltr" lang="en" rows="15" spellcheck="false" aria-label="البرومبت القابل للتعديل"></textarea>
+<details id="compare10"><summary>قارن مع برومبت بسيط</summary><small>قبل التحسين</small><div id="basic10" dir="ltr"></div><b>بعد التحسين ↓</b></details><textarea id="output5" dir="ltr" lang="en" rows="15" spellcheck="false" aria-label="البرومبت القابل للتعديل"></textarea>
 <div class="controls5"><button class="btn gold" id="brief">نسخ البرومبت</button><button id="txt5">حفظ TXT ↓</button></div>
 <p role="status" id="notice5"></p>
 </div></div></div></section>
@@ -394,7 +432,7 @@ section.guide{padding:42px 0}
 <small>دفعة واحدة عبر Ko-fi · تحميل مباشر</small>
 </div></section>
 <div class="wrap more7">
-<details id="scenes"><summary>شاهد أعمالنا على إنستغرام</summary><div class="gallery">
+<details id="scenes"><summary>شاهد أعمالنا على إنستغرام</summary><p>اضغط الغلاف للمشاهدة أو جرّب برومبت مقترحًا مستوحى من موضوع الريل.</p><div class="gallery">
 <a href="https://www.instagram.com/reel/DhiEboAvy0v/"><figure><img src="assets/ya-man-yara.jpg" alt="غلاف مقطع يا من يرى دبيب النملة السوداء" loading="lazy"></figure></a>
 <a href="https://www.instagram.com/reel/DhiwRemuRWI/"><figure><img src="assets/la-tadu.jpg" alt="غلاف مقطع لا تدع على ولدك" loading="lazy"></figure></a>
 <a href="https://www.instagram.com/reel/DhhYZxcO8Y2/"><figure><img src="assets/arba-kalimat.jpg" alt="غلاف مقطع أربع كلمات: اللهم اغفر لي وارحمني وعافني وارزقني" loading="lazy"></figure></a>
@@ -410,7 +448,7 @@ section.guide{padding:42px 0}
 <div class="lesson"><div class="example"><span>مثال تطبيقي</span><b dir="ltr" id="number">01 / 04</b></div>
 <canvas width="750" height="330" id="sample" aria-label="مثال بصري لمراحل تحويل عبارة إلى مشهد"></canvas>
 <div aria-live="polite"><h3 id="topic"></h3><p id="ask"></p></div>
-<div class="example"><button class="textlink" id="copyStep">انسخ الأمر</button><button id="nextStep">الخطوة التالية ←</button></div></div></div></details>
+<div class="example"><button class="textlink" id="copyStep">انسخ الأمر</button><button id="nextStep">الخطوة التالية ←</button></div><a id="lessonAction" href="#prompts">افتح المولّد ←</a></div></div></details>
 <details id="faq"><summary>الشراء والمساعدة</summary>
 <p>فكّ ضغط الحزمة وافتح <bdi>00-START.html</bdi> على الكمبيوتر. اشتراكات الأدوات والصوت غير مشمولة.</p>
 <p>تحتاج مساعدة بعد الشراء؟ أرسل كلمة «مساعدة» <a href="https://www.instagram.com/nooralawwaleen/">على الخاص في إنستغرام</a>.</p>
@@ -493,10 +531,12 @@ function drawDuha(c,w,h,t){
 const drawers={sea:drawSea,baghdad:drawBaghdad,seed:drawSeed,duha:drawDuha};
 function render(cv,t,withText){
  const c=cv.getContext('2d',{willReadFrequently:true}),w=cv.width,h=cv.height;
- c.save();paintStyle(c,w,h,t,style);c.restore();if($('#tone').selectedIndex){c.save();c.filter=filters[$('#tone').selectedIndex];c.drawImage(cv,0,0);c.restore()}
+ c.save();
+ const cam=$('#cam10').selectedIndex,f=smooth6(t),zoom=[1,1+.12*f,1.12-.12*f,1.14][cam];
+ c.translate(w*(1-zoom)/2+(cam===3?w*.12*(f-.5):0),h*(1-zoom)/2);c.scale(zoom,zoom);paintStyle(c,w,h,t,style);c.restore();if($('#tone').selectedIndex){c.save();c.filter=filters[$('#tone').selectedIndex];c.drawImage(cv,0,0);c.restore()}
  if(withText){
   c.textAlign='center';c.direction='rtl';
-  c.font=style===1?'900 39px Tajawal, sans-serif':'700 44px "Amiri","Tajawal",serif';
+  c.font=($('#font10').selectedIndex===2||(!$('#font10').selectedIndex&&style===1))?'900 39px Tajawal, sans-serif':'700 44px "Amiri","Tajawal",serif';
   c.shadowColor='rgba(0,0,0,.38)';c.shadowBlur=6;
   c.fillStyle=state.color;
   const words=state.caption.split(' ');let lines=[''];
@@ -517,7 +557,9 @@ const steps=[
 ];
 let current=0;
 function lesson(i){
- current=i;$('#number').textContent='0'+(i+1)+' / 04';$('#topic').textContent=steps[i][0];$('#ask').textContent=steps[i][1];
+ current=i;
+ const link=$('#lessonAction');link.href=['#prompts','#prompts','#try','#guide'][i];link.textContent=['أدخل التفريغ في المولّد ←','جرّب وصفًا جاهزًا ←','جرّب الحركة والتصدير ←','استكشف الدليل الكامل ←'][i];
+ $('#number').textContent='0'+(i+1)+' / 04';$('#topic').textContent=steps[i][0];$('#ask').textContent=steps[i][1];
  $$('.lessons button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
  $('#nextStep').textContent=i===3?'من البداية ↺':'الخطوة التالية ←';
 }
@@ -564,7 +606,7 @@ function loop(now){
  if(!visible.has(main)){if(source)pauseStudio();return}
  if(state.playing)state.t=source?((ac.currentTime-startAt)/state.dur)%1:(state.t+dt/state.dur)%1;
  $('#clock').textContent=state.t>=0?(state.t*state.dur).toFixed(1)+' / '+state.dur+' s':'';
- const key=state.playing?'':JSON.stringify([style,state,$('#tone').selectedIndex,document.fonts.status,ocean.naturalWidth]);
+ const key=state.playing?'':JSON.stringify([style,state,$('#tone').selectedIndex,$('#cam10').selectedIndex,$('#font10').selectedIndex,document.fonts.status,ocean.naturalWidth]);
  if(key&&lastStill===key)return;
  lastStill=key;render(main,state.t,true);$('#scrub').value=state.t;
 }
@@ -579,7 +621,7 @@ $$('.swatches button').forEach(b=>b.onclick=()=>{state.color=b.dataset.color;$$(
 $('#length').oninput=()=>{if(source)pauseStudio();syncTrim()};
 $('#scrub').oninput=e=>{if(state.playing)$('#play').click();state.t=+e.target.value};
 $('#play').onclick=()=>state.playing?pauseStudio():startStudio();
-$('#reset').onclick=()=>{clearAudio();setStyle(0);$('#feedback').textContent='';$('#tone').selectedIndex=0;$('.choices button').click();$('.swatches button').click();$('#length').value=6;$('#length').oninput({target:$('#length')});state.t=0;state.caption=captions[state.scene];$('#caption').value=state.caption;state.handle='@nooralawwaleen';$('#handle').value=state.handle};
+$('#reset').onclick=()=>{$('#cam10').selectedIndex=$('#font10').selectedIndex=0;clearAudio();setStyle(0);$('#feedback').textContent='';$('#tone').selectedIndex=0;$('.choices button').click();$('.swatches button').click();$('#length').value=6;$('#length').oninput({target:$('#length')});state.t=0;state.caption=captions[state.scene];$('#caption').value=state.caption;state.handle='@nooralawwaleen';$('#handle').value=state.handle};
 $('#save').onclick=async()=>{await document.fonts.ready;render(main,state.t,true);const a=document.createElement('a');a.download='noor-studio-'+state.scene+'.png';a.href=main.toDataURL('image/png');a.click()};
 $$('.cover').forEach(b=>b.onclick=()=>{$$('.cover').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#coverNote').textContent=b.dataset.note});
 let ac,buffer,source,startAt=0,recording=null,job=0,downloadURL,peaks=[];
@@ -731,10 +773,10 @@ function glow6(c,x,y,r,color){
  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
 }
 function graphic(c,t,k,scene){
- const pen=k===3,book=k===2,card=k===0,geo=k===1,q=t*tau;
+ const anime=k===5,shadow=k===6,pen=k===3,book=k===2,card=k===0,geo=k===1,q=t*tau;
  const ink=pen?'#183e57':'#533322',gold=geo?'#ffe549':'#ffe4a4';
  const blue=scene==='baghdad',rise=scene==='duha',seed=scene==='seed',ship=scene==='sea';
- const colors=geo?['#111431','#252565','#4154bc']:book?['#85b4ba','#f7ddae','#ffb570']:blue?['#04152e','#234976','#ffae60']:['#202f53','#c46548','#ffdb82'];
+ const colors=shadow?['#150f31','#c54342','#ffcc64']:anime?['#194691','#62caeb','#fff2b6']:geo?['#111431','#252565','#4154bc']:book?['#85b4ba','#f7ddae','#ffb570']:blue?['#04152e','#234976','#ffae60']:['#202f53','#c46548','#ffdb82'];
  const hills=geo?['#4943cd','#2b34a0','#101b57','#080f30']:book?['#c3a276','#789180','#366365','#1d4246']:['#9c6859','#594963','#1d4252','#102839'];
  const strokes=[];let nib=null;
  if(pen){t=.76}
@@ -748,6 +790,12 @@ function graphic(c,t,k,scene){
   if(pen){
    const transform=c.getTransform();
    strokes.push({transform,d,p,color,weight,stroke});return
+  }
+  if(shadow&&color&&color!==gold&&color!=='#fff1ca'&&color!=='#c59184'){
+   color=weight<2?'#632443':'#100e24';if(stroke)stroke='#ffb85888'
+  }
+  if(anime&&color&&weight>=2){
+   c.fillStyle=color;c.fill(p);c.save();c.clip();c.translate(-12,11);c.fillStyle='#1531774d';c.fill(p);c.restore();stroke='#11264b';weight=1.7; color=null
   }
   if(color){
    if(card&&weight>=2){c.shadowColor='#130e2a88';c.shadowBlur=10;c.shadowOffsetY=7}
@@ -899,6 +947,11 @@ function graphic(c,t,k,scene){
    const a=q*.4+i*2.4,r=189+27*Math.sin(q+i);c.save();c.translate(270+r*Math.cos(a),485+r*Math.sin(a));c.rotate(a);
    c.fillStyle=i%2?'#fff1bc':'#5cece5';c.fillRect(-4,-4,8,8);c.restore()
   }
+ }
+ if(anime){
+  c.save();c.globalAlpha=.56;
+  for(let i=0;i<18;i++){const x=((i*131+t*730)%800)-150,y=245+i*25;line('M'+x+' '+y+'l'+(14+i%4*15)+' -5','#fffeed',1+i%2)}
+  c.restore()
  }
  if(!pen&&!geo){texture6(c,book?.24:.16);for(let i=0;i<24;i++){c.globalAlpha=.45+.35*Math.sin(q+i);oval((i*293)%540+6*Math.sin(q+i),745-i*19+12*Math.cos(q+i),i%3+1,i%3+1,gold)}c.globalAlpha=1}
 }
@@ -1119,12 +1172,14 @@ function paintStyle(c,w,h,t,k){
  c.save();c.scale(w/540,h/960);if(k===4)solids(c,t,state.scene);else graphic(c,t,k,state.scene);c.restore()
 }
 function setStyle(i){
- style=i;$$('.styles button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ if(i===1||i===3)reveal10(0,true);style=i;$$('.styles button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  $('.styleLabel').textContent=looks[i][1];
  if(!state.playing&&state.t<.1)state.t=.68;
 }
+looks.push(['أنمي','أنمي سينمائي'],['ظلال','سينما الظلال']);
+const order10=[0,4,5,2,6,1,3];
 looks.forEach(([title,name],i)=>{
- const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=144;cv.height=180;b.setAttribute('aria-label',name);b.append(cv,title);b.onclick=()=>setStyle(i);$('.styles').append(b);
+ const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=144;cv.height=180;b.setAttribute('aria-label',name);b.style.order=order10.indexOf(i);b.append(cv,title);b.onclick=()=>setStyle(i);$('.styles').append(b);
  $('#art5').add(new Option(name,i));
 });
 function thumbs(){
@@ -1145,10 +1200,12 @@ const artRules=[
  ['Whiteboard illustration. Use dark expressive outlines, a white drawing surface and just one golden marker accent. Preserve open areas.','Draw the main contour in a continuous, physically plausible pen stroke.','Build the action with short ink strokes and sparse directional hatching, in reading order.','Finish the key detail with one marker stroke and lift the pen clear of the caption.'],
  ['Cinematic 3D realism. Use lifelike surfaces, controlled reflections and atmospheric light. No miniature podiums or toy proportions.','Establish depth with a near foreground edge, a grounded subject and a distant horizon.','Track the movement with restrained perspective change and physically motivated highlights.','Settle the camera on the focal plane and let secondary motion decay naturally.']
 ];
+techniques.push(['CINEMATIC ANIME','Draw original hand-inked cel animation. Use two shadow tones, a sky wash and fine rim highlights. Preserve model sheets across cuts.','Animate decisive poses on twos, then add wind-driven cloth and cloud drift on independent layers.'],['SHADOW CINEMA','Stage crisp dark silhouettes against an amber backlight. Separate three planes with haze. Preserve negative spaces between shapes.','Use articulated profiles, moving cutouts and subtle parallax. Reveal the story through silhouette and contact alone.']);
+artRules.push(['Original cel animation with tapered linework and crisp shadow shapes.','Start on the anticipation pose against an open sky.','Use a strong key pose with delayed secondary movement.','Let the trailing contours settle before cutting.'],['Layered silhouette theatre with amber light and deep plum shadows.','Reveal the silhouette as a shaft of light opens.','Keep outlines separated as the action unfolds.','Match the final shadow contour to the following frame.']);
 const refImage=new Image(),refDialog=$('#artView');
 let browse8=0;
 function pick8(i,refresh=true){
- $('#art5').selectedIndex=i;
+ if(i===1||i===3)reveal10(1,true);$('#art5').selectedIndex=i;
  $$('.refs8 button').forEach((el,n)=>el.setAttribute('aria-pressed',String(i===n)));
  $('#selected8').textContent=looks[i][1];
  if(refresh){
@@ -1160,21 +1217,23 @@ looks.forEach(([label,name],i)=>{
  const b=document.createElement('button'),thumb=document.createElement('span');
  b.type='button';b.setAttribute('aria-label',name);b.title=name;
  thumb.className='artThumb';thumb.style.setProperty('--pos',(.12+24.94*i)+'%');
+ b.style.order=order10.indexOf(i);
+ if(i>4){const cv=document.createElement('canvas');cv.width=180;cv.height=320;paintStyle(cv.getContext('2d'),180,320,.67,i);thumb.style.background='center / cover url('+cv.toDataURL()+')'}
  b.append(thumb,label);b.onclick=()=>pick8(i);$('.refs8').append(b)
 });
 function showRef(i){
- browse8=(i+5)%5;$('#artTitle').textContent=looks[browse8][1];
- if(!refImage.naturalWidth)return;
+ browse8=(i+7)%7;$('#artTitle').textContent=looks[browse8][1];
+ if(browse8>4||!refImage.naturalWidth){const cv=$('#art8');cv.width=540;cv.height=960;paintStyle(cv.getContext('2d'),540,960,.67,browse8);return}
  const canvas=$('#art8'),w=refImage.naturalWidth/5;canvas.width=Math.floor(w)-5;canvas.height=refImage.naturalHeight;
  canvas.getContext('2d').drawImage(refImage,Math.round(w*browse8)+2,0,canvas.width,canvas.height,0,0,canvas.width,canvas.height);
 }
 refImage.onload=()=>{showRef(browse8);$('#expandArt').disabled=false};
-refImage.onerror=()=>{$('#expandArt').hidden=true;$$('.artThumb').forEach(x=>x.hidden=true)};
+refImage.onerror=()=>{$('#expandArt').disabled=false;$$('.artThumb').forEach((x,i)=>{showRef(i);x.style.background='center / cover url('+$('#art8').toDataURL()+')'})};
 $('#expandArt').disabled=true;refImage.src='assets/styles.webp';
 $('#expandArt').onclick=()=>{showRef($('#art5').selectedIndex);refDialog.showModal()};
 $('#close8').onclick=()=>refDialog.close();
-$('#prev8').onclick=()=>showRef(browse8-1);
-$('#next8').onclick=()=>showRef(browse8+1);
+$('#prev8').onclick=()=>showRef(order10[(order10.indexOf(browse8)+6)%7]);
+$('#next8').onclick=()=>showRef(order10[(order10.indexOf(browse8)+1)%7]);
 $('#apply8').onclick=()=>{pick8(browse8);refDialog.close()};
 $('#save8').onclick=()=>{
  const a=document.createElement('a');a.download='Noor-'+techniques[browse8][0].replaceAll(' ','-')+'.png';a.href=$('#art8').toDataURL('image/png');a.click()
@@ -1237,17 +1296,18 @@ function direct(r,i,n,s,prev){
  const repeated=key&&prev&&cueRules.some(([re,id])=>id===key&&re.test(prev.text));
  const title='SCENE '+String(i+1).padStart(2,'0')+'  ['+sec(r.start)+' – '+sec(r.end)+' s]';
  const label=$('#kind6').value==='idea'?'Creative brief':'Verbatim source';
- const lead=r.note?'Follow this shot direction exactly — «'+r.note+'».':repeated?'Continue the existing action from a new angle. Do not reset its progress.':beats[0];
+ const guided=$('#kind6').value==='idea'&&/^[A-Za-z]/.test(r.text);
+ const lead=guided&&!r.note?'Stage the supplied visual event directly. Begin just before the main action.':r.note?'Follow this shot direction exactly — «'+r.note+'».':repeated?'Continue the existing action from a new angle. Do not reset its progress.':beats[0];
  const framing=i===0?'Start with the subject already visible in frame one':i===n-1?'Resolve the sequence with a composed final shot':lenses[(i+s)%lenses.length];
- const action=r.note?'Stage the specified action with a clear cause, physical response and readable outcome.':beats[1];
- const exit=r.note?'Settle on the result of the directed action.':beats[2];
+ const action=guided&&!r.note?'Animate this specific event — '+r.text+'.':r.note?'Stage the specified action with a clear cause, physical response and readable outcome.':beats[1];
+ const exit=guided&&!r.note?'Hold the resulting composition long enough to register the change.':r.note?'Settle on the result of the directed action.':beats[2];
  return [title,label+' — «'+r.text+'»',framing+'.',artRules[s][1+i%3],span<1.5?'Single continuous beat — '+lead+' '+action:'At '+sec(r.start)+' s — '+lead+'\nAt '+sec(a)+' s — '+action+'\nAt '+sec(b)+' s — '+exit,i===n-1?'Finish cleanly at '+sec(r.end)+' s with a fully rendered frame.':'Carry screen direction through the cut at '+sec(r.end)+' s.'].join('\n')
 }
 function generate5(){
  updateCount();const list=parseShots(),d=+$('#seconds').value,model=$('#model').value,s=$('#art5').selectedIndex,extra=$('#extra5').value.trim(),timed=list.some(x=>x.start!==null);
  const error=!list.length||list.some(x=>!x.text)?'اكتب فكرة أو عبارة في كل سطر.':list.length>24?'استخدم ٢٤ مشهدًا أو أقل.':timed&&list.some((x,i)=>x.start===null||x.end<=x.start||(i&&x.start<list[i-1].end))?'اكتب بداية ونهاية لكل سطر بالثواني، بالترتيب ومن دون تداخل.':!timed&&d<list.length?'أضف ثانية لكل سطر على الأقل أو اكتب التوقيت يدويًا.':d<.1||d>300?'اختر مدة حتى ٣٠٠ ثانية.':'';
  $('#err5').textContent=error;
- if(error){if(!dirty)$('#output5').value='';$('#notice5').textContent='صحّح المدخلات لتحديث النتيجة.';return false}
+ if(error){$('#basic10').textContent='';if(!dirty)$('#output5').value='';$('#notice5').textContent='صحّح المدخلات لتحديث النتيجة.';return false}
  if(dirty&&!confirm('استبدال تعديلاتك بالبرومبت الجديد؟'))return false;
  schedule(list,d);
  const [name,material,motion]=techniques[s],muse=model==='Muse',noor=$('#noor5').checked||$('#kind6').value==='quran',idea=$('#kind6').value==='idea';
@@ -1263,10 +1323,11 @@ function generate5(){
  '04   CAMERA AND MOTION\n'+['Use continuous ease-in and ease-out, smooth tracking and stable horizons. Match motion vectors across cuts.','Lead with action. Stagger entrances by a few frames and cut on a meaningful gesture. Avoid repeated crash zooms, flashing or shake.','Use long, steady moves and soft changes of focus. Keep subtle secondary movement alive during holds.'][$('#pace5').selectedIndex]+' Use one dominant action per beat. Respect gravity, weight, overlap and natural follow-through. Keep the subject fully readable under captions.',
  imported?'05   STUDIO SETTINGS\n'+imported.info:'05   COMPOSITION\nCompose for '+(h>w?'a full-bleed vertical phone screen. Keep the right-side interaction rail and lower 18% clear of important details.':h===w?'a square feed. Keep the action inside a centered square with generous edge clearance.':'a widescreen frame. Balance opposing thirds and protect the centre from distracting detail.')+' No borders, mock phones or branding unless specified.',
  '06   SHOT LIST  /  '+(timed?'CREATOR TIME CODES':'ESTIMATED FROM WORD COUNTS')+'\nUse absolute seconds. '+(timed?'Honor the exact intervals. Keep the environment moving in gaps without showing the next line early.':'Check suggested cuts against the actual recording before final synchronization.')+' Source meaning and explicit scene notes override any suggested imagery.\n\n'+list.map((r,i)=>direct(r,i,list.length,s,list[i-1])).join('\n\n'),
- '07   TYPE AND TIMING\n'+(idea?'Use only concise titles explicitly requested by the creator. Otherwise keep the picture free of text.':'Show the full phrase on its first cue without a fade delay. Clear it at the end cue. If word timestamps exist, highlight only the current word. Never invent word-level sync.')+' Shape Arabic as complete right-to-left runs in Amiri. Wrap at word boundaries and measure actual glyphs including diacritics. Keep text within 82% of frame width. Use an unobtrusive contrast treatment and a stable baseline. Set any supplied English translation separately below the Arabic.',
+ '07   TYPE AND TIMING\n'+(idea?'Use only concise titles explicitly requested by the creator. Otherwise keep the picture free of text.':'Show the full phrase on its first cue without a fade delay. Clear it at the end cue. If word timestamps exist, highlight only the current word. Never invent word-level sync.')+' Shape Arabic as complete right-to-left runs in '+(imported?.font||'Amiri')+'. Wrap at word boundaries and measure actual glyphs including diacritics. Keep text within 82% of frame width. Use an unobtrusive contrast treatment and a stable baseline. Set any supplied English translation separately below the Arabic.',
  '08   DELIVERY AND AUDIO\n'+(muse?'Use the authorized original track exactly once. Check for audio already embedded in the footage. Align cuts with speech and preserve natural pauses. If sound is missing, leave the preview silent. Provide a time-coded review list and wait for approval before posting.':'Silent output. Use a fixed '+w+' × '+h+' render surface and a single time-based render(t) function. Expose window.seek(t) in seconds. Seed procedural details once so seeking and replay are reproducible. Wait for document.fonts.ready and asset decoding. No external requests. Keep play, pause, replay, scrub and video download controls outside the exported frame. Detect MediaRecorder support, prefer a compatible MP4 or WebM codec and match the extension to the actual format.'),
  '09   FINAL CHECK\nInspect the first frame, every cut and the exact final frame. Check RTL shaping, clipped highlights, repeated text, empty frames, timing drift and total runtime. Report any unverified checks. '+(muse?'Return a preview and any missing media requirements.':model==='Claude'?'Present one runnable HTML Artifact with complete source.':'Return one downloadable HTML file, or one complete HTML code block if file delivery is unavailable.')
  ];
+ $('#basic10').textContent='Make a '+sec(d)+'-second '+name+' video about '+list.map(x=>x.text).join(' / ')+'.';
  $('#output5').value=parts.map(x=>x.trim()).join('\n\n');$('#output5').scrollTop=0;$('#tag5').textContent=model+' · EN';
  $('#tip5').textContent=muse?'أرفق موادك في Muse والصق البرومبت.':'انسخ البرومبت والصقه في '+model+' لإنشاء المشهد.';
  $('#notice5').textContent=timed?'استخدمنا توقيتك كما كتبته.':'راجع التوقيت التقديري مع الصوت قبل النشر.';dirty=false;return true;
@@ -1277,7 +1338,7 @@ function example5(){$('#noor5').disabled=false;
 function load5(){$('#noor5').disabled=false;
  pick8(style,false);$('#seconds').value=state.dur;$('#format5').selectedIndex=0;
  $('#kind6').value=state.caption.trim()?'script':'idea';$('#scriptText').value=state.caption.trim()||motifs[state.scene][1];$('#extra5').value='';
- imported={scene:state.scene,info:'Rebuild the '+({sea:'sailing ship',baghdad:'Baghdad riverfront',seed:'germinating seed',duha:'sunrise over hills'})[state.scene]+' with the selected visual technique. Color grade — '+toneEN[$('#tone').selectedIndex]+'. Caption color '+state.color+' with a dark edge.'+(state.handle.trim()?' Place the signature «'+state.handle.trim()+'» just above the lower safe area.':'')+(buffer?' Original audio selection — '+offset().toFixed(2)+' to '+(offset()+state.dur).toFixed(2)+' s. Map the selection start to timeline zero.':'')};
+ imported={scene:state.scene,font:($('#font10').selectedIndex===2||(!$('#font10').selectedIndex&&style===1))?'Tajawal':'Amiri',info:['','Ease in by 12%. ','Ease out from 112% to full view. ','Track horizontally across the subject with a 14% overscan. '][$('#cam10').selectedIndex]+'Rebuild the '+({sea:'sailing ship',baghdad:'Baghdad riverfront',seed:'germinating seed',duha:'sunrise over hills'})[state.scene]+' with the selected visual technique. Color grade — '+toneEN[$('#tone').selectedIndex]+'. Caption color '+state.color+' with a dark edge.'+(state.handle.trim()?' Place the signature «'+state.handle.trim()+'» just above the lower safe area.':'')+(buffer?' Original audio selection — '+offset().toFixed(2)+' to '+(offset()+state.dur).toFixed(2)+' s. Map the selection start to timeline zero.':'')};
  generate5();
 }
 $('#example5').onclick=example5;$('#loadScene').onclick=load5;$('#useScene').onclick=load5;
@@ -1299,6 +1360,132 @@ $('#txt5').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',value],{type:'text/plain;charset=utf-8'}));a.download='Noor-'+$('#model').value+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
 example5();
+function reveal10(which,on){
+ const b=$$('.moreStyles10')[which];$(which?'.refs8':'.styles').classList.toggle('all10',on);b.textContent=on?'عرض أقل':'كل الأساليب';b.setAttribute('aria-expanded',on)
+}
+$$('.moreStyles10').forEach((b,i)=>b.onclick=()=>reveal10(i,b.getAttribute('aria-expanded')!=='true'));
+const ideas10=`نور الفجر|0|A hairline of dawn appears behind dark dunes|Warm light traces ripples across the sand|Long shadows recede toward a quiet valley
+أثر الصدقة|6|A loaf rests on a shaded doorstep|A small hand draws it inside|Two portions are placed on neighboring plates
+الصبر|4|A green shoot presses against dry clay|A fine crack opens around its tip|Two leaves unfold in a shaft of light
+سكينة المطر|2|A drop trembles on a palm leaf|It falls into a shallow courtyard pool|Ripples reveal the reflected arch of a mosque
+طريق التوبة|0|Footprints approach a fork in dark sand|A new trail turns away from thorn bushes|Follow the returning tracks into morning light
+نعمة الماء|4|A single drop hangs from a clay jug|Water streams into a carved stone channel|Thirsty garden roots darken as the soil absorbs it
+وقت الصلاة|6|Market awnings flutter beside a distant minaret|A shopkeeper folds a cloth and shuts the stall|Footsteps converge on a softly lit courtyard
+التفكر في الخلق|5|A dewdrop reflects a tiny crescent|Pull focus through the leaf toward distant hills|Reveal a sky full of slowly rotating stars
+بغداد والورّاقون|0|Follow a reed pen across a blank margin|A binder stitches folded sheets along the spine|Track the finished volume to a riverside bookstall
+قافلة البخور|6|Hooves disturb fine desert dust|A caravan winds between tall sandstone cliffs|A merchant opens a pouch of amber resin
+رحلة الإسطرلاب|4|Starlight catches an engraved brass disc|A navigator tilts the alidade toward a star|The brass rim aligns with a distant horizon
+صناعة الورق|2|Fibres swirl in a vat of water|A sieve rises with a thin layer of pulp|Dry sheets lift on a workshop breeze
+سور المدينة|0|A mason sets a rough stone into mortar|Successive courses rise through a time lapse|Pull through the gate to a bustling street
+سفن اللؤلؤ|5|A wooden dhow leans into warm wind|A weighted basket sinks through beams of light|A shell opens on deck to reveal a pearl
+نقش الزليج|4|A chisel trims a glazed blue tile|Pieces rotate into a repeating star pattern|Reveal the mosaic lining a courtyard fountain
+ساعي البريد|6|A rider secures a sealed scroll|Match hoofbeats across three landscapes|A courier passes the scroll through a gate
+دورة الماء|2|Sunlight warms a mountain lake and water evaporates|Water vapor cools into droplets in a cloud|Rain feeds streams returning to the lake
+كيف نرى القمر|4|Show a sunlit half of a matte lunar sphere|Orbit the moon around Earth with sunlight fixed|Cut to Earth to reveal the corresponding visible phase
+انكسار الضوء|1|A narrow white beam enters a glass prism|Colored rays diverge at the exit face|A continuous spectrum spreads across a wall
+نمو الجذور|3|Draw a seed in a soil cross section|Trace the root downward before the shoot emerges|Add fine root hairs beside moisture pockets
+انتقال الصوت|1|A vibrating membrane pushes nearby air particles|Show alternating compressions while particles oscillate locally|The pressure wave reaches a second membrane
+التوازن|4|A long beam tilts under an offset load|Slide a smaller counterweight farther from the pivot|The beam settles level when torques balance
+اتجاه الظل|0|A low morning sun casts a long tree shadow|The shadow shortens as the sun climbs|It extends on the opposite side near sunset
+قطرة تحت المجهر|5|A pipette deposits pond water on glass|Rack focus into the microscope field|Track a tiny swimming organism past a strand of algae
+آخر سفينة|6|A rope slips off a wooden post|A tiny boat races the retreating tide|Its bow reaches the last ship at dusk
+رسالة مؤجلة|2|A yellowed envelope slips from a book|A pressed violet falls into a palm|Match its petals to a blooming garden outside
+الطائرة الورقية|5|A kite catches on a rooftop aerial|A gust loosens the tangled string|The kite climbs above the city skyline
+مفتاح الدار|4|A brass key slides beneath a dusty door|Its teeth turn the old lock|Light reveals faded height marks on a wall
+رفيق الطريق|0|One trail of footprints crosses a snowfield|A second trail approaches from behind a pine|Both trails reach a warmly lit cabin
+الجسر المكسور|3|Sketch a missing plank above a stream|Two travelers lift a fallen branch across the gap|Small steps cross safely to the far bank
+البوصلة|4|A compass needle spins near a magnet|A traveler moves the magnet away|The needle steadies as the map turns beneath it
+آخر ورقة|5|A red leaf shivers on a bare branch|Wind carries it through an open window|It lands between the pages of a sketchbook`.split('\n').map(x=>x.split('|'));
+const works10=[
+ ['يا من يرى',0,'Track a dark ant along the edge of a moonlit rock','Reveal tiny grains of sand under its feet','Pull back into the vast night sky'],
+ ['لا تدع على ولدك',2,'A small hand drops a clay cup','An adult hand pauses above the pieces','The two hands gather the fragments together'],
+ ['أربع كلمات',0,'Four folded petals rest inside a paper garden','Open the petals one at a time in golden light','Reveal the complete flower beside still water'],
+ ['من صام يومًا',6,'A crescent hangs over a quiet city before dawn','A long shadow travels across the courtyard','A date and water appear in the sunset glow'],
+ ['ترك الصلاة',4,'Dust gathers along the edge of a folded prayer mat','Morning light reaches its woven threads','The mat unfurls toward an empty wall']
+];
+function fill10([title,k,...shots],religious){
+ if(dirty&&!confirm('استبدال البرومبت المعدّل بهذا المثال؟'))return;
+ dirty=false;imported=null;pick8(+k,false);
+ $('#kind6').value='idea';$('#scriptText').value=shots.join('\n');$('#seconds').value=shots.length*4;
+ $('#noor5').disabled=false;$('#noor5').checked=religious;
+ $('#extra5').value='Connect the shots as one continuous visual story. Preserve scale and screen direction. No captions or narration.';
+ $('#format5').selectedIndex=0;$('#library10').open=false;generate5();
+ if(location.hash!=='#prompts')history.pushState(null,'','#prompts');
+ panels7(true);$('#maker').scrollIntoView({block:'start'});save10();
+}
+function library10(){
+ const n=$('#category10').selectedIndex;$('#cards10').replaceChildren();
+ ideas10.slice(n*8,n*8+8).forEach(row=>{
+ const b=document.createElement('button');b.type='button';b.textContent=row[0];
+ const label=document.createElement('small');label.textContent=looks[row[1]][0]+' · ١٢ ثانية';b.append(label);
+ b.onclick=()=>fill10(row,n===0);$('#cards10').append(b)})
+}
+$('#category10').addEventListener('input',e=>e.stopPropagation());$('#category10').onchange=library10;library10();
+$$('.gallery a').forEach((a,i)=>{
+ const wrap=document.createElement('div'),b=document.createElement('button');wrap.className='work10';
+ a.replaceWith(wrap);wrap.append(a,b);a.target='_blank';a.rel='noopener';b.textContent='جرّب أسلوب '+looks[works10[i][1]][0]+' ←';b.onclick=()=>fill10(works10[i],true);
+ const img=a.querySelector('img');function fallback(){a.textContent='▶ '+works10[i][0];a.style.cssText='background:#073b3d;color:white;border-radius:15px;padding:35px 6px'}
+ img.onerror=fallback;if(img.complete&&!img.naturalWidth)fallback()
+});
+$('#lessonAction').addEventListener('click',e=>{
+ if(current===1){if(dirty&&!confirm('استبدال البرومبت المعدّل بمثال الدرس؟')){e.preventDefault();e.stopPropagation();return}dirty=false;e.preventDefault();e.stopPropagation();fill10(['البحر',0,'A paper dhow crests a breaking wave','A gust fills the sail','A line of dawn crosses the water'],true);$('#seconds').value=6;$('#extra5').value='Show this exact Arabic title throughout — «مع كل موجةٍ بداية». Keep the animation silent.';generate5();save10()}
+});
+function pro10(on){
+ document.body.classList.toggle('pro10',on);
+ $('#pro10').setAttribute('aria-pressed',on);$('#pro10').textContent=on?'محترف ✓ · العودة للمبتدئ':'إعدادات المحترف';
+ $('#advanced6').open=$('#edit6').open=on
+}
+$('#pro10').onclick=()=>pro10(!document.body.classList.contains('pro10'));
+$('#projects10').onclick=()=>{$('#shelf').hidden=!$('#shelf').hidden;$('#projects10').setAttribute('aria-expanded',!$('#shelf').hidden)};
+const fields10='caption handle length tone font10 cam10 kind6 scriptText model seconds format5 pace5 extra5'.split(' ');
+const key10='noor.studio.v10',msg10=t=>$('#saved10').textContent=t;
+let projects10=[],restoring10=false;
+function snap10(){
+ return {fields:fields10.map(id=>$('#'+id).value),scene:state.scene,color:state.color,style,art:$('#art5').selectedIndex,pro:document.body.classList.contains('pro10'),noor:$('#noor5').checked,imported,edit:dirty?$('#output5').value:null,panel:$('#try').hidden?'#prompts':'#try'}
+}
+function save10(){
+ if(restoring10)return false;
+ try{localStorage.setItem(key10,JSON.stringify({draft:snap10(),projects:projects10}));msg10('حُفظت المسودة');return true}
+ catch{msg10('تعذّر الحفظ في المتصفح');return false}
+}
+function restore10(x){
+ restoring10=true;
+ try{
+ clearAudio();pro10(x.pro);setStyle(x.style);pick8(x.art,false);
+ $$('.choices button').find(b=>b.dataset.scene===x.scene).click();$$('.swatches button').find(b=>b.dataset.color===x.color).click();
+ fields10.forEach((id,i)=>$('#'+id).value=x.fields[i]);
+ state.caption=$('#caption').value;state.handle=$('#handle').value;syncTrim();state.t=.62;lastStill='';
+ $('#noor5').checked=x.noor;$('#noor5').disabled=$('#kind6').value==='quran';imported=x.imported;dirty=false;generate5();
+ if(x.edit!==null){dirty=true;$('#output5').value=x.edit;$('#notice5').textContent='نسخة معدّلة محفوظة على الجهاز'}
+ }finally{restoring10=false}
+}
+function list10(){
+ $('#list10').replaceChildren();projects10.forEach((x,i)=>$('#list10').add(new Option(x.title,i)));
+ if(!projects10.length)$('#list10').add(new Option('لا توجد نسخ محفوظة',''));
+ $('#open10').disabled=$('#delete10').disabled=!projects10.length
+}
+try{
+ const data=JSON.parse(localStorage.getItem(key10));
+ if(data){projects10=data.projects;restore10(data.draft);msg10('استعدنا المسودة')}
+}catch{msg10('تعذّر فتح المسودة')}
+list10();
+$('#store10').onclick=()=>{
+ const title=$('#name10').value.trim()||'مشروع '+new Date().toLocaleString('ar');
+ projects10.unshift({title,...snap10()});if(!save10()){projects10.shift();return}list10();$('#name10').value='';msg10('حُفظت نسخة')
+};
+$('#open10').onclick=()=>{
+ const x=projects10[$('#list10').selectedIndex];if(!x||!confirm('فتح النسخة محل المسودة الحالية؟ احفظ نسخة من المسودة أولًا إذا كنت تريد الاحتفاظ بها.'))return;
+ restore10(x);history.pushState(null,'',x.panel);panels7(true);save10()
+};
+$('#delete10').onclick=()=>{
+ const i=$('#list10').selectedIndex;if(!projects10[i]||!confirm('حذف النسخة «'+projects10[i].title+'»؟'))return;
+ const old=projects10.splice(i,1);if(!save10())projects10.splice(i,0,...old);list10()
+};
+for(const ev of ['input','change','click','submit'])document.addEventListener(ev,e=>{
+ if(e.target.closest('#maker,.editor,#output5,#pro10,.gallery,#apply8,#lessonAction,.switch7')&&!restoring10)save10()
+});
+addEventListener('pagehide',save10);
+
 </script>
 </body>
 </html>
