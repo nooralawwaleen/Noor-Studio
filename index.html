@@ -444,7 +444,28 @@ html[dir=ltr] #home13>*:before{content:'→'}
 #aCode{width:100%;border:1px solid #809d98;border-radius:10px;background:white;color:#103d44;font:16px monospace;margin-top:7px;padding:12px}
 #live15{display:block;font-size:14px;color:#804509;margin:5px 0 12px}#aMsg{color:#9e4610}.lock14{position:relative}.lock14:after{content:"PRO";position:absolute;top:4px;left:3px;font:700 9px Arial;padding:3px 4px;border-radius:6px;background:#132d36;color:#ffdb8d}
 .note14{font-size:15px;line-height:1.6;margin:10px auto;display:block;max-width:490px}
-</style><style>#features15{max-width:600px;text-align:start;margin:16px auto;padding:12px 16px;background:#ffffff12;border-radius:14px;font-size:16px;line-height:1.6}#features15 summary{cursor:pointer;font-weight:700}</style></head>
+</style><style>#features15{max-width:600px;text-align:start;margin:16px auto;padding:12px 16px;background:#ffffff12;border-radius:14px;font-size:16px;line-height:1.6}#features15 summary{cursor:pointer;font-weight:700}</style><style>
+#compare10 #basic10{color:#073e42;background:#fff5df;margin:6px 0 12px;text-align:left}
+body.dark11 #compare10 #basic10{color:#fff2d3!important;background:#102f35!important;border:1px solid #537477}
+#compare10 :is(summary,small,b){color:#ffdf9e}
+#faq .help19{max-width:700px;margin:12px auto 0;text-align:start}
+#faq .help19 h3{font-size:19px;color:var(--ink13);margin:0 0 6px;border-top:1px solid var(--line13);padding-top:18px}
+#faq .help19 bdi{white-space:nowrap}#faq .help19 p{margin:0 0 12px;overflow-wrap:anywhere;line-height:1.75;font-size:17px}
+#faq .help19 a{display:inline-block;margin:0 0 16px;text-decoration:underline;text-underline-offset:4px;color:var(--ink13);font-weight:700}
+#faq .help19 .contact19{background:#075052;color:#fff!important;text-decoration:none;padding:10px 16px;border-radius:12px}
+.hero .art{z-index:0;pointer-events:none;background:none}
+.hero .wrap{position:relative;z-index:1}
+.hero #motion{z-index:2}
+.art .land19{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art .birds19{position:absolute;inset:0}
+@media(max-width:760px){
+.hero .art{mask-image:none;-webkit-mask-image:none;overflow:hidden}
+.art .land19,.art .birds19{width:210%;left:0;right:auto}
+.hero .art:after{content:"";position:absolute;inset:0;background:linear-gradient(#ffdfad,transparent 19%)}
+.dark11 .hero .art:after{background:linear-gradient(#132e34,transparent 19%)}
+}
+</style>
+</head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>استوديو نور</a>
@@ -464,7 +485,7 @@ html[dir=ltr] #home13>*:before{content:'→'}
 <a href="#guide" data-en="Get the guide">شراء الدليل</a>
 <a href="#how" data-en="How to make a reel">شرح صناعة الريل</a>
 <a href="#scenes" data-en="Our work">أعمالنا</a>
-<a href="#clients11" data-en="Reader projects">أعمال المشترين</a>
+<a hidden href="#clients11" data-en="Reader projects">أعمال المشترين</a>
 <a href="#faq" data-en="Purchase support">مساعدة بعد الشراء</a>
 <div class="settings13"><span data-en="Dark mode">الوضع الداكن</span><button id="night11" aria-label="Dark mode">☾</button></div>
 <button id="aEntry" data-unlock data-en="Activate Pro">تفعيل النسخة المدفوعة</button><div id="installSlot"></div>
@@ -482,7 +503,16 @@ html[dir=ltr] #home13>*:before{content:'→'}
 </dialog>
 <main id="home">
 <section class="hero">
-<div class="art" aria-hidden="true"><svg viewBox="0 0 600 250" preserveAspectRatio="none"><g fill="none" stroke="#49301d" stroke-linecap="round" stroke-width="1.6"><path d="M197 80q6 -2 10 3q1 -7 9 -9"/><path d="M225 60q4 -2 7 2q2 -5 6 -5"/><path d="M228 91q5 -1 7 3q2 -5 8 -5"/></g></svg></div>
+<div class="art" aria-hidden="true"><svg class="land19" viewBox="0 0 600 250" preserveAspectRatio="none"><defs><linearGradient id="sun19" x2="0" y2="1"><stop stop-color="#fff1d7"/><stop offset="1" stop-color="#ffca86"/></linearGradient></defs>
+<rect width="600" height="250" fill="url(#sun19)"/><circle cx="142" cy="112" r="67" fill="#ff9f42"/>
+<path d="M0 53L67 102 99 98 145 151 264 179 0 200" fill="#bd7155"/><path d="M0 85L45 120 86 130 116 162 209 185H0" fill="#376560"/>
+<path d="M0 164Q60 185 160 169T340 172L600 195V250H0" fill="#27817c"/>
+<path d="M145 54V187" stroke="#492c24" stroke-width="3"/><path d="M148 60Q188 93 202 151L148 166Z" fill="#fff9e3"/><path d="M139 94L98 163 139 160Z" fill="#fff0c4"/>
+<path d="M81 169Q134 186 222 165L196 192 111 196Z" fill="#623420"/>
+<path d="M0 185Q60 175 116 199T260 192T430 208L600 226V250H0" fill="#115359"/><path d="M0 227Q70 192 147 222T300 223T600 234V250H0" fill="#073944"/>
+<path d="M15 205Q51 196 82 207M120 209Q157 226 203 207M228 192Q252 181 285 186" fill="none" stroke="#fff0c3" stroke-width="3"/></svg>
+<img hidden class="land19" id="coverPhoto19" src="/sea.webp" alt="" fetchpriority="high" width="1942" height="809">
+<svg class="birds19" viewBox="0 0 600 250" preserveAspectRatio="none"><g fill="none" stroke="#49301d" stroke-linecap="round" stroke-width="1.6"><path d="M197 80q6 -2 10 3q1 -7 9 -9"/><path d="M225 60q4 -2 7 2q2 -5 6 -5"/><path d="M228 91q5 -1 7 3q2 -5 8 -5"/></g></svg></div>
 <div class="wrap"><div class="pitch">
 <div class="eyebrow">من صُنّاع نور الأولين</div>
 <h1><span data-en="Your reel starts">مقطعك يبدأ</span><br><em data-en="with one idea">بفكرة واحدة</em></h1>
@@ -678,10 +708,23 @@ html[dir=ltr] #home13>*:before{content:'→'}
 <div aria-live="polite"><h3 id="topic"></h3><p id="ask"></p></div>
 <div class="example"><button class="textlink" id="copyStep">انسخ الأمر</button><button id="nextStep">الخطوة التالية ←</button></div><a id="lessonAction" href="#prompts">افتح المولّد ←</a></div></div></details>
 <details id="clients11"><summary data-en="Made by readers">أعمال المشترين</summary><div id="readers11"></div><p data-en="Made a reel with the guide? Send the reel link, your credit and permission to feature it here.">طبّقت الدليل؟ أرسل رابط الريل واسم حسابك وموافقتك على عرضه هنا.</p><a class="textlink" href="https://www.instagram.com/nooralawwaleen/" data-en="Submit on Instagram ↗">شارك عملك عبر إنستغرام ↗</a></details>
-<details id="faq"><summary>الشراء والمساعدة</summary>
-<p>فكّ ضغط الحزمة وافتح <bdi>00-START.html</bdi> على الكمبيوتر. اشتراكات الأدوات والصوت غير مشمولة.</p>
-<p>تحتاج مساعدة بعد الشراء؟ أرسل كلمة «مساعدة» <a href="https://www.instagram.com/nooralawwaleen/">على الخاص في إنستغرام</a>.</p>
-</details>
+<details id="faq"><summary data-en="Purchase & support">الشراء والمساعدة</summary>
+<div class="help19">
+<h3 data-en="How do I get the guide?">كيف أستلم الدليل؟</h3>
+<p data-en="Choose Arabic, English or both. After paying on Ko-fi, download the ZIP, extract it on a computer and open 00-START.html.">اختر النسخة العربية أو الإنجليزية أو الحزمة المزدوجة. بعد الدفع على Ko-fi، حمّل ملف ZIP وفك الضغط على الكمبيوتر وافتح <bdi dir="ltr">00-START.html</bdi>.</p>
+<a href="#guide" data-en="View editions and prices">عرض النسخ والأسعار</a>
+<h3 data-en="Where is my Pro code?">وين كود Pro؟</h3>
+<p data-en="Send your order number to @nooralawwaleen on Instagram. After verification, you’ll receive a Muse code. Paste the full code on the activation screen in the browser you use for your projects.">أرسل رقم الطلب على خاص إنستغرام لحساب نور الأولين. بعد التحقق، يوصلك كود Muse. انسخه كاملًا والصقه في صفحة التفعيل من المتصفح اللي تستخدمه لمشاريعك.</p>
+<a href="#activate" data-en="Activate Pro">تفعيل Pro</a>
+<h3 data-en="Why am I being asked for the code again?">ليش يطلب الكود مرة ثانية؟</h3>
+<p data-en="Reactivate with the same code after 30 days, when switching browsers or after clearing cookies. Projects are saved locally. Before changing devices, export your ZIP and import project.json on the new device. Reattach audio separately.">أعد التفعيل بنفس الكود بعد ٣٠ يومًا، أو عند تغيير المتصفح أو حذف ملفات الارتباط. المشاريع محفوظة في متصفحك. قبل تغيير الجهاز، صدّر حزمة ZIP واستورد ملف <bdi dir="ltr">project.json</bdi> على الجهاز الجديد، ثم أرفق الصوت من جديد.</p>
+<h3 data-en="Does the guide include tool subscriptions?">هل الدليل يشمل اشتراكات الأدوات؟</h3>
+<p data-en="External subscriptions and audio are separate. Use ChatGPT or Claude for scenes, then send the visuals and your audio to Muse for editing.">اشتراكات الأدوات الخارجية وملفات الصوت غير مشمولة. استخدم ChatGPT أو Claude لإنتاج المشاهد، ثم أرسل المشاهد والصوت إلى Muse للمونتاج.</p>
+<h3 data-en="Still need help?">ما زلت تحتاج مساعدة؟</h3>
+<p data-en="DM “Help” with your order number and a short description. Keep your activation code private.">أرسل كلمة «مساعدة» مع رقم طلبك ووصف مختصر للمشكلة. احتفظ بكود التفعيل لنفسك.</p>
+<a class="contact19" href="https://www.instagram.com/nooralawwaleen/" data-en="Contact us on Instagram ↗">تواصل معنا على إنستغرام ↗</a>
+</div></details>
+
 </div>
 <button id="install11" data-en="Install Noor Studio">ثبّت استوديو نور</button><p id="installHelp" hidden data-en="On iPhone, open in Safari, tap Share, then Add to Home Screen. On Android, use Install app in the browser menu.">على الآيفون افتح الموقع في سفاري ثم اضغط مشاركة واختَر إضافة إلى الشاشة الرئيسية. على أندرويد اختر تثبيت التطبيق من قائمة المتصفح.</p>
 <aside hidden id="upsell11"><a href="#guide" data-en="Explore the guide · $7.99">اكتشف الدليل · $7.99</a><button aria-label="Close" id="hide11">×</button></aside></main>
@@ -833,6 +876,9 @@ const tutorialPrompts=[
 $('#copyStep').onclick=()=>copyText(tutorialPrompts[current],$('#copyStep'));
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(reduce){state.playing=false;state.t=.78;$('#play').textContent='▶';$('#motion').hidden=true}
+const photo19=$('#coverPhoto19')
+function reveal19(){if(photo19.naturalWidth){photo19.hidden=false;photo19.previousElementSibling.remove()}}
+if(photo19.complete)reveal19();else photo19.addEventListener('load',reveal19,{once:true})
 $('#motion').onclick=()=>{const a=$('.art').getAnimations({subtree:true}),pause=a[0]?.playState==='running';a.forEach(x=>pause?x.pause():x.play());$('#motion').textContent=pause?'▶':'Ⅱ';$('#motion').setAttribute('aria-label',pause?(EN?'Play cover animation':'تشغيل حركة الغلاف'):(EN?'Pause cover animation':'إيقاف حركة الغلاف'))};
 const sample=$('#sample'),ctx=sample.getContext('2d');
 function showExample(t){
@@ -983,6 +1029,7 @@ $('#menu13').onclick=$('#explore13').onclick=()=>{drawer13.showModal();drawer13.
 $('#close13').onclick=()=>drawer13.close();
 drawer13.onclick=e=>{if(e.target.closest('a'))drawer13.close();else if(e.target===drawer13){const r=drawer13.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer13.close()}};
 function panels7(move){
+ if(location.hash==='#clients11'&&!$('#readers11').childElementCount)history.replaceState(null,'','#scenes')
  const hash=location.hash,tools=['#try','#director','#prompts'],t=tools.indexOf(hash),help=['#how','#faq','#scenes','#clients11'],quick=['#start','#style','#result'].includes(hash),guide=hash==='#guide';
  const home=t<0&&!quick&&!guide&&!help.includes(hash);
  if(drawer13.open)drawer13.close();
@@ -1799,7 +1846,7 @@ $('#part11').onchange=()=>$('#partInfo').textContent=kit11[$('#part11').selected
 $('#parts11 summary').textContent=tr('ملفات الحزمة العربية · وظيفة كل ملف','English bundle · What each file does');
 const approvedReels11=[];
 for(const {credit,url,approved} of approvedReels11)if(approved&&/^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/?$/.test(url)){
- const a=el11('a','▶ '+credit,'btn');a.href=url;a.target='_blank';a.rel='noopener';$('#readers11').append(a)
+ const a=el11('a','▶ '+credit,'btn');a.href=url;a.target='_blank';a.rel='noopener';$('#readers11').append(a);$('a[href="#clients11"]').hidden=false
 }
 if(EN)Array.from($('#part11').options).forEach(o=>o.textContent=o.textContent.replace('-AR.','-EN.'));
 (()=>{
