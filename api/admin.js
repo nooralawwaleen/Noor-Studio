@@ -1,6 +1,22 @@
-const {randomBytes,createHash,timingSafeEqual,createPublicKey,verify}=require('node:crypto')
+const {randomBytes,createHash,timingSafeEqual,createPublicKey,createPrivateKey,sign,verify}=require('node:crypto')
 const hash=s=>createHash('sha256').update(s).digest()
 const pattern=/^[a-f0-9]{32}$/
+function signingKey(){
+ try{
+  const raw=(process.env.NOOR_MUSE_PRIVATE_KEY||'').trim()
+  if(!raw)return null
+  const pem=raw.includes('BEGIN')?raw.replace(/\\n/g,'\n'):Buffer.from(raw,'base64').toString('utf8')
+  const key=createPrivateKey(pem)
+  return key.asymmetricKeyType==='ed25519'?key:null
+ }catch{return null}
+}
+function issue(tx){
+ const key=signingKey()
+ if(!key)return null
+ const id=createHash('sha256').update('noor:kofi:order:'+tx).digest('hex').slice(0,32)
+ const sig=sign(null,Buffer.from('noor-studio-bice.vercel.app:pro:v1:'+id),key).toString('base64url')
+ return {id,code:'NS1.'+id+'.'+sig,ref:tx}
+}
 function inspect(code){
  let key
  try{
@@ -8,7 +24,7 @@ function inspect(code){
   if(key.asymmetricKeyType!=='ed25519')key=null
  }catch{}
  const ids=[...new Set((process.env.NOOR_REVOKED_IDS||'').split(/[\s,]+/).filter(id=>pattern.test(id)))]
- const data={ready:!!key,ids}
+ const data={ready:!!key,canIssue:!!signingKey(),ids}
  if(!code)return data
  if(!key)return {...data,state:'offline'}
  if(!/^NS1\.[a-f0-9]{32}\.[a-zA-Z0-9_-]{86}$/.test(code))return {...data,state:'format'}
@@ -36,8 +52,14 @@ module.exports=(req,res)=>{
  let b=req.body
  if(typeof b==='string'){try{b=JSON.parse(b)}catch{return fail(400)}}
  if(typeof b?.secret!=='string'||!timingSafeEqual(hash(b.secret),hash(secret)))return fail(401)
- if(typeof b.code!=='string'||b.code.length>256)return fail(400)
  res.setHeader('Content-Type','application/json')
+ if(b.action==='issue'){
+  if(typeof b.ref!=='string'||!/^[A-Za-z0-9._:-]{5,128}$/.test(b.ref))return fail(400)
+  const made=issue(b.ref)
+  if(!made)return fail(503)
+  return res.end(JSON.stringify({...inspect(''),issued:made}))
+ }
+ if(typeof b.code!=='string'||b.code.length>256)return fail(400)
  res.end(JSON.stringify(inspect(b.code.trim())))
 }
 const page=`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
@@ -73,6 +95,10 @@ li{margin-bottom:12px}ol{padding-right:20px}summary{font-size:19px}
 <div id="panel" hidden>
 <div class="row"><h1>لوحة المالك</h1><button class="alt" id="exit">خروج</button></div>
 <section id="hero" class="row"><div>ربط Muse<br><b id="health"></b></div><div>الأكواد الموقوفة<br><b id="count"></b></div><button class="alt" id="reload">تحديث</button></section>
+<section><h2>توليد كود Pro</h2><p>لمن تريد دعوتهم للتجربة، أو لطلب مؤكد برقمه المرجعي. نفس المرجع يعطي نفس الكود دائمًا، واتركه فارغًا لكود تجريبي جديد.</p>
+<form id="issue"><input aria-label="المرجع" id="ref" placeholder="trial-… أو رقم الطلب" maxlength="128" autocomplete="off"><button>توليد الكود</button></form>
+<textarea id="issued" readonly rows="3" aria-label="الكود المولّد" placeholder="سيظهر الكود هنا"></textarea>
+<div class="row"><button class="alt" id="copycode">نسخ الكود</button><output id="issueref"></output></div></section>
 <section><h2>فحص كود Pro</h2><p>تحقق من التوقيع وحالة الإيقاف دون تفعيل الكود على جهازك.</p>
 <form id="check"><input type="password" aria-label="كود Muse" id="code" placeholder="NS1.…" required maxlength="256" autocomplete="off"><button>فحص الكود</button></form>
 <output id="result"></output><div id="actions" hidden><button class="alt" id="change"></button></div></section>
@@ -81,25 +107,25 @@ li{margin-bottom:12px}ol{padding-right:20px}summary{font-size:19px}
 <textarea id="ids" readonly rows="4" aria-label="معرّفات الإيقاف"></textarea>
 <div class="row"><button id="copy">نسخ القائمة</button><a href="https://vercel.com/nooralawwaleen/noor-studio/settings/environment-variables" target="_blank" rel="noopener">إعدادات Vercel ↗</a></div></details>
 <section><h2>خدمة المشترين</h2><div class="row"><button class="alt" id="support">نسخ تعليمات التفعيل</button><a href="/#activate" target="_blank" rel="noopener">صفحة التفعيل ↗</a><a href="https://ko-fi.com/nooralawwaleen/shop" target="_blank" rel="noopener">المتجر ↗</a></div></section>
-<small>يُغلق الدخول بعد ١٠ دقائق من عدم الاستخدام. إصدار الأكواد وتسليمها عند Muse.</small></div></main>
+<small>يُغلق الدخول بعد ١٠ دقائق من عدم الاستخدام. إصدار الأكواد عند Muse ومن هذه اللوحة، وتسليم أكواد الطلبات عند Muse.</small></div></main>
 <script nonce="NONCE">
 const el=id=>document.getElementById(id)
 let key='', timer, version=0, candidate, selected
 const notify=t=>el('note').textContent=t
 function logout(){
  version++;key='';candidate=selected=null;clearTimeout(timer)
- for(const id of ['password','code','ids'])el(id).value=''
+ for(const id of ['password','code','ids','ref','issued'])el(id).value='';el('issueref').textContent=''
  for(const id of ['result','count','health'])el(id).textContent=''
  el('panel').hidden=el('actions').hidden=true;el('gate').hidden=false;el('list').open=false;notify('')
 }
 function reset(){clearTimeout(timer);timer=setTimeout(logout,600000)}
 window.addEventListener('pagehide',logout)
 el('exit').onclick=logout
-async function query(code=''){
+async function query(code='',ref=''){
  const seq=++version
  notify('جارٍ التحقق…');el('actions').hidden=true;el('result').textContent=''
  try{
- const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Noor':'admin'},body:JSON.stringify({secret:key,code})})
+ const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Noor':'admin'},body:JSON.stringify(ref?{secret:key,action:'issue',ref}:{secret:key,code})})
  if(seq!==version)return
  if(!r.ok){logout();return notify(r.status===401?'مفتاح الإدارة غير صحيح.':'تعذّر الدخول. تأكد من إعدادات الخادم.')}
  const data=await r.json()
@@ -109,6 +135,7 @@ async function query(code=''){
  el('count').textContent=data.ids.length
  el('ids').value=data.ids.join(',')
  el('result').textContent=({valid:'الكود صالح',blocked:'الكود موقوف',invalid:'التوقيع غير صحيح',format:'صيغة الكود غير صحيحة',offline:'ربط Muse غير جاهز'})[data.state]||''
+ if(data.issued){el('issued').value=data.issued.code;el('issueref').textContent='المرجع: '+data.issued.ref;notify('تم توليد الكود. انسخه وأرسله لمن تريد.')}
  if(data.id){
  selected=data.id;candidate=new Set(data.ids)
  el('result').textContent+=' · '+selected
@@ -119,6 +146,8 @@ async function query(code=''){
 }
 el('login').onsubmit=e=>{e.preventDefault();key=el('password').value.trim();el('password').value='';query()}
 el('reload').onclick=()=>query()
+el('issue').onsubmit=e=>{e.preventDefault();let ref=el('ref').value.trim();if(!ref)ref='trial-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);query('',ref)}
+el('copycode').onclick=()=>copy(el('issued').value)
 el('check').onsubmit=e=>{e.preventDefault();const c=el('code').value.trim();el('code').value='';if(c)query(c)}
 el('change').onclick=()=>{
  if(candidate.has(selected))candidate.delete(selected);else candidate.add(selected)
@@ -126,7 +155,7 @@ el('change').onclick=()=>{
  notify('المسودة جاهزة. الفحص التالي أو التحديث يعيد القائمة المنشورة.');reset()
 }
 async function copy(text){
- if(!text)return notify('القائمة فارغة.')
+ if(!text)return notify('لا يوجد نص للنسخ.')
  try{await navigator.clipboard.writeText(text);notify('تم النسخ');reset()}catch{notify('تعذّر النسخ التلقائي.');prompt('انسخ النص',text)}
 }
 el('copy').onclick=()=>copy(el('ids').value)
