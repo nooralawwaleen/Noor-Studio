@@ -465,6 +465,62 @@ body.dark11 #compare10 #basic10{color:#fff2d3!important;background:#102f35!impor
 .dark11 .hero .art:after{background:linear-gradient(#132e34,transparent 19%)}
 }
 </style>
+<style>
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+#dock20{position:fixed;bottom:0;inset-inline:0;margin:auto;width:min(100%,720px);z-index:90;display:flex;padding:6px 5px calc(6px + env(safe-area-inset-bottom));background:var(--panel13);box-shadow:0 -4px 28px #001e2517;border:1px solid var(--line13);border-radius:22px 22px 0 0}
+#dock20 a{display:grid;justify-items:center;align-content:center;flex:1;gap:3px;color:var(--ink13);font:700 13px/1.5 Tajawal,Arial;border-radius:14px;padding:6px 1px;text-decoration:none}
+#dock20 a[aria-current]{background:#074749;color:#ffda90}
+#dock20 svg{width:21px;height:21px}
+#suite20{max-width:960px;margin:18px auto 50px;color:var(--ink13);width:92%}
+#suite20 h1{font:900 clamp(25px,4vw,34px)/1.45 Tajawal,Arial;margin:8px 0;color:inherit}
+#suite20 h3{font:700 19px/1.45 Tajawal,Arial;margin:5px 0;color:inherit}
+#suite20 :is(input,textarea,select,button),#shortcut20 a{font:500 16px/1.55 Tajawal,Arial;color:var(--ink13);padding:10px 12px;border-radius:13px;background:var(--panel13);border:1px solid var(--line13);min-width:0;max-width:100%}
+#suite20 :is(input:not([type=checkbox]),textarea,select){width:100%}
+#suite20 textarea{display:block;margin:8px 0;resize:vertical}
+#suite20 button,#shortcut20 a{cursor:pointer;font-weight:700;min-height:43px}
+#suite20 button:hover,#shortcut20 a:hover{border-color:#cf9031}
+#suite20 button.primary20,#suite20 [aria-pressed=true],#shortcut20 a{background:#064649;color:#fff8e5}
+#suite20 button.gold20{background:#ffda8a;color:#143a39}
+#suite20 :is(p,small,label,summary){font-size:16px;color:var(--mut13);margin:5px 0;overflow-wrap:anywhere}
+#suite20 summary{font-weight:700;color:var(--ink13);cursor:pointer}
+#suite20 .row20,#shortcut20{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+#suite20 .row20>label,#suite20 .row20>select{flex:1 1 125px}
+#suite20 .grid20{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:14px 0}
+#suite20 .card20{min-width:0;padding:16px;background:var(--panel13);border:1px solid var(--line13);border-radius:19px;overflow-wrap:anywhere}
+#suite20 .card20 .row20:last-child{margin-bottom:0}
+#suite20 .group20{display:flex;gap:7px;overflow:auto;scrollbar-width:thin;padding:8px 0}
+#suite20 .group20 button{flex-shrink:0;font-size:15px}
+#suite20 .hero20{background:linear-gradient(125deg,#093238,#08625e);color:#fff4d9;padding:18px;border-radius:18px;margin:12px 0}
+#suite20 .hero20 small{color:#ffce80}
+#suite20 .mini20{width:100%;background:#073943;border-radius:13px;display:block;aspect-ratio:2/1;object-fit:cover;margin-bottom:10px}
+#suite20 pre{font:500 16px/1.65 Tajawal,Arial;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start;margin:10px 0}
+#suite20 .label20{font-size:13px;background:#ffe5ae;color:#364136;border-radius:8px;padding:2px 8px;display:inline-block}
+#suite20 .calendar20{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-block:16px}
+#suite20 .calendar20 button{padding:3px 1px;font-size:14px;min-height:50px}
+#suite20 .calendar20 b{display:block;color:#ae5305;background:#ffde99;border-radius:7px;font-size:12px}
+#suite20 .safe20{aspect-ratio:9/16;position:relative;width:210px;max-width:100%;margin:auto;background:#134348 center/cover;border-radius:14px;overflow:hidden}
+#suite20 .safe20 div{position:absolute;border:2px dashed #ffce79;box-shadow:0 0 0 320px #210d2c88;display:grid;place-items:center;color:white;overflow-wrap:anywhere;text-align:center;text-shadow:0 1px 4px black}
+#shortcut20{margin:14px auto;max-width:940px;justify-content:center}
+#shortcut20 a{text-decoration:none}
+#toast20{position:fixed;bottom:105px;z-index:99;inset-inline:0;margin:auto;width:fit-content;max-width:90%;background:#073e42;color:white;border-radius:14px;padding:12px 20px;pointer-events:none}
+#toast20:empty{display:none}
+@media(max-width:480px){#dock20 a{font-size:12px}#suite20 .row20 button{font-size:14px;padding:9px}#suite20 .card20{padding:13px}}
+</style>
+<style>
+#detail17 .line16{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#detail17 button{border-radius:13px;padding:10px 15px;background:var(--panel13);border:1px solid var(--line13);font-weight:700;color:var(--ink13)}
+#detail17 #use17{background:#ffd584;color:#073943}
+#suite20 .card20 a{color:inherit}
+#suite20 .card20 button[aria-label]{font-size:20px}
+#suite20 .hero20 button{background:#ffd584;color:#073943}
+#suite20 .row20 a{border-bottom:1px solid var(--line13);font-weight:700;padding:4px;color:var(--ink13)}
+#suite20 label{display:block}
+#suite20 input[type=checkbox]{accent-color:#075555;margin:0 10px}
+#shortcut20 button{border-radius:15px;padding:12px;min-height:42px;color:var(--ink13);border:1px solid var(--line13);font-weight:700}
+#suite20 .card20 pre{text-align:start}
+#suite20 .card20 details{border:0;padding:0}
+#suite20 .card20 details p{font:15px/1.6 Arial}
+</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -492,7 +548,7 @@ body.dark11 #compare10 #basic10{color:#fff2d3!important;background:#102f35!impor
 </dialog>
 <dialog id="access14" aria-labelledby="aTitle"><button type="button" id="aClose" aria-label="Close">×</button>
 <h2 id="aTitle">Noor Studio Pro</h2>
-<p data-en="55 editable templates across 26 categories, 15 styles and a downloadable production ZIP.">٥٥ قالبًا قابلًا للتعديل في ٢٦ مجالًا، ١٥ أسلوبًا وحزمة إنتاج ZIP.</p>
+<p data-en="159 editable templates across 26 categories, 30 styles and a downloadable production ZIP.">١٥٩ قالبًا قابلًا للتعديل في ٢٦ مجالًا، ٣٠ أسلوبًا وحزمة إنتاج ZIP.</p>
 <a class="btn" id="aGuide" href="#guide" data-en="See the guide · From $7.99">عرض الدليل · من ‎$7.99</a>
 <small id="live15" role="status" data-en="Checking activation…">جارٍ التحقق من توفر التفعيل…</small>
 <form id="aForm"><label for="aCode" data-en="Already purchased? Paste your code.">اشتريت الدليل؟ الصق كودك.</label>
@@ -501,7 +557,7 @@ body.dark11 #compare10 #basic10{color:#fff2d3!important;background:#102f35!impor
 <p role="status" id="aMsg"></p>
 <a href="https://www.instagram.com/nooralawwaleen/" class="textlink" data-en="Need your code? DM “مساعدة” on Instagram.">ما وصلك الكود؟ أرسل «مساعدة» على إنستغرام.</a>
 </dialog>
-<main id="home">
+<div id="dock20" role="navigation"></div><div id="toast20" role="status"></div><main id="home"><section id="suite20" hidden></section>
 <section class="hero">
 <div class="art" aria-hidden="true"><svg class="land19" viewBox="0 0 600 250" preserveAspectRatio="none"><defs><linearGradient id="sun19" x2="0" y2="1"><stop stop-color="#fff1d7"/><stop offset="1" stop-color="#ffca86"/></linearGradient></defs>
 <rect width="600" height="250" fill="url(#sun19)"/><circle cx="142" cy="112" r="67" fill="#ff9f42"/>
@@ -516,14 +572,14 @@ body.dark11 #compare10 #basic10{color:#fff2d3!important;background:#102f35!impor
 <div class="wrap"><div class="pitch">
 <div class="eyebrow">من صُنّاع نور الأولين</div>
 <h1><span data-en="Your reel starts">مقطعك يبدأ</span><br><em data-en="with one idea">بفكرة واحدة</em></h1>
-<p data-en="Describe your idea and get a ready-to-use prompt for ChatGPT, Claude or Muse.">اكتب فكرتك وخذ برومبت جاهز تستخدمه مع ChatGPT أو Claude أو Muse.</p>
+<p data-en="Find an idea, write your script and prepare production prompts.">اختر فكرة من المكتبة، اكتب سكربتك، وجهّز برومبت الإنتاج.</p>
 <div class="actions"><a class="btn" href="#start"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg><span data-en="Start for free">ابدأ مجانًا</span></a></div>
 </div></div>
 <button id="motion" aria-label="إيقاف حركة الغلاف">Ⅱ</button></section>
 <div id="home13" class="wrap">
 <button id="explore13"><b data-en="Production tools">أدوات الإنتاج</b><span data-en="Preview, timing and prompts">المعاينة والتوقيت والبرومبت</span></button>
 <a href="#guide"><b data-en="Reel production guide">دليل صناعة الريلز</b><span data-en="Arabic & English · From $7.99">عربي وإنجليزي · ابتداءً من ‎$7.99</span></a></div>
-<section id="quick12" class="wrap" hidden>
+<div id="shortcut20" class="wrap" hidden></div><section id="quick12" class="wrap" hidden>
 <div class="qtop"><a href="#home" data-en="Home">الرئيسية</a><span id="qstep"></span><button id="qtour" data-en="How it works">كيف أبدأ؟</button></div>
 <progress id="qprogress" max="3" value="1"></progress>
 <div id="qintro" hidden><span data-en="Write your idea → Pick a style → Copy your prompt">اكتب فكرتك ← اختر الأسلوب ← انسخ البرومبت</span><button id="qclose" data-en="Got it">فهمت</button></div>
@@ -679,8 +735,8 @@ body.dark11 #compare10 #basic10{color:#fff2d3!important;background:#102f35!impor
 <h2>دليل صناعة الريلز</h2>
 <p class="lead">٣٢ صفحة مصوّرة · ١٥ برومبت · ٤ مشاريع للتطبيق</p>
 <details id="parts11"><summary data-en="Explore the bundle files">وش داخل الحزمة؟</summary><select aria-label="Bundle files" id="part11"></select><p id="partInfo"></p></details><button id="aOpen" data-unlock data-en="I have an activation code">عندي كود تفعيل</button><span class="note14" id="pending14" data-en="After purchase, DM us your order number on Instagram. Once verified, you’ll receive a Muse code to activate Pro.">بعد الشراء، أرسل رقم طلبك على خاص إنستغرام. بعد التحقق من الطلب، يوصلك كود Muse لتفعيل Pro.</span><details id="features15"><summary data-en="What does Pro unlock?">وش يفتح لك Pro؟</summary>
-<p data-en="Free · 2 styles, 3 ideas, one saved project and a 10-second timeline.">المجاني · أسلوبان، ٣ أفكار، مشروع محفوظ واحد وتوقيت حتى ١٠ ثوانٍ.</p>
-<p data-en="Pro · 55 templates across 26 categories, 15 styles, 32 ideas, brand kit, SRT import and timelines up to 5 minutes.">Pro · ٥٥ قالبًا في ٢٦ مجالًا، ١٥ أسلوبًا، ٣٢ فكرة، هوية بصرية، استيراد SRT وتوقيت حتى ٥ دقائق.</p>
+<p data-en="Free · 2 styles, 3 templates, 10 hooks, 10 ideas and a 10-second timeline.">المجاني · أسلوبان، ٣ قوالب، ١٠ هوكات، ١٠ أفكار وتوقيت حتى ١٠ ثوانٍ.</p>
+<p data-en="Pro · 159 templates across 26 categories, 30 styles, 520 idea starters, 312 hooks, 42 camera moves, 32 transitions, a planner, brand kit, SRT import and timelines up to 5 minutes.">Pro · ١٥٩ قالبًا في ٢٦ مجالًا، ٣٠ أسلوبًا، ٥٢٠ فكرة، ٣١٢ هوك، ٤٢ حركة كاميرا، ٣٢ انتقالًا، تقويم، هوية بصرية، استيراد SRT وتوقيت حتى ٥ دقائق.</p>
 <p data-en="Export prompts for ChatGPT, Claude and Muse, plus your shot list and restorable timeline in one ZIP.">حمّل برومبتات ChatGPT وClaude وMuse مع قائمة المشاهد ونسخة قابلة للاستعادة في حزمة ZIP واحدة.</p>
 </details><div class="offers">
 <a href="https://ko-fi.com/s/9ce343364f"><span class="tag">النسخة العربية</span><strong>$7.99</strong><span>شراء عبر Ko-fi ↗</span></a>
@@ -1031,7 +1087,7 @@ drawer13.onclick=e=>{if(e.target.closest('a'))drawer13.close();else if(e.target=
 function panels7(move){
  if(location.hash==='#clients11'&&!$('#readers11').childElementCount)history.replaceState(null,'','#scenes')
  const hash=location.hash,tools=['#try','#director','#prompts'],t=tools.indexOf(hash),help=['#how','#faq','#scenes','#clients11'],quick=['#start','#style','#result'].includes(hash),guide=hash==='#guide';
- const home=t<0&&!quick&&!guide&&!help.includes(hash);
+ const home=!['#library','#studio','#planner','#tools'].includes(hash)&&t<0&&!quick&&!guide&&!help.includes(hash);
  if(drawer13.open)drawer13.close();
  $('.hero').hidden=$('#home13').hidden=!home;
  $('.tools10').hidden=t<0;
@@ -1044,7 +1100,7 @@ function panels7(move){
  if(t<0){$('#shelf').hidden=true;$('#projects10').setAttribute('aria-expanded','false');$('#upsell11').hidden=true}
  if(hash!=='#director')$('#dplayer').pause();
  if(hash!=='#try'&&source)pauseStudio();
- window.showQuick12?.(move);
+ window.showQuick12?.(move);window.open20?.();
  if(move&&!quick)window.scrollTo({top:0,behavior:'instant'})
 }
 $$('.more7 > details > summary').forEach(x=>{x.tabIndex=-1;x.addEventListener('click',e=>e.preventDefault())});
@@ -1053,7 +1109,7 @@ addEventListener('hashchange',()=>panels7(true));
 document.addEventListener('click',event=>{
  const a=event.target.closest('a[href^="#"]');
  if(!a||event.ctrlKey||event.metaKey||event.shiftKey)return;
- if(['#try','#prompts','#director','#how','#scenes','#faq','#home','#guide','#clients11','#start'].includes(a.hash)){
+ if(['#library','#studio','#planner','#tools','#try','#prompts','#director','#how','#scenes','#faq','#home','#guide','#clients11','#start'].includes(a.hash)){
   event.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);panels7(true)
  }
 });
@@ -1578,7 +1634,7 @@ function compose12(list,d,model,s,extra,timed,kind,identity,fmt,pace,imported){
  kind==='quran'?'Keep all diacritics. Never invent scripture, portray prophets or personify the unseen.':'',
  ...list.map(r=>r.start+'–'+r.end+' s — '+r.text+(r.note?' | '+r.note:'')),
  'Use steady camera movement and keep the frame free of clutter.'].filter(Boolean).join('\n');
- return {name,muse,prompt}
+ return {name,muse,prompt:prompt+'\n'+(window.direction20?.()||'')}
 }
 function generate5(){
  updateCount();const list=parseShots(),d=+$('#seconds').value,model=$('#model').value,s=$('#art5').selectedIndex,extra=$('#extra5').value.trim(),timed=list.some(x=>x.start!==null);
@@ -1874,7 +1930,7 @@ if(EN)Array.from($('#part11').options).forEach(o=>o.textContent=o.textContent.re
  $('#qexample').onclick=()=>{if(lines().length&&!confirm(tr('استبدال النص بالمثال؟','Replace your text with the example?')))return;$('#qtext').value=tr('يتمايل قارب صغير فوق الأمواج\nتشرق الشمس خلف الجبال\nيتحوّل البحر إلى مرآة ذهبية','A small boat rocks on the waves\nThe sun rises behind the hills\nThe sea becomes a golden mirror');$('#qkind').value='idea';$('#qerror').textContent='';save()};
  root.oninput=e=>{if(e.target.id==='qout')edited=e.target.value;$('#qerror').textContent='';save()};
  function generate(){
- const f=fields(),list=lines().map(text=>({text,note:'',start:null,end:null})),d=+f.qseconds||auto(),key=JSON.stringify(['basic',f,style12]);
+ const f=fields(),list=lines().map(text=>({text,note:'',start:null,end:null})),d=+f.qseconds||auto(),key=JSON.stringify(['basic',f,style12,window.direction20?.()]);
  if(last!==key||edited===null){
  schedule(list,d);
  edited=compose12(list,d,f.qapp,style12,'',false,f.qkind,f.qkind==='quran',+f.qformat,+f.qpace,null).prompt;last=key
@@ -1962,4 +2018,359 @@ $('#library10 summary').textContent=tr('مكتبة البرومبتات · ٣ م
 $('#qmore summary').onclick=e=>{e.preventDefault();open14()};$('#qmore summary').textContent+=' · Pro';
 $('#shelf small').textContent=tr('مشروع مجاني واحد في هذا المتصفح. الصوت لا يُحفظ.','One free project in this browser. Audio is not saved.');
 $('#qmore').open=false;
+
+;const subjects20={"story": [["تذكرة بلا وجهة", "a blank ticket", "A ticket slips under the door"], ["البيت المهجور", "the empty house", "Catch a curtain moving in a locked room"], ["المصباح الأخير", "the last light", "Windows go dark in sequence"], ["الرسالة المؤجلة", "a delayed letter", "Match the postmark to an old calendar"]], "learn": [["الخرائط الذهنية", "mind maps", "Build branches around one keyword"], ["حفظ المفردات", "learning vocabulary", "Flip an illustrated word card"], ["المراجعة المتباعدة", "spaced revision", "Separate calendar marks over time"], ["فهم الرسم البياني", "reading a graph", "Trace a point back to both axes"]], "ad": [["تصوير ساعة", "a watch shoot", "Follow a second hand across polished steel"], ["تغليف هدية", "gift wrapping", "Fold a corner around the box"], ["اختبار سماعة", "headphone test", "Cut from a crowded street to ear pads"], ["تجربة دفتر", "testing a notebook", "Follow a pen across textured paper"]], "creator": [["تصميم غلاف", "cover design", "Frame the focal point inside a phone"], ["إضاءة الجوال", "phone lighting", "Slide a reflector into place"], ["مونتاج صامت", "silent editing", "Cut on matching hand movements"], ["تسجيل التعليق", "recording narration", "Reveal a waveform beside a microphone"]], "tech": [["مساعد الكتابة", "writing assistants", "Compare input and revised copy"], ["الأتمتة اليومية", "daily automation", "Connect task cards in order"], ["تحويل الصوت إلى نص", "transcription", "Align syllables with a waveform"], ["تنظيم الملفات", "file organization", "Route scattered files into folders"]]}
+const cam20=[["اقتراب هادئ", "Slow dolly in", "0 0 1.45 0"], ["انسحاب", "Pull back", "0 0 .68 0"], ["تتبّع يمين", "Track right", "-24 0 1 0"]],cut20=[["تلاشي", "Cross dissolve", "fade"], ["مسح أفقي", "Wipe right", "wipe"], ["دائرة", "Iris open", "iris"]]
+const suite20=()=>{
+ const pro=false, T=tr, root=$('#suite20'),dock=$('#dock20'),read=(k,d)=>storage11('lib20'+k,d),save=(k,v)=>{if(!keep11('lib20'+k,v)){notify(T('مساحة التخزين غير متاحة','Storage unavailable'));return false}return true}
+ let timer
+ function notify(s){$('#toast20').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast20').textContent='',3500)}
+ function el(tag,parent,txt,cls){const x=document.createElement(tag);if(txt!=null)x.textContent=txt;if(cls)x.className=cls;if(parent)parent.append(x);return x}
+ const box=(p,c='card20')=>el('div',p,null,c),row=p=>box(p,'row20'),btn=(p,x,f,c)=>{const b=el('button',p,x,c);b.type='button';b.onclick=()=>f(b);return b},H=(p,x)=>el('h3',p,x),P=(p,x)=>el('p',p,x)
+ function field(p,label,value='',type='text'){const l=el('label',p,label),x=el(type==='area'?'textarea':'input',l);if(type==='area'){x.rows=5;x.dir='auto'}else x.type=type;x.value=value;return x}
+ function sel(p,arr,idx=0,title=''){const l=title?el('label',p,title):p,x=el('select',l);arr.forEach((s,i)=>x.add(new Option(s,i)));x.selectedIndex=idx;return x}
+ function link(p,href,text){const a=el('a',p,text);a.href='#'+href;return a}
+ const to=id=>{location.hash=id},names=T(['الرئيسية','المكتبة','الاستوديو','الأدوات','التخطيط'],['Home','Library','Studio','Tools','Planner']),routes=['home','library','studio','tools','planner']
+ const paths=['M3 11L12 3L21 11V21H15V14H9V21H3Z','M3 4H8V20H3ZM11 4V20M15 5L20 19','M3 5H21V19H3ZM10 9L15 12L10 15Z','M3 7H21M3 17H21M8 4V10M16 14V20','M3 6H21V21H3ZM3 11H21M8 3V8M16 3V8']
+ const nav=routes.map((id,i)=>{let a=link(dock,id,names[i]);a.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+paths[i]+'"/></svg>');return a})
+ const st=read('script',{}),jobs=read('jobs',[]),choices=read('choices',{}),stars=new Set(read('stars',[]))
+ const persist=()=>save('script',st)
+ const words=v=>v.trim().split(/\s+/).filter(Boolean),lines=v=>v.split(/\n+/).map(x=>x.trim()).filter(Boolean)
+ const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+ let date=dateKey(new Date),week=false
+ const labels=T(['الكل','القوالب','الهوكات','الأفكار','الكاميرا','الانتقالات','الأساليب','برومبتات الأدوات','اختصارات'],['All','Templates','Hooks','Ideas','Camera','Transitions','Styles','Tool prompts','Shortcuts'])
+ const corpus=[],push=(type,title,body,extra={})=>corpus.push({type,title,body,id:type+'-'+corpus.length,...extra})
+ 
+ const groups=pro?groups17:[["story", "قصص وغموض", "Story & mystery", 2, "Plant one clue before its meaning is known. Preserve geography and reveal the clue again at the turn.", "Hold the clue just long enough to register. Cut on the discovery."], ["learn", "تعليم ومذاكرة", "Education & study", 3, "Teach one objective with a worked example. Build each annotation in sequence and keep previous steps legible.", "Pause after the question before showing the answer."], ["ad", "إعلانات ومتاجر", "Ads & retail", 4, "Show the product solving one visible problem under consistent lighting. Preserve actual packaging and omit unsupported claims or prices.", "Keep the product readable through cuts. Hold the supplied call to action."], ["creator", "صناعة المحتوى", "Creator workflow", 1, "Reveal an actual workflow through input, transformation and result. Use supplied screens or clearly stylized diagrams.", "Match the input and output with a precise before and after cut."], ["tech", "تقنية وذكاء اصطناعي", "Tech & AI", 1, "Design a cursor-led screen tutorial. Keep input distinct from output. Use supplied interface states and label mockups as illustrative.", "Crop tightly on each action without losing the previous selection."]]
+ const genreName=g=>T(g[1],g[2])
+ const pick=(s)=>s.split('|')[EN?1:0]
+ const hooks=[
+ ['ماذا لو اختفى هذا التفصيل من %؟|What if this detail disappeared from %?','فضول|Curiosity','أخفِ عنصرًا ثم اكشف مكانه|Mask a key object, then reveal its place.'],
+ ['شاهد نهاية % أولًا|See the ending of % first','بصري|Visual','اعرض النتيجة ثم عد للبداية|Open on the result and match-cut back to the first step.'],
+ ['وش أول شيء لاحظته في %؟|What caught your eye first in %?','تفاعل|Engagement','ثبّت اللقطة ثم قرّب التفصيل|Hold the frame then push in on the clue.'],
+ ['بدأت حكاية % من هنا|This is where % began','قصة|Story','اتبع أثرًا إلى مصدره|Track a visible trace back to its source.'],
+ ['توقعت نتيجة مختلفة مع %|I expected something different with %','مفاجأة|Surprise','اقطع من المتوقع إلى النتيجة الفعلية|Cut from an expectation to the actual outcome.'],
+ ['قبل ما تجرّب %، شوف الفرق|Before trying %, see the difference','مقارنة|Comparison','اعرض نسختين بنفس المقياس|Pair matching angles at the same scale.'],
+ ['هل يناسبك %؟|Is % right for you?','تسويق|Sales','ابدأ بحاجة حقيقية ثم برهن الفائدة|Show a real need and demonstrate one supported benefit.'],
+ ['اختصرنا % في ثلاث لقطات|We captured % in three shots','تعليم|Teaching','استخدم ثلاث خطوات مترابطة|Reveal three linked actions in sequence.'],
+ ['كيف يبدو % من زاوية ثانية؟|What does % look like from another angle?','بصري|Visual','انتقل من أعلى إلى مستوى العين|Match an overhead frame to an eye-level view.'],
+ ['تحدّي اليوم مرتبط بموضوع %|Today’s challenge involves %','تحدّي|Challenge','وضّح قاعدة التحدي بلقطة واحدة|Show the rule in one shot. Pause before the reveal.'],
+ ['وش اللي تغيّر بعد %؟|What changed after %?','فضول|Curiosity','كرّر الكادر بعد حدوث التغيير|Repeat the opening frame after a visible change.'],
+ ['آخر لقطة تفسّر بداية %|The last shot explains the start of %','حلقة|Loop','طابق الحركة الأخيرة بالأولى|Match the last action to the opening frame.']]
+ const ideaForms=T(['كيف تشرح % لشخص يراه لأول مرة؟','قصة من وراء كواليس %','اختبر الفرق بين طريقتين في %','صوّر % من منظور شخصي','اجمع أسئلة جمهورك حول %'],['Explain % to a first-time viewer','Behind the scenes of %','Test two approaches to %','Show % from your point of view','Answer audience questions about %'])
+ 
+ for(const [j,g] of groups.entries()){
+ const topics=subjects20[g[0]],q=g[0]==='quran'
+ if(!topics)continue
+ for(const [k,[ar,en,visual]] of topics.entries()){
+ const name=T(ar,en)
+ if(pro){
+ const A=[['كيف تبدأ '+ar+'؟','ابدأ بهذه اللقطة','راقب التفصيل عن قرب','هذه هي النتيجة'],['قبل '+ar,'هنا بدأ التغيير','لاحظ الفرق الآن','أي نسخة تفضّل؟'],['وراء كواليس '+ar,'لنرجع للبداية','هذه لحظة التحوّل','وهكذا اكتمل المشهد'],['تأمّل '+ar,'ما أول شيء لاحظته؟','انظر من زاوية ثانية','هل تغيّرت إجابتك؟']][k]
+ const E=[['How do you start '+en+'?','Begin with this shot','Look at the detail','Here is the result'],['Before '+en,'Here is what changed','Notice the difference','Which do you prefer?'],['Behind '+en,'Back to the start','The turning point','Here is the full picture'],['Look at '+en,'What did you notice?','Try another angle','Did your answer change?']][k]
+ const p=[ar,en,'',k%3,[[3,5,6,4],[2,4,5,4],[3,8,8,6],[3,4,7,6]][k].map((d,i)=>[d,[2,1,0,3][i],q?'':A[i],q?'':E[i],visual+'. '+beats17[g[0]][i]])]
+ kits17.push({id:'extra20'+g[0]+k,g,p,j,k:k+2})
+ }
+ for(const [a,form] of ideaForms.entries())if(pro||k===0&&a<2)push(3,form.replace('%',name),visual+'. '+g[4],{g,visual})
+ }
+ for(const [i,h] of hooks.entries()){
+ if(!pro&&i>=2)break
+ const [ar,en,note]=topics[i%4]
+ push(2,q?T('افتتاح بصري · ','Visual opening · ')+T(ar,en)+' · '+pick(h[1]):pick(h[0]).replace('%',T(ar,en)),(q?T('توجيه بصري فقط دون إضافة كلام','Visual direction only, no added speech'):pick(h[2]))+'\n'+note+'. '+(q?['Wide still frame.','Soft reveal at the horizon.','Slow shift of focus.'][Math.floor(i/4)] :h[2].split('|')[1]),{g,kind:pick(h[1]),visual:note+'. '+(q?'Maintain stillness.':h[2].split('|')[1])})
+ }
+ }
+ if(pro){render17();for(const item of kits17)push(1,T(item.p[0],item.p[1]),genreName(item.g)+' · '+duration17(item.p)+' s',{item,g:item.g})}
+ else for(const p of [["قصة", "Story", "وجدت رسالة قديمة\nقرأت أول سطر\nكانت بخط يدي", "I found an old letter\nI read the first line\nIt was my handwriting"], ["شرح", "Tutorial", "اختر صورة\nحدّد نقطة التركيز\nقارن الكادرين", "Pick a photo\nChoose a focal point\nCompare the frames"], ["إعلان", "Ad", "تضيع ملاحظاتك؟\nاجمعها في دفتر واحد\nاختر لونك", "Lost your notes?\nKeep them in one journal\nChoose your color"]])push(1,T(p[0],p[1]),T(p[2],p[3]),{free:p})
+ cam20.forEach((m,i)=>push(4,T(m[0],m[1]),m[1],{motion:i}))
+ cut20.forEach((m,i)=>push(5,T(m[0],m[1]),m[1],{transition:i}))
+ for(const i of pro?order10:[0,4])push(6,looks[i][1],pro?techniques[i][1]:T('جرّب المشهد','Preview scene'),{look:i})
+ const providers={
+ ChatGPT:'Create a self-contained silent HTML reel with embedded artwork and deterministic seek(t). Return the runnable file and verify every cut.',
+ Claude:'Build one runnable HTML artifact with an editable shot array, inline SVG, exact caption timing and an export-friendly timeline.',
+ Muse:'Transcribe my attached audio verbatim with time codes. If visuals are attached, align them to the track, preserve pauses, and return a preview for approval. Never post automatically.',
+ Gemini:'Analyze the supplied brief and any reference frames. Return a continuity table with shot, timestamp, lighting, composition and missing references. Flag uncertainty.',
+ Kling:'Design one continuous shot at a time. Specify start pose, physical action, camera path and final pose. Keep subject identity and proportions stable. Use an attached reference when available.',
+ Runway:'Create a motion treatment for each supplied still. Explain subject motion, environment motion and the camera separately. Preserve composition and direction across cuts.',
+ Veo:'Stage a cinematic sequence. Specify blocking, lens, key light, timing and transitions. Keep it silent and reserve negative space for subtitles in post.',
+ Sora:'Write a paced storyboard using the supplied scene timings. Maintain a consistent subject, set geometry and screen direction. Exclude on-screen lettering and sound.',
+ ElevenLabs:'Prepare a narration performance brief and separate clean voice text. Preserve the exact supplied script. Mark pauses separately and use only an authorized voice.'}
+ Object.entries(providers).forEach(([name,body])=>push(7,name,body,{provider:name}))
+ const tools=T(['تحليل السكربت والمدة','تنظيف النص وتقسيمه','تحويل الترجمة','مناطق الأمان','ألوان من صورة','مقارنة برومبتين','مراجعة قبل النشر','هويتي البصرية','حزمة التسويق'],['Script & timing','Clean & split','Subtitle converter','Safe areas','Image palette','Compare prompts','Publish checklist','Brand kit','Marketing kit'])
+ tools.forEach((v,i)=>push(8,v,names[3],{tool:i}))
+ const cta=T(['احفظ المقطع وجرّب الخطوات','وش رأيك؟ شاركني بالتعليقات','أرسل كلمة «تفاصيل» بالخاص','أرسلها لشخص يحتاجها'],['Save this and try the steps','Share your view in the comments','DM “Details” for more information','Send this to someone who needs it'])
+ let tab=0,query='',cat='',fav=false,limit=12,tool=0
+ const use=(v)=>{if(st.script&&!confirm(T('استبدال مسودة الكتابة؟ يبقى مشروع التوقيت كما هو.','Replace the writing draft? The timeline is unaffected.')))return;st.details='';st.script=v.free?v.body:'';st.topic=v.title;st.genre=v.g?.[0]||'';st.direction=v.visual||'';persist();to('studio')}
+ function readout(p,v){const x=el('pre',p,v);x.dir='auto';btn(p,T('نسخ','Copy'),b=>copyText(v,b));return x}
+ const lock=p=>btn(p,T('فعّل Pro للوصول الكامل','Unlock full access · Pro'),()=>to('guide'),'gold20')
+ const note=v=>{choices[v.type]=v.body;save('choices',choices);notify(T('تمت الإضافة للبرومبتات القادمة','Added to future prompts'))}
+ function renderCard(p,v){
+ const b=box(p)
+ if(v.look!=null){const cv=el('canvas',b,null,'mini20');cv.width=180;cv.height=320;paintStyle(cv.getContext('2d'),180,320,.72,v.look)}
+ if(v.motion!=null||v.transition!=null){const cv=el('canvas',b,null,'mini20');cv.width=320;cv.height=160;animate(cv,v)}
+ el('span',b,[labels[v.type],v.kind,v.g&&genreName(v.g)].filter(Boolean).join(' · '),'label20')
+ H(b,v.title)
+ if(v.type===1&&v.item){P(b,v.item.p[4].map(x=>x[EN?3:2]).filter(Boolean).slice(0,2).join(' · ')||v.body)}else if(v.type===3||v.type===2||v.type===6||v.type===7){
+ if(v.type===2)P(b,v.body.split('\n')[0])
+ const det=el('details',b);el('summary',det,T('توجيه التنفيذ بالإنجليزية','Production direction'));const p=P(det,v.type===2?v.body.split('\n')[1]:v.body);p.dir='ltr'
+ }else if(v.type!==8)P(b,v.body)
+ const r=row(b)
+ if(v.type===1)btn(r,T('معاينة القالب','View template'),()=>{if(pro){document.body.append(detail17);preview17(v.item)}else use(v)},'primary20')
+ if([2,3].includes(v.type))btn(r,T('استخدم','Use'),()=>use(v),'primary20')
+ if([4,5].includes(v.type))btn(r,T('أضف للبرومبت','Apply to prompts'),()=>note(v),'primary20')
+ if(v.type===6)btn(r,T('جرّب الأسلوب','Try style'),()=>{setStyle(v.look);pick8(v.look,false);$('#dstyle').value=v.look;remember11();to('try')})
+ if(v.type===7)btn(r,T('جهّز البرومبت','Prepare prompt'),()=>{st.app=v.title;persist();to('studio')})
+ if(v.type===8)btn(r,T('فتح','Open'),()=>{tool=v.tool;to('tools')})
+ if([2,3,4,5,7].includes(v.type))btn(r,T('نسخ','Copy'),b=>copyText(v.title+'\n'+v.body,b))
+ const f=btn(r,stars.has(v.id)?'★':'☆',()=>{if(stars.has(v.id))stars.delete(v.id);else stars.add(v.id);save('stars',[...stars]);f.textContent=stars.has(v.id)?'★':'☆';if(fav)library()});f.setAttribute('aria-label',T('المفضلة','Favorite'))
+ }
+ function library(){
+ root.replaceChildren();el('h1',root,names[1])
+ const search=field(root,T('بحث شامل في المكتبة والأدوات','Search the library and tools'),query,'search')
+ const tabs=box(root,'group20')
+ const selectTab=i=>{tab=i;limit=12;cat='';library()}
+ labels.forEach((x,i)=>{const b=btn(tabs,x,()=>selectTab(i));b.setAttribute('aria-pressed',i===tab)})
+ const r=row(root)
+ if(tab<=3){const list=sel(r,[T('كل المجالات','All categories'),...groups.map(genreName)],groups.findIndex(g=>g[0]===cat)+1);list.onchange=()=>{cat=groups[list.selectedIndex-1]?.[0]||'';limit=12;draw()}}
+ btn(r,T('★ المفضلة','★ Favorites'),()=>{fav=!fav;limit=12;library()}).setAttribute('aria-pressed',fav)
+ const info=P(root,''),grid=box(root,'grid20'),more=btn(root,T('عرض المزيد','More'),()=>{limit+=12;draw()})
+ if(!pro)lock(root)
+ const norm=x=>x.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ً-ْ]/g,'')
+ function draw(){
+ const list=corpus.filter(v=>(!tab||v.type===tab)&&(!cat||cat===v.g?.[0])&&(!fav||stars.has(v.id))&&norm([v.title,v.body,v.kind,v.g&&genreName(v.g),labels[v.type]].join(' ')).includes(norm(query.trim())))
+ if(!tab&&!cat&&!query&&!fav){
+ const sets=[1,4,2,3,5,6,7,8].map(n=>list.filter(v=>v.type===n));list.length=0
+ for(let i=0;sets.some(s=>s.length>i);i++)for(const a of sets)if(a[i])list.push(a[i])
+ }
+ info.textContent=list.length+T(' نتيجة',' results');grid.replaceChildren();list.slice(0,limit).forEach(v=>renderCard(grid,v));more.hidden=list.length<=limit
+ }
+ search.oninput=()=>{query=search.value;limit=12;draw()};draw()
+ tabs.querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})
+ }
+ function animate(cv,v){
+ const c=cv.getContext('2d'),m=cam20[v.motion],a=m?.[2].split(' ').map(Number),id=v.motion
+ function scene(second,x=0,y=0,z=1,r=0){
+ c.save();c.translate(160+x,80+y);c.rotate(r);c.scale(z,z)
+ c.fillStyle=second?'#63355c':'#0a535c';c.fillRect(-600,-600,1200,1200)
+ c.fillStyle=second?'#ffb895':'#ffdc82';c.beginPath();c.arc(second?-50:56,-20,28,0,7);c.fill()
+ for(let j=0;j<3;j++){c.fillStyle=(second?['#a75a67','#693353','#361c3e']:['#398d8a','#166265','#07363d'])[j];c.beginPath();c.moveTo(-600,400);for(let i=-600;i<=600;i+=10)c.lineTo(i,12+j*25+Math.cos((i+j*95)/50)*25);c.lineTo(600,400);c.fill()}
+ c.restore();c.save();c.translate(160+x*(id===25?2:1),88+y);c.rotate(r);const f=id===20?1:z;c.scale(f*(id===21||id===22?1-.6*Math.abs(x)/16:1),f)
+ c.fillStyle='#ffda88';c.fillRect(-14,-13,28,29);c.fillStyle='#ff9166';c.beginPath();c.moveTo(-22,-12);c.lineTo(0,-33);c.lineTo(22,-12);c.fill();c.fillStyle='#392847';c.fillRect(-4,0,8,16);c.restore()
+ }
+ let start=performance.now(),last=-100
+ function tick(t){
+ if(!cv.isConnected)return
+ if(t>start+1450&&!reduce&&(root.hidden||cv.getBoundingClientRect().top>innerHeight||cv.getBoundingClientRect().bottom<0)){setTimeout(()=>{if(cv.isConnected)requestAnimationFrame(tick)},350);return}
+ if(t-last<42){requestAnimationFrame(tick);return}last=t
+ const u=Math.min(1,((t-start)%3000)/2250),q=(1-Math.cos(u*Math.PI))/2
+ c.save()
+ if(m){
+ const p=id===29||id===30?q**.22:q
+ if(id===23||id===24)c.filter='blur('+((id===23?1-p:p)*4)+'px)'
+ scene(false,a[0]*p*2,a[1]*p,id===20?1+p*.9:1+(a[2]-1)*p,a[3]*p*Math.PI/180)
+ }else{
+ const k=v.transition,x=320*q,y=160*q
+ scene(false,k===22?-x:0,k===23?-y:0,k===9&&q<.5?1:1)
+ c.beginPath()
+ const clip=()=>c.clip()
+ switch(k){
+ case 0:c.globalAlpha=q;break
+ case 1:c.rect(0,0,x,160);clip();break
+ case 2:c.arc(160,80,q*185,0,7);clip();break
+ case 3:c.globalAlpha=q>.5?1:0;break
+ case 4:c.translate(320-x,0);c.filter='blur('+Math.sin(q*3.14)*8+'px)';break
+ case 5:c.roundRect(160-x/2,80-y/2,x,y,80*(1-q));clip();break
+ case 6:c.shadowColor='gold';c.shadowBlur=25;c.fillStyle='#ffeac9';c.fillRect(x-8,0,14,160);c.rect(0,0,x,160);clip();break
+ case 7:c.fillStyle='#192834';c.fillRect(x,0,36,160);c.rect(0,0,x,160);clip();break
+ case 8:c.globalAlpha=Math.sin(Math.PI*q);break
+ case 9:if(q<.5)c.globalAlpha=0;break
+ case 10:c.rect(320-x,0,x,160);clip();break
+ case 11:c.rect(0,160-y,320,y);clip();break
+ case 12:c.rect(0,0,320,y);clip();break
+ case 13:c.rect(0,0,320,160);c.arc(160,80,185*(1-q),0,7);c.clip('evenodd');break
+ case 14:c.rect(160-x/2,0,x,160);clip();break
+ case 15:c.rect(0,80-y/2,320,y);clip();break
+ case 16:case 17:case 31:{
+ const n=k===31?10:4
+ for(let i=0;i<n;i++){const r=k===31&&i%2?190:420;c.lineTo((k===17?0:160)+r*q*Math.cos(i*6.283/n),(k===17?0:80)+r*q*Math.sin(i*6.283/n))}clip();break}
+ case 18:c.translate(160,80);c.rotate((q-1)*3.14);c.scale(q,q);c.translate(-160,-80);break
+ case 19:c.globalAlpha=q;c.translate(160,80);c.scale(2-q,2-q);c.translate(-160,-80);break
+ case 20:c.filter='blur('+12*Math.sin(q*Math.PI)+'px)';c.globalAlpha=q;break
+ case 21:c.fillStyle='black';c.globalAlpha=Math.min(1,q*2);c.fillRect(0,0,320,160);c.globalAlpha=Math.max(0,q*2-1);break
+ case 22:c.translate(320-x,0);break
+ case 23:c.translate(0,160-y);break
+ case 24:c.translate(x-320,0);break
+ case 25:c.translate(160-x/2,0);c.scale(q,1);break
+ case 26:c.transform(q,0,.35*(1-q),1,320-x,0);break
+ case 27:for(let i=0;i<8;i++)c.rect(i%2?320-x:0,i*20,x,20);clip();break
+ case 28:for(let i=0;i<200;i++)if((i*73%200)<200*q)c.rect(i%20*16,Math.floor(i/20)*16,16,16);clip();break
+ case 29:for(let i=0;i<7;i++){c.moveTo(i*52,80);c.arc(i*52,80+Math.sin(i)*36,q*135,0,7)}clip();break
+ case 30:c.moveTo(160,80);c.arc(160,80,200,-1.571,q*6.284-1.571);clip()
+ }
+ c.beginPath();c.rect(0,0,320,160);c.clip();scene(true)
+ }
+ c.restore();if(!reduce)requestAnimationFrame(tick)
+ }
+ tick(start+(reduce?1400:0));cv.onclick=()=>{start=performance.now();if(reduce)tick(start+1900)}
+ }
+ function studio(){
+ const top=row(root);for(const [id,title] of [['start',T('برومبت سريع','Quick prompt')],['try',T('معاينة','Preview')],['director',T('التوقيت','Timeline')],['prompts',T('متقدّم','Advanced')]])link(top,id,title)
+ const p=box(root);H(p,T('اكتب مقطعك','Write your reel'))
+ if(st.direction){const detail=el('details',p);el('summary',detail,T('توجيه من المكتبة','From the library'));P(detail,st.direction)}
+ const topic=field(p,T('الفكرة أو الهوك','Idea or hook'),st.topic||'')
+ topic.oninput=()=>{st.direction=''}
+ const r=row(p),g=sel(r,groups.map(genreName),Math.max(0,groups.findIndex(x=>x[0]===st.genre)),T('المجال','Category')),aud=field(r,T('الجمهور','Audience'),st.aud||T('المبتدئين','Beginners'))
+ const locale=sel(r,['العربية الفصحى','سعودي','مصري','شامي','English'],st.locale??(EN?4:0),T('اللغة واللهجة','Voice')),platform=sel(r,['Reels','Shorts','TikTok','YouTube','LinkedIn'],st.platform||0,T('المنصة','Platform')),goal=sel(r,T(['تعليم','نقاش','بيع','مشاركة'],['Teach','Discuss','Sell','Share']),st.goal||0,T('الهدف','Goal')),sec=field(r,T('ثوانٍ','Seconds'),st.seconds||(pro?30:10),'number')
+ const details=field(p,T('النقاط أو النص الأصلي · كل نقطة بسطر','Source points · one per line'),st.details||'','area')
+ const actions=row(p),script=field(p,T('السكربت القابل للتعديل','Editable script'),st.script||'','area')
+ const guide=P(p,''),destination=sel(p,Object.keys(providers),Math.max(0,Object.keys(providers).indexOf(st.app)),T('أداة الإنتاج','Production tool'))
+ const output=box(p,'')
+ function sync(){
+ Object.assign(st,{topic:topic.value,genre:groups[g.selectedIndex][0],aud:aud.value,locale:locale.selectedIndex,platform:platform.selectedIndex,goal:goal.selectedIndex,seconds:Math.max(1,Math.min(300,Number(sec.value)||30)),details:details.value,script:script.value,app:destination.selectedOptions[0].text})
+ persist();guide.textContent=words(st.script).length+T(' كلمة · هدف تقريبي ',' words · target ')+Math.round(st.seconds*2.3)+T(' كلمة',' words');output.replaceChildren()
+ }
+ p.oninput=sync;sync()
+ function gen(){
+ sync();const title=st.topic.trim(),pts=lines(st.details)
+ if(!title&&!pts.length)return notify(T('اكتب فكرة أولًا','Enter an idea'))
+ if(st.genre==='quran'){if(!pts.length)return notify(T('أدخل نص التلاوة كما هو','Provide the exact recitation text'));script.value=st.details;sync();return}
+ const subject=title||pts.shift(),voice=st.locale
+ const lead=['ما الذي يغيّر نظرتك إلى ','وش اللي يفرق معك في ','إيه اللي يفرق معاك في ','شو اللي بيفرق معك في ','What changes how you see '][voice]
+ const ending=[['احفظ المقطع للتطبيق','ما رأيك؟','راسلنا للتفاصيل','شارك المقطع'],['احفظها وجرّبها','وش رأيك؟','كلّمنا بالخاص','أرسلها لخويك'],['احفظها وجرّبها','إيه رأيك؟','ابعت لنا للتفاصيل','ابعتها لصاحبك'],['احفظها وجرّبها','شو رأيك؟','ابعتلنا للتفاصيل','شاركها مع رفيقك'],['Save this and try it','What do you think?','Message us for details','Share this with a friend']][voice][st.goal]
+ const intro=st.direction||/[؟?]$/.test(subject)?subject:lead+subject+(voice===4?'?':'؟')
+ const story=pts
+ const spoken=voice===4?['Let’s explore this through the eyes of '+st.aud+'.','Look at the starting point.','Change just one detail and compare the outcome.']:voice===0?['لننظر إلى الموضوع من زاوية '+st.aud+'.','تأمّل المشهد الأول.','غيّر تفصيلًا واحدًا وقارن النتيجة.']:voice===2?['خلّينا نشوفها بعين '+st.aud+'.','بص على البداية.','غيّر حاجة واحدة وشوف الفرق.']:voice===3?['خلّينا نشوفها بعيون '+st.aud+'.','شوف كيف بلشت.','غيّر شغلة وحدة وقارن النتيجة.']:['خلّنا نشوفها بعين '+st.aud+'.','ركّز على أول لقطة.','غيّر شي واحد وقارن النتيجة.']
+ const core=pts.length?story:spoken.slice(0,st.seconds<15?1:st.seconds<23?2:3)
+ script.value=[intro,...core,ending].join('\n');sync()
+ }
+ btn(actions,T('ابنِ مسودة من النقاط','Build a draft from notes'),gen,'primary20')
+ btn(actions,T('نسخ النص','Copy script'),b=>copyText(script.value,b))
+ P(p,T('مسودة محلية بقوالب. أضف تفاصيلك، أو انسخ طلب الكتابة لأداة ذكاء اصطناعي.','Local template draft. Supply facts or copy a writing prompt for an AI tool.'))
+ const rr=row(p)
+ btn(rr,T('طلب كتابة ذكي','AI writing prompt'),b=>{sync();const prompt='Write a '+st.seconds+' second '+platform.selectedOptions[0].text+' script in '+locale.selectedOptions[0].text+' for '+st.aud+'. Goal: '+goal.selectedOptions[0].text+'. Subject: '+st.topic+'. Use only supplied facts. '+(st.genre==='quran'?'Preserve recitation verbatim. No additions.':'Return a hook, visual beats, spoken lines and one relevant CTA with timecodes.')+'\n'+st.details;readout(output,prompt)})
+ btn(rr,T('برومبت الإنتاج','Production prompt'),()=>{sync();const body=st.script||st.details||st.topic;if(!body)return notify(T('أدخل النص','Add text'))
+ const prompt=providers[st.app]+'\n'+platform.selectedOptions[0].text+' • '+st.seconds+' s • '+locale.selectedOptions[0].text+' • Audience: '+st.aud+' • Goal: '+goal.selectedOptions[0].text+'\n'+groups[g.selectedIndex][4]+'\n'+(st.direction||'')+'\n'+(st.app==='ElevenLabs'?'':direction20())+'\nSource material:\n'+body
+ P(output,T('انسخ الطلب إلى الأداة وأرفق ملفاتك الأصلية.','Paste into the external tool and attach original media.'));readout(output,prompt)})
+ btn(rr,T('إلى محرر التوقيت','Send to timeline'),()=>{
+ sync();if(!st.script.trim())return notify(T('اكتب السكربت أولًا','Add a script first'))
+ if(!pro&&st.seconds>10)return open14()
+ if(st.script.length>30000||lines(st.script).length>150||lines(st.script).length>st.seconds||st.script.includes('|'))return notify(T('اختر ثانية لكل سطر، حتى ١٥٠ سطرًا بدون |','Allow one second per line, max 150 without |'))
+ if(!confirm(T('استبدال نص مسودة التوقيت الحالية؟','Replace the current timeline text?')))return
+ if(pro&&!snapshot16(T('قبل السكربت','Before script')))return
+ if(pro)$('#g17').value=st.genre
+ unlink11();$('#dtext').value=st.script;$('#dsec').value=st.seconds;$('#dkind').value=st.genre==='quran'?'quran':'script';unsplit11=true;$('#dmake').click();remember11();to('director')
+ },'primary20')
+ btn(rr,T('تحليل','Analyze'),()=>{tool=0;to('tools')})
+ if(pro)btn(rr,T('جدولة','Plan'),()=>to('planner'))
+ const applied=direction20()
+ if(applied){P(p,applied);btn(p,T('مسح اختيارات الإخراج','Clear applied direction'),()=>{for(const k in choices)delete choices[k];save('choices',choices);route()})}
+ }
+ function direction20(){return [choices[4]&&'Camera preference: '+choices[4],choices[5]&&'Transition: '+choices[5],choices.brand].filter(Boolean).join('\n')}
+ window.direction20=direction20
+ function toolbox(){
+ const select=sel(root,tools,tool,T('اختر الأداة','Choose a tool'));select.onchange=()=>{tool=select.selectedIndex;route()}
+ const p=box(root);H(p,tools[tool])
+ if(!pro&&[7,8].includes(tool))return lock(p)
+ const text=st.script||st.details||st.topic||''
+ if([0,1,8].includes(tool)){
+ const input=field(p,T('النص','Text'),text,'area')
+ if(tool===0){
+ const pace=field(p,T('كلمة في الدقيقة','Words per minute'),140,'number'),out=el('pre',p)
+ const analyze=()=>{
+ const v=input.value.trim(),w=words(v),a=v.split(/[.!؟?\n]+/).filter(x=>x.trim()),opening=a[0]||'',long=a.filter(x=>words(x).length>15)
+ const filler=w.filter(x=>/^(يعني|بصراحة|فعليا|طبعاً|basically|actually|literally)$/i.test(x))
+ const repeat=a.filter((x,i)=>a.indexOf(x)<i)
+ out.textContent=[w.length+T(' كلمة · ',' words · ')+Math.ceil(60*w.length/Math.max(1,+pace.value))+T(' ثانية تقديرية',' estimated seconds'),T('البداية · ','Opening · ')+(words(opening).length>10?T('اختصر أول جملة','Shorten the opening'):/[؟?0-9٠-٩]/.test(v.slice(0,opening.length+1))?T('فيها سؤال أو رقم','Contains a question or number'):T('جرّب سؤالًا أو نتيجة واضحة','Try a question or a clear result')),...pro?[T('جمل طويلة · ','Long sentences · ')+long.length,...long.slice(0,3),T('تكرار جمل · ','Repeated sentences · ')+repeat.length,T('حشو محتمل · ','Possible fillers · ')+filler.length+' '+[...new Set(filler)].join('، '),T('وضوح الفكرة · ','Clarity · ')+(st.topic&&words(st.topic).some(x=>opening.includes(x))?T('افتتاحيتك مرتبطة بالعنوان','Opening shares a title word'):T('سمّ موضوع المقطع في أول سطر','Name the topic early')),T('للاحتفاظ · اعرض النتيجة قبل التفاصيل واحذف التكرار.','Retention · preview the result and remove repetition.')]:[]].join('\n')
+ };input.oninput=pace.oninput=analyze;analyze();if(!pro)lock(p)
+ }else if(tool===1){
+ const out=field(p,T('النتيجة','Output'),'','area'),r=row(p)
+ btn(r,T('تنظيف','Clean'),()=>{out.value=input.value.replace(/^\s*\d+\s*$/gm,'').replace(/^.*-->.*$/gm,'').split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n')})
+ btn(r,T('تقسيم المشاهد','Split scenes'),()=>{out.value=input.value.replace(/([.!?؟،؛])\s+/g,'$1\n').replace(/\n+/g,'\n')})
+ btn(r,T('نسخ','Copy'),b=>copyText(out.value,b));btn(r,T('للاستوديو','Use in studio'),()=>{if(out.value){st.script=out.value;persist();to('studio')}})
+ }else{
+ btn(p,T('جهّز حزمة النشر','Build publishing kit'),()=>{
+ const a=lines(input.value),headline=st.topic||a[0];if(!headline)return
+ const x=box(p),lead=headline.split(' ').slice(0,7).join(' '),end=cta[st.goal||0]
+ for(const [k,v] of [[T('عناوين','Titles'),[lead,T('كيف تبدأ مع ','Getting started with ')+lead,T('وراء كواليس ','Behind ')+lead].join('\n')],[T('الكابشن','Caption'),[headline,...a.filter(z=>z!==headline).slice(0,2),end].join('\n')],['CTA',cta.join('\n')],[T('ستوري','Story'),[lead,a[1]||a[0],end].join('\n↓\n')],[T('كاروسيل','Carousel'),[...a,end].map((z,i)=>i+1+' · '+z).join('\n')],[T('الغلاف والصورة المصغّرة','Cover & thumbnail'),'Compose a 9:16 cover and a 16:9 thumbnail for “'+lead+'”. Use a single visual contrast from “'+(a[1]||lead)+'”. One focal subject, clear negative space for a short title. '+direction20()]]){H(x,k);readout(x,v)}
+ },'primary20')
+ }
+ }
+ if(tool===2){
+ const file=field(p,'SRT / VTT','','file'),src=field(p,T('الصق الترجمة','Paste subtitles'),'','area')
+ file.accept='.srt,.vtt';file.onchange=async()=>{if(file.files.length)src.value=await file.files[0].text()}
+ for(const ext of ['srt','vtt'])btn(p,'↓ '+ext.toUpperCase(),()=>{
+ try{
+ const blocks=src.value.trim().replace(/\r/g,'').replace(/^WEBVTT[^\n]*\n+/,'').split(/\n\s*\n/)
+ const data=blocks.map((block,i)=>{
+ const a=block.split('\n'),j=a.findIndex(x=>x.includes('-->'))
+ if(j<0||j>1||!a[j+1])throw Error()
+ let last=-1
+ const times=a[j].split(/\s+-->\s+/).map(x=>{const m=x.match(/^(?:(\d{2,}):)?([0-5]\d):([0-5]\d)[.,](\d{3})/);if(!m)throw Error()
+ const ms=((+(m[1]||0)*60+ +m[2])*60+ +m[3])*1000+ +m[4];if(ms<=last)throw Error();last=ms
+ return (m[1]||'00')+':'+m[2]+':'+m[3]+(ext==='srt'?',':'.')+m[4]})
+ if(times.length!==2)throw Error()
+ return (ext==='srt'?i+1+'\n':'')+times.join(' --> ')+'\n'+a.slice(j+1).join('\n')
+ })
+ download((ext==='vtt'?'WEBVTT\n\n':'')+data.join('\n\n'),'Noor.'+ext)
+ }catch{notify(T('راجع صيغة وتوقيت الترجمة','Check subtitle syntax and timing'))}
+ })
+ P(p,T('تحويل التوقيت والنص فقط، دون تنسيقات خاصة.','Converts cue text and timing only.'))
+ }
+ if(tool===3||tool===4){
+ const f=field(p,T('اختر صورة من جهازك','Choose a local image'),'','file');f.accept='image/*'
+ const cv=el('canvas',p,null,'mini20');cv.width=160;cv.height=160;cv.hidden=true
+ const result=box(p,'')
+ if(tool===3){
+ const frame=box(result,'safe20'),area=box(frame,''),caption=field(p,T('عنوان تجريبي','Test title'),st.topic||T('ضع عنوانك هنا','Your title')),platform=sel(p,['Reels','Shorts','TikTok'])
+ function update(){area.textContent=caption.value;area.style.inset=['13% 17% 23% 7%','11% 19% 21% 6%','14% 20% 25% 6%'][platform.selectedIndex]}
+ platform.onchange=caption.oninput=update;update();P(p,T('حدود تقريبية، تختلف حسب الجهاز وواجهة التطبيق.','Approximate guides. App layouts vary.'))
+ }
+ f.onchange=async()=>{
+ if(!f.files.length)return
+ const im=new Image(),url=URL.createObjectURL(f.files[0])
+ try{im.src=url;await im.decode();const ctx=cv.getContext('2d');ctx.drawImage(im,0,0,160,160)
+ if(tool===3){const face=result.firstChild;const orig=document.createElement('canvas');orig.width=540;orig.height=960;const zoom=Math.max(540/im.width,960/im.height);orig.getContext('2d').drawImage(im,(540-im.width*zoom)/2,(960-im.height*zoom)/2,im.width*zoom,im.height*zoom);face.style.backgroundImage='url('+orig.toDataURL()+')';return}
+ cv.hidden=false;result.replaceChildren();const data=ctx.getImageData(0,0,160,160).data,counts={}
+ for(let i=0;i<data.length;i+=4){if(data[i+3]<128)continue;const col='#'+[0,1,2].map(j=>(Math.floor(data[i+j]/32)*32+16).toString(16)).join('');counts[col]=(counts[col]||0)+1}
+ for(const col of Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,6)){const b=btn(result,col,b=>copyText(col,b));b.style.borderBottom='14px solid '+col}
+ }catch{notify(T('تعذر فتح الصورة','Image unavailable'))}finally{URL.revokeObjectURL(url)}
+ }
+ }
+ if(tool===5){
+ const a=field(p,'A',$('#output5').value,'area'),b=field(p,'B','','area'),v=el('pre',p)
+ function diff(){const x=words(a.value),y=words(b.value),X=new Set(x),Y=new Set(y);v.textContent='A '+x.length+' · B '+y.length+'\n+ '+[...Y].filter(w=>!X.has(w)).join(' ')+'\n− '+[...X].filter(w=>!Y.has(w)).join(' ')}
+ a.oninput=b.oninput=diff;diff()
+ }
+ if(tool===6){
+ const list=read('checks',[])
+ T(['تدقيق النص والمصادر','حقوق الصور والصوت','مشاهدة أول ثانيتين','تزامن الصوت والنص','مناطق الأمان','الغلاف والكابشن','مراجعة التصدير'],['Copy & sources','Media rights','First two seconds','Audio sync','Safe areas','Cover and caption','Review export']).forEach((x,i)=>{const b=field(box(p,'row20'),x,'','checkbox');b.checked=!!list[i];b.onchange=()=>{list[i]=b.checked;save('checks',list)}})
+ btn(p,T('ابدأ من جديد','Reset'),()=>{save('checks',[]);route()})
+ }
+ 
+ }
+ function download(s,n){const a=el('a',document.body);a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=n;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ function planner(){
+ if(!pro){P(root,T('خطط لأسبوعك وشهرك وتابع المقطع من الفكرة للنشر.','Organize your week and month and track each post.'));lock(root);return}
+ 
+ }
+ let last=read('last','')
+ function route(){
+ const id=location.hash.slice(1)||'home',index=routes.indexOf(id)
+ const active=index<0?(['start','style','result','try','director','prompts'].includes(id)?2:0):index
+ nav.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ if(index<1)root.replaceChildren();root.hidden=index<1
+ if(index>=1){
+ root.replaceChildren();if(index!==1)el('h1',root,names[index]);[null,library,studio,toolbox,planner][index]()
+ }
+ $('#shortcut20').hidden=id!=='home'
+ if(index>0){last=id;save('last',id)}
+ if(id==='home'){
+ const bar=$('#shortcut20');bar.replaceChildren()
+ const ideas=corpus.filter(x=>x.type===3),today=ideas[Math.floor(Date.now()/86400000)%ideas.length]
+ btn(bar,T('فكرة اليوم · ','Today · ')+today.title,()=>use(today))
+ if(last&&routes.includes(last))link(bar,last,T('تابع · ','Resume · ')+names[routes.indexOf(last)])
+ }
+ }
+ window.open20=route;route()
+}
+suite20()
+
 </script></body></html>
