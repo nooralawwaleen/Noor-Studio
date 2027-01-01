@@ -1,4 +1,4 @@
-const {randomBytes,createHash,timingSafeEqual,createPublicKey,createPrivateKey,sign,verify}=require('node:crypto')
+const {randomBytes,createHash,timingSafeEqual,createPublicKey,createPrivateKey,sign,verify,createHmac}=require('node:crypto')
 const hash=s=>createHash('sha256').update(s).digest()
 const pattern=/^[a-f0-9]{32}$/
 function signingKey(){
@@ -51,7 +51,19 @@ module.exports=(req,res)=>{
  if(req.headers.origin!=='https://'+req.headers.host||req.headers['x-noor']!=='admin'||!/^application\/json\b/i.test(req.headers['content-type']||''))return fail(403)
  let b=req.body
  if(typeof b==='string'){try{b=JSON.parse(b)}catch{return fail(400)}}
- if(typeof b?.secret!=='string'||!timingSafeEqual(hash(b.secret),hash(secret)))return fail(401)
+ const mac=exp=>createHmac('sha256',secret).update('noor-admin:'+exp).digest('hex')
+ const cookie=(req.headers.cookie||'').match(/(?:^|;\s*)noor_admin=([0-9]+)\.([a-f0-9]{64})/)
+ const session=!!cookie&&Number(cookie[1])>Date.now()&&timingSafeEqual(Buffer.from(cookie[2]),Buffer.from(mac(cookie[1])))
+ const bySecret=typeof b?.secret==='string'&&b.secret.length>0&&timingSafeEqual(hash(b.secret),hash(secret))
+ if(!session&&!bySecret)return fail(401)
+ if(b.action==='logout'){
+  res.setHeader('Set-Cookie','noor_admin=; Path=/api/admin; Max-Age=0; HttpOnly; Secure; SameSite=Strict')
+  res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({ok:true}))
+ }
+ if(bySecret){
+  const exp=String(Date.now()+30*864e5)
+  res.setHeader('Set-Cookie','noor_admin='+exp+'.'+mac(exp)+'; Path=/api/admin; Max-Age=2592000; HttpOnly; Secure; SameSite=Strict')
+ }
  res.setHeader('Content-Type','application/json')
  if(b.action==='issue'){
   if(typeof b.ref!=='string'||!/^[A-Za-z0-9._:-]{5,128}$/.test(b.ref))return fail(400)
@@ -107,7 +119,7 @@ li{margin-bottom:12px}ol{padding-right:20px}summary{font-size:19px}
 <textarea id="ids" readonly rows="4" aria-label="معرّفات الإيقاف"></textarea>
 <div class="row"><button id="copy">نسخ القائمة</button><a href="https://vercel.com/nooralawwaleen/noor-studio/settings/environment-variables" target="_blank" rel="noopener">إعدادات Vercel ↗</a></div></details>
 <section><h2>خدمة المشترين</h2><div class="row"><button class="alt" id="support">نسخ تعليمات التفعيل</button><a href="/#activate" target="_blank" rel="noopener">صفحة التفعيل ↗</a><a href="https://ko-fi.com/nooralawwaleen/shop" target="_blank" rel="noopener">المتجر ↗</a></div></section>
-<small>يُغلق الدخول بعد ١٠ دقائق من عدم الاستخدام. إصدار الأكواد عند Muse ومن هذه اللوحة، وتسليم أكواد الطلبات عند Muse.</small></div></main>
+<small>يبقى الدخول محفوظًا على هذا الجهاز ٣٠ يومًا. إصدار الأكواد عند Muse ومن هذه اللوحة، وتسليم أكواد الطلبات عند Muse.</small></div></main>
 <script nonce="NONCE">
 const el=id=>document.getElementById(id)
 let key='', timer, version=0, candidate, selected
@@ -118,16 +130,15 @@ function logout(){
  for(const id of ['result','count','health'])el(id).textContent=''
  el('panel').hidden=el('actions').hidden=true;el('gate').hidden=false;el('list').open=false;notify('')
 }
-function reset(){clearTimeout(timer);timer=setTimeout(logout,600000)}
-window.addEventListener('pagehide',logout)
-el('exit').onclick=logout
-async function query(code='',ref=''){
+function reset(){}
+el('exit').onclick=async()=>{try{await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Noor':'admin'},body:JSON.stringify({action:'logout'})})}catch{}logout()}
+async function query(code='',ref='',quiet=false){
  const seq=++version
  notify('جارٍ التحقق…');el('actions').hidden=true;el('result').textContent=''
  try{
  const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Noor':'admin'},body:JSON.stringify(ref?{secret:key,action:'issue',ref}:{secret:key,code})})
  if(seq!==version)return
- if(!r.ok){logout();return notify(r.status===401?'مفتاح الإدارة غير صحيح.':'تعذّر الدخول. تأكد من إعدادات الخادم.')}
+ if(!r.ok){logout();return notify(quiet?'':r.status===401?'مفتاح الإدارة غير صحيح.':'تعذّر الدخول. تأكد من إعدادات الخادم.')}
  const data=await r.json()
  if(seq!==version)return
  reset();notify('');el('gate').hidden=true;el('panel').hidden=false
@@ -142,8 +153,9 @@ async function query(code='',ref=''){
  el('actions').hidden=false
  el('change').textContent=candidate.has(selected)?'تجهيز رفع الإيقاف':'تجهيز إيقاف الكود'
  }
- }catch{if(seq===version){logout();notify('تعذّر الاتصال. حاول مجددًا.')}}
+ }catch{if(seq===version){logout();notify(quiet?'':'تعذّر الاتصال. حاول مجددًا.')}}
 }
+query('','',true)
 el('login').onsubmit=e=>{e.preventDefault();key=el('password').value.trim();el('password').value='';query()}
 el('reload').onclick=()=>query()
 el('issue').onsubmit=e=>{e.preventDefault();let ref=el('ref').value.trim();if(!ref)ref='trial-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);query('',ref)}
