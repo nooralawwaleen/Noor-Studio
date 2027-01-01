@@ -521,17 +521,29 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 #suite20 .card20 details{border:0;padding:0}
 #suite20 .card20 details p{font:15px/1.6 Arial}
 </style>
-</head>
+<style>
+#profile21{border-radius:50%;width:34px;height:34px;padding:6px;background:#ffdb91;color:#073f42;font:700 17px Arial}
+#profile21 svg{display:block;width:100%}
+#account21{padding:22px;width:min(420px,95vw);border:0;color:var(--ink13);background:var(--panel13);border-radius:22px;text-align:start;margin:auto}
+#account21::backdrop{background:#021c24ad}
+#account21 p,#status21{font-size:16px;line-height:1.7;margin:12px 0;color:var(--mut13);overflow-wrap:anywhere}
+#account21 button,#sign21{padding:10px;font-weight:700;color:var(--ink13)}
+#user21{overflow-wrap:anywhere}
+#google21{display:grid;justify-content:center}
+#sign21{width:100%;background:#ffdb91;color:#053c3d;border-radius:13px}
+@media(max-width:420px){.barActions{gap:5px}.barActions .bookLink{margin:0}.bar .brand{font-size:16px}#hubBtn15{padding:7px}}
+@media(max-width:355px){.bar .brand .mark{display:none}}
+</style></head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>استوديو نور</a>
 <div class="barActions">
 <a class="bookLink" href="#guide" data-en="Guide">الدليل</a>
-<button id="lang11">EN</button>
+<button id="profile21" aria-label="حسابي" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><button id="lang11">EN</button>
 <button id="menu13" aria-haspopup="dialog" aria-controls="drawer13" aria-label="القائمة"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div></header><dialog id="drawer13" aria-labelledby="drawerTitle">
 <div class="dhead13"><b id="drawerTitle" data-en="Menu">القائمة</b><button id="close13" aria-label="Close">×</button></div>
-<a href="#home" data-en="Home">الرئيسية</a>
+<button id="sign21">Google</button><a href="#home" data-en="Home">الرئيسية</a>
 <a href="#start" data-en="Quick start">البداية السريعة</a>
 <h3 data-en="Production tools">أدوات الإنتاج</h3>
 <a href="#try"><b data-en="Preview a scene">تجربة المشاهد</b><small data-en="Add audio and export a short clip.">أضف صوتك وصدّر مقطعًا قصيرًا.</small></a>
@@ -796,9 +808,15 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 <button class="btn" id="apply8">استخدم هذا الأسلوب</button>
 </dialog>
 <dialog id="recordBox" aria-labelledby="recordTitle"><h3 id="recordTitle">جاري تجهيز الفيديو</h3><progress id="meter" max="1" value="0"></progress><p id="recordNote"></p><div><a class="btn" id="downloadClip" hidden>تنزيل الفيديو</a><button id="cancelClip">إلغاء</button></div></dialog>
-<script>
+<dialog id="account21" aria-labelledby="user21"><div class="dhead13"><b id="user21" data-en="Sign in to Noor Studio">الدخول إلى استوديو نور</b><button id="close21" aria-label="Close">×</button></div>
+<p data-en="Your drafts stay in this browser, separated by account. Sign out to access guest drafts. Pro still requires a Muse code.">لكل حساب مسوداته في هذا المتصفح فقط. سجّل الخروج للعودة إلى مسودات الضيف. تفعيل Pro يحتاج كود Muse.</p>
+<div id="google21"></div><div role="status" id="status21"></div><button id="out21" hidden data-en="Sign out">تسجيل الخروج</button></dialog>
+<script src="/api/account?boot=1"></script><script>
+const scope21=window.noorAccount?.user?.id?'google:'+window.noorAccount.user.id+':':''
+const guestKey21=k=>(['lang','dark','seen12'].includes(k)?'':scope21)+'noor11'+k
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-function storage11(k,d=null){if(k==='brand')return null;if(k==='quick12')k='quick14';try{return JSON.parse(localStorage.getItem('noor11'+k))??d}catch{return d}}
+function storage11(k,d=null){if(k==='brand')return null;if(k==='quick12')k='quick14';try{return JSON.parse(localStorage.getItem(guestKey21(k)))??d}catch{return d}}
 let EN=new URLSearchParams(location.search).get('lang')==='en'||(!new URLSearchParams(location.search).has('lang')&&storage11('lang')==='en');
 const tr=(a,b)=>EN?b:a;
 document.documentElement.lang=EN?'en':'ar';document.documentElement.dir=EN?'ltr':'rtl';
@@ -1722,7 +1740,7 @@ function pro10(on){
 $('#pro10').onclick=()=>open14();
 $('#projects10').onclick=()=>{$('#shelf').hidden=!$('#shelf').hidden;$('#projects10').setAttribute('aria-expanded',!$('#shelf').hidden)};
 const fields10='caption handle length tone font10 cam10 kind6 scriptText model seconds format5 pace5 extra5'.split(' ');
-const key10='noor.studio.v10',msg10=t=>$('#saved10').textContent=t;
+const key10=scope21+'noor.studio.v10',msg10=t=>$('#saved10').textContent=t;
 let projects10=[],restoring10=false;
 function snap10(){
  return {fields:fields10.map(id=>$('#'+id).value),scene:state.scene,color:state.color,style,art:$('#art5').selectedIndex,pro:document.body.classList.contains('pro10'),noor:$('#noor5').checked,imported,edit:dirty?$('#output5').value:null,director:typeof ready11!=='undefined'&&ready11?draft11():null,panel:!$('#director').hidden?'#director':$('#try').hidden?'#prompts':'#try'}
@@ -1775,7 +1793,7 @@ const shots11=$('#dshots'),track11=$('#dtrack'),player11=$('#dplayer'),say11=t=>
 const camera11=['Smooth medium tracking','Wide establishing shot','Macro close-up','Locked camera','Slow dolly in','Overhead view'];
 const labels11=EN?camera11:['تتبّع متوسط','لقطة واسعة','تفصيل مقرّب','ثابتة','اقتراب هادئ','من الأعلى'];
 let rows11=[],hook11=0,drag11=-1,active11=-1,unsplit11=false;
-function keep11(k,data){if(k==='quick12')k='quick14';try{localStorage.setItem('noor11'+k,JSON.stringify(data));return true}catch{return false}}
+function keep11(k,data){if(k==='quick12')k='quick14';try{localStorage.setItem(guestKey21(k),JSON.stringify(data));return true}catch{return false}}
 const fmt11=t=>(t/1000).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
 function brand11(){return {style:+$('#dstyle').value,font:$('#dfont').value,color:$('#dcolor').value,handle:$('#dhandle').value.trim(),tone:$('#dtone').selectedIndex}}
 function apply11(b){if(b)$('#dstyle').value=b.style===4?'4':'0'}
@@ -2372,5 +2390,57 @@ const suite20=()=>{
  window.open20=route;route()
 }
 suite20()
+
+;(()=>{
+ const account=window.noorAccount, user=account?.user,dialog=$('#account21'),trigger=$('#profile21'),status=$('#status21')
+ const post=async(action,credential)=>{
+  const r=await fetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json','X-Noor':'account'},body:JSON.stringify({action,credential})})
+  if(!r.ok)throw Error()
+  return r.json()
+ }
+ const bus='BroadcastChannel' in window?new BroadcastChannel('noor-google-session'):null
+ if(bus)bus.onmessage=()=>location.reload()
+ function changed(){bus?.postMessage('change');location.replace('/?lang='+(EN?'en':'ar')+'#home')}
+ if(user){
+  trigger.textContent=Array.from(user.name.trim())[0]||'G'
+  $('#user21').textContent=user.name
+  $('#out21').hidden=false
+  const expire=()=>{if(Date.now()>=user.exp*1000)location.reload()}
+  setTimeout(expire,Math.max(0,user.exp*1000-Date.now()+1200))
+  window.addEventListener('pageshow',expire)
+  document.addEventListener('visibilitychange',expire)
+ }
+ $('#close21').onclick=()=>dialog.close()
+ $('#out21').onclick=async()=>{
+  if(!confirm(tr('تسجيل الخروج من استوديو نور وإغلاق جلسة Pro على هذا المتصفح؟ احتفظ بكود Muse للعودة.','Sign out of Noor Studio and end Pro on this browser? Keep your Muse code.')))return
+  try{await post('logout');changed()}catch{status.textContent=tr('تعذر الخروج. حاول مجددًا.','Sign-out failed. Try again.')}
+ }
+ const fail=()=>{status.textContent=tr('تعذر تسجيل الدخول. افتح الموقع في سفاري أو كروم وحاول مجددًا.','Sign-in failed. Open in Safari or Chrome and retry.')}
+ let sdk
+ async function open(){
+  if(drawer13.open)drawer13.close()
+  if(!dialog.open)dialog.showModal()
+  if(user)return
+  if(!account?.enabled){status.textContent=tr('تسجيل الدخول بقوقل غير متاح حاليًا. تقدر تتابع كضيف.','Google sign-in is currently unavailable. Continue as a guest.');return}
+  $('#google21').replaceChildren()
+  status.textContent=tr('جارٍ تجهيز تسجيل الدخول…','Loading sign-in…')
+  try{
+   const {client,nonce}=await post('start')
+   if(!sdk)sdk=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>{sdk=null;no()};document.head.append(s)})
+   await sdk
+   if(!dialog.open)return
+   google.accounts.id.initialize({client_id:client,nonce,auto_select:false,callback:async data=>{
+    try{status.textContent=tr('جارٍ التحقق…','Verifying…');await post('login',data.credential);changed()}catch{fail()}
+   }})
+   google.accounts.id.renderButton($('#google21'),{theme:'outline',size:'large',locale:EN?'en':'ar',shape:'pill',width:Math.min(290,innerWidth-76)})
+   status.textContent=''
+  }catch{fail()}
+ }
+ trigger.onclick=$('#sign21').onclick=open
+ $('#sign21').textContent=user?tr('حسابي','My account'):tr('تسجيل الدخول بقوقل','Sign in with Google')
+ if(!user&&!account?.enabled){trigger.hidden=true;$('#sign21').hidden=true}
+ if(location.hash==='#login')open()
+ window.addEventListener('hashchange',()=>{if(location.hash==='#login')open()})
+})()
 
 </script></body></html>
