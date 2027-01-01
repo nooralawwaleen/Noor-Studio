@@ -404,26 +404,76 @@ body.guided12 :is(nav,#guide,.more7,#install11,#installHelp,footer,#upsell11){di
 #qerror:not(:empty){background:#ffe6d3;color:#762700;padding:8px;border-radius:10px}
 @media(max-width:500px){#quick12{padding-top:6px}#qstyles button{font-size:12px}.qpanel{padding:15px}#quick12 p,#qintro{font-size:15px}.qline{font-size:15px}}
 #qnext{white-space:nowrap}@media(max-width:370px){#quick12 #qnext{font-size:15px;padding-inline:6px}}
-</style></head>
+</style><style>
+body{--panel13:#fffaf0;--ink13:#093f40;--line13:#0a474529;--mut13:#486563}
+body.dark11{--panel13:#112e33;--ink13:#fff3da;--line13:#ffffff30;--mut13:#b1d1cc}
+.barActions,.settings13,.dhead13{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.barActions .bookLink{font-size:16px;font-weight:700;margin-inline-end:6px}
+#menu13,#close13{border-radius:50%;width:42px;height:42px;background:var(--ink13);color:var(--panel13);display:grid;place-items:center;font:24px/1 Arial}
+#drawer13{position:fixed;inset:0;margin:0;margin-inline-start:auto;width:min(92vw,360px);max-width:none;height:100dvh;max-height:none;overflow-y:auto;overscroll-behavior:contain;background:var(--panel13);color:var(--ink13);border:none;padding:calc(18px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));text-align:start;border-radius:0;box-shadow:0 0 60px #0002}
+#drawer13::backdrop{background:#00191eb0}
+body:has(#drawer13[open]){overflow:hidden}
+.dhead13{font-size:24px;margin-bottom:10px}
+#drawer13 h3{margin:20px 0 4px;font-size:14px;color:var(--mut13)}
+#drawer13 a,.settings13{padding:11px 0;border-bottom:1px solid var(--line13);font-size:17px;font-weight:700}
+#drawer13 a,#drawer13 small,#home13 span{display:block}
+#drawer13 small,#home13 span{color:var(--mut13);font-weight:500;font-size:14px;line-height:1.6}
+#drawer13 a:hover,#home13 :is(a,button):hover{background:var(--line13)}
+#home13{display:grid;grid-template-columns:1fr 1fr;max-width:900px;gap:16px;margin:30px auto}
+#home13>*{border:1px solid var(--line13);background:var(--panel13);border-radius:17px;padding:20px;text-align:start;color:var(--ink13);font-size:20px}
+#home13>*:before{content:'←';float:inline-end;font-size:22px}
+html[dir=ltr] #home13>*:before{content:'→'}
+.tools10.wrap,#crumb13{max-width:1060px;justify-content:space-between;gap:8px;margin:18px auto;color:var(--ink13);font-size:16px}
+.tools10.wrap a,#crumb13 a{padding:0;background:none;color:var(--mut13)}
+.tools10.wrap button{font-size:14px;margin-inline-start:6px;min-height:38px}
+.more7{min-height:55vh}.more7 details[open]>summary{pointer-events:none;list-style:none;font-size:24px}
+.more7 details[open]>summary::after{display:none}
+#director .dintro{display:none}
+#guide{margin-top:10px}
+#quick12 #qintro{font-size:15px}
+@media(max-width:620px){#home13{grid-template-columns:1fr;gap:9px;margin:16px auto}#home13>*{padding:13px 17px;font-size:17px}.tools10.wrap{font-size:14px;margin:12px auto}.tools10.wrap button{font-size:13px;padding:5px 10px;margin:0 2px}.barActions{gap:5px}.barActions .bookLink{font-size:14px}.barActions #lang11{padding-inline:8px}.hero p{max-width:320px}.hero h1{font-size:39px}}
+</style><style>@media(max-width:360px){.bar .brand{font-size:16px}.barActions .bookLink{margin-inline:4px}.barActions #lang11{font-size:14px}}</style></head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>استوديو نور</a>
-<nav><a href="#director">Noor Director</a><a href="#try">الاستوديو</a><a href="#prompts">مولّد البرومبت</a><a href="#scenes">أعمالنا</a><a href="#guide" data-en="Guide">الدليل</a></nav><button id="night11" aria-label="Dark mode">☾</button><button id="lang11">EN</button>
-<a class="btn gold" href="#guide">احصل على الدليل</a>
-</div></header><main id="home">
+<div class="barActions">
+<a class="bookLink" href="#guide" data-en="Guide">الدليل</a>
+<button id="lang11">EN</button>
+<button id="menu13" aria-haspopup="dialog" aria-controls="drawer13" aria-label="القائمة"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header><dialog id="drawer13" aria-labelledby="drawerTitle">
+<div class="dhead13"><b id="drawerTitle" data-en="Menu">القائمة</b><button id="close13" aria-label="Close">×</button></div>
+<a href="#home" data-en="Home">الرئيسية</a>
+<a href="#start" data-en="Quick start">البداية السريعة</a>
+<h3 data-en="Production tools">أدوات الإنتاج</h3>
+<a href="#try"><b data-en="Preview a scene">تجربة المشاهد</b><small data-en="Add audio and export a short clip.">أضف صوتك وصدّر مقطعًا قصيرًا.</small></a>
+<a href="#director"><b data-en="Timeline editor">محرّر التوقيت</b><small data-en="Arrange scenes and sync subtitles with audio.">رتّب المشاهد واضبط توقيتها مع الصوت.</small></a>
+<a href="#prompts"><b data-en="Advanced prompts">البرومبت المتقدّم</b><small data-en="Browse 32 ideas or customise a prompt.">اختر من ٣٢ فكرة أو خصّص البرومبت.</small></a>
+<h3 data-en="Learn & explore">التعلّم والمساعدة</h3>
+<a href="#guide" data-en="Get the guide">شراء الدليل</a>
+<a href="#how" data-en="How to make a reel">شرح صناعة الريل</a>
+<a href="#scenes" data-en="Our work">أعمالنا</a>
+<a href="#clients11" data-en="Reader projects">أعمال المشترين</a>
+<a href="#faq" data-en="Purchase support">مساعدة بعد الشراء</a>
+<div class="settings13"><span data-en="Dark mode">الوضع الداكن</span><button id="night11" aria-label="Dark mode">☾</button></div>
+<div id="installSlot"></div>
+</dialog>
+<main id="home">
 <section class="hero">
 <div class="art" aria-hidden="true"><svg viewBox="0 0 600 250" preserveAspectRatio="none"><g fill="none" stroke="#49301d" stroke-linecap="round" stroke-width="1.6"><path d="M197 80q6 -2 10 3q1 -7 9 -9"/><path d="M225 60q4 -2 7 2q2 -5 6 -5"/><path d="M228 91q5 -1 7 3q2 -5 8 -5"/></g></svg></div>
 <div class="wrap"><div class="pitch">
 <div class="eyebrow">من صُنّاع نور الأولين</div>
-<h1>خذ مقطعًا صوتيًا،<br><em>واصنع منه ريلًا</em></h1>
-<p data-en="Turn your idea into an English prompt in three steps.">حوّل فكرتك إلى برومبت إنجليزي في ٣ خطوات.</p>
-<div class="actions"><a class="btn" href="#start"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg><span data-en="Start creating your reel">ابدأ صناعة مقطعك</span></a></div>
+<h1><span data-en="Your reel starts">مقطعك يبدأ</span><br><em data-en="with one idea">بفكرة واحدة</em></h1>
+<p data-en="Describe your idea and get a ready-to-use prompt for ChatGPT, Claude or Muse.">اكتب فكرتك وخذ برومبت جاهز تستخدمه مع ChatGPT أو Claude أو Muse.</p>
+<div class="actions"><a class="btn" href="#start"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg><span data-en="Start for free">ابدأ مجانًا</span></a></div>
 </div></div>
 <button id="motion" aria-label="إيقاف حركة الغلاف">Ⅱ</button></section>
+<div id="home13" class="wrap">
+<button id="explore13"><b data-en="Production tools">أدوات الإنتاج</b><span data-en="Preview, timing and prompts">المعاينة والتوقيت والبرومبت</span></button>
+<a href="#guide"><b data-en="Reel production guide">دليل صناعة الريلز</b><span data-en="Arabic & English · From $7.99">عربي وإنجليزي · ابتداءً من ‎$7.99</span></a></div>
 <section id="quick12" class="wrap" hidden>
 <div class="qtop"><a href="#home" data-en="Home">الرئيسية</a><span id="qstep"></span><button id="qtour" data-en="How it works">كيف أبدأ؟</button></div>
 <progress id="qprogress" max="3" value="1"></progress>
-<div id="qintro" hidden><span data-en="Enter a line, pick a style, then copy the English prompt into your AI tool.">اكتب جملة، اختر شكل المقطع، ثم انسخ البرومبت الإنجليزي للأداة اللي تستخدمها.</span><button id="qclose" data-en="Got it">فهمت</button></div>
+<div id="qintro" hidden><span data-en="Write your idea → Pick a style → Copy your prompt">اكتب فكرتك ← اختر الأسلوب ← انسخ البرومبت</span><button id="qclose" data-en="Got it">فهمت</button></div>
 <div class="qpanel">
 <h2 tabindex="-1" id="qtitle"></h2>
 <div id="qone">
@@ -456,15 +506,16 @@ body.guided12 :is(nav,#guide,.more7,#install11,#installHelp,footer,#upsell11){di
 <small id="qnote" role="status"></small>
 </div>
 </section>
-<div class="switch7" aria-label="الأدوات المجانية"><a href="#director" data-en="Director">المخرج</a><a href="#try">تجربة المشاهد</a><a href="#prompts">مولّد البرومبت</a></div>
-<div class="tools10"><button id="pro10" aria-pressed="false">إعدادات المحترف</button><button id="projects10" aria-expanded="false" aria-controls="shelf">مشاريعي</button><a href="#how">كيف أبدأ؟</a></div>
+<div class="switch7" hidden></div>
+<div class="tools10 wrap"><div><a href="#home" data-en="Home">الرئيسية</a> / <b id="active13"></b></div>
+<div><button id="projects10" aria-expanded="false" aria-controls="shelf">مشاريعي</button><button id="pro10" aria-pressed="false">إعدادات المحترف</button></div></div>
 <div id="shelf" class="wrap" hidden>
 <b>مشاريعي</b> · <span id="saved10" role="status"></span>
 <div class="project10"><input id="name10" maxlength="40" placeholder="اسم المشروع" aria-label="اسم المشروع" style="flex:1;min-width:110px"><button id="store10">حفظ نسخة</button></div>
 <div class="project10"><select id="list10" aria-label="المشاريع المحفوظة"></select><button id="open10">فتح</button><button id="delete10">حذف</button></div>
 <small>تُحفظ المسودة تلقائيًا في هذا المتصفح فقط. أعد إرفاق الصوت عند العودة.</small></div>
 <section class="wrap" id="director" hidden>
-<div class="dintro"><h2>Noor Director</h2><span data-en="From transcript to a timed production prompt">من التفريغ إلى برومبت إنتاج مضبوط بالتوقيت</span></div>
+<div class="dintro"><h2 data-en="Scene timing">توقيت المشاهد</h2><span data-en="From transcript to a timed production prompt">من التفريغ إلى برومبت إنتاج مضبوط بالتوقيت</span></div>
 <div class="dgrid">
 <div class="dcard">
 <h3 data-en="1 · Script or subtitles">١ · النص أو الترجمة</h3>
@@ -569,6 +620,7 @@ body.guided12 :is(nav,#guide,.more7,#install11,#installHelp,footer,#upsell11){di
 <div class="controls5"><button class="btn gold" id="brief">نسخ البرومبت</button><button id="txt5">حفظ TXT ↓</button></div>
 <p role="status" id="notice5"></p>
 </div></div></div></section>
+<div class="wrap" id="crumb13" hidden><a href="#home" data-en="← Home">→ الرئيسية</a></div>
 <section class="pad guide" id="guide"><div class="wrap">
 <h2>دليل صناعة الريلز</h2>
 <p class="lead">٣٢ صفحة مصوّرة · ١٥ برومبت · ٤ مشاريع للتطبيق</p>
@@ -608,7 +660,7 @@ body.guided12 :is(nav,#guide,.more7,#install11,#installHelp,footer,#upsell11){di
 <footer><div class="wrap">
 <span>© نور الأولين · Noor Al-Awwaleen</span>
 <span><a href="https://www.instagram.com/nooralawwaleen/">إنستغرام ↗</a> · <a href="https://ko-fi.com/nooralawwaleen/shop">المكتبة المجانية ↗</a> · <a href="https://athar-phi-lake.vercel.app">أَثَر ↗</a></span>
-<a href="#home">العودة للأعلى ↑</a>
+<a href="#faq" data-en="Help">المساعدة</a>
 </div></footer>
 <dialog id="artView" aria-labelledby="artTitle">
 <div class="head8"><b id="artTitle"></b><button id="close8" aria-label="إغلاق">×</button></div>
@@ -896,37 +948,37 @@ $('#exportClip').onclick=async()=>{
   if(sound)sound.start(r.begin,offset(),state.dur);
  }catch{stopClip(true);stream?.getTracks().forEach(t=>t.stop());report((EN?'Use a recent browser to record, or save a PNG.':'التسجيل غير متاح هنا. جرّب متصفحًا حديثًا أو احفظ صورة PNG.'));$('#cancelClip').textContent=(EN?'Close':'إغلاق')}
 };
-const switch7=$('.switch7');
+const drawer13=$('#drawer13');
+$('#installSlot').append($('#install11'),$('#installHelp'));
+$('#menu13').ariaLabel=tr('القائمة','Menu');
+$('#menu13').onclick=$('#explore13').onclick=()=>{drawer13.showModal();drawer13.scrollTop=0};
+$('#close13').onclick=()=>drawer13.close();
+drawer13.onclick=e=>{if(e.target.closest('a'))drawer13.close();else if(e.target===drawer13){const r=drawer13.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer13.close()}};
 function panels7(move){
- const hash=location.hash,tool=['#director','#prompts','#try'].includes(hash);
- $('.hero').hidden=tool;$('#director').hidden=hash!=='#director';
- $('#try').hidden=hash!=='#try';$('#prompts').hidden=hash!=='#prompts';
- $('.tools10').hidden=!tool;if(!tool){$('#shelf').hidden=true;$('#projects10').setAttribute('aria-expanded','false')}
+ const hash=location.hash,tools=['#try','#director','#prompts'],t=tools.indexOf(hash),help=['#how','#faq','#scenes','#clients11'],quick=['#start','#style','#result'].includes(hash),guide=hash==='#guide';
+ const home=t<0&&!quick&&!guide&&!help.includes(hash);
+ if(drawer13.open)drawer13.close();
+ $('.hero').hidden=$('#home13').hidden=!home;
+ $('.tools10').hidden=t<0;
+ $('#active13').textContent=[tr('تجربة المشاهد','Scene preview'),tr('محرّر التوقيت','Timeline'),tr('البرومبت المتقدّم','Advanced prompts')][t]||'';
+ tools.forEach(id=>$(id).hidden=id!==hash);
+ $('#guide').hidden=!guide;$('#crumb13').hidden=!(guide||help.includes(hash));
+ $('.more7').hidden=!help.includes(hash);
+ help.forEach(id=>{$(id).hidden=id!==hash;$(id).open=id===hash});
+ $('footer').hidden=!home&&!guide;
+ if(t<0){$('#shelf').hidden=true;$('#projects10').setAttribute('aria-expanded','false');$('#upsell11').hidden=true}
  if(hash!=='#director')$('#dplayer').pause();
  if(hash!=='#try'&&source)pauseStudio();
- if(!tool)$('#upsell11').hidden=true;
- $$('.switch7 a').forEach(a=>a.setAttribute('aria-current',a.hash===hash?'true':'false'));
- if(move&&hash==='#director')switch7.scrollIntoView({block:'start',behavior:'instant'});
- if(move&&hash==='#home')window.scrollTo(0,0);
- 
- if(hash==='#try'||hash==='#prompts'){
-  const prompts=hash==='#prompts';
-  if(prompts&&source)pauseStudio();
-  $('#try').hidden=prompts;$('#prompts').hidden=!prompts;
-  $$('.switch7 a').forEach(a=>a.setAttribute('aria-current',a.hash===(prompts?'#prompts':'#try')?'true':'false'));
-  if(move&&['#try','#prompts'].includes(hash))switch7.scrollIntoView({block:'start',behavior:'instant'});
- }
- if(['#scenes','#how','#faq','#clients11'].includes(hash)){
-  $(hash).open=true;if(move)$(hash).scrollIntoView({block:'start'})
- }
  window.showQuick12?.(move);
+ if(move&&!quick)window.scrollTo({top:0,behavior:'instant'})
 }
+$$('.more7 > details > summary').forEach(x=>{x.tabIndex=-1;x.addEventListener('click',e=>e.preventDefault())});
 panels7(false);
 addEventListener('hashchange',()=>panels7(true));
 document.addEventListener('click',event=>{
  const a=event.target.closest('a[href^="#"]');
  if(!a||event.ctrlKey||event.metaKey||event.shiftKey)return;
- if(['#try','#prompts','#director','#how','#scenes','#faq','#home'].includes(a.hash)){
+ if(['#try','#prompts','#director','#how','#scenes','#faq','#home','#guide','#clients11','#start'].includes(a.hash)){
   event.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);panels7(true)
  }
 });
@@ -1843,7 +1895,7 @@ if(EN)Array.from($('#part11').options).forEach(o=>o.textContent=o.textContent.re
  for(const [a,b] of [['qformat','format5'],['qpace','pace5']])$('#'+a).replaceChildren(...Array.from($('#'+b).options,x=>new Option(x.textContent,x.index)));
  ids.forEach(id=>{if(draft[id]!=null)$('#'+id).value=draft[id]});
  const fields=()=>Object.fromEntries(ids.map(id=>[id,$('#'+id).value]));
- function save(){const ok=keep11('quick12',{...fields(),style:style12,last,edited});$('#qnote').textContent=ok?tr('تُحفظ مسودتك تلقائيًا في هذا المتصفح.','Draft saved in this browser.') :tr('الحفظ التلقائي غير متاح. انسخ النتيجة قبل المغادرة.','Storage unavailable. Copy the result before leaving.')}
+ function save(){const ok=keep11('quick12',{...fields(),style:style12,last,edited});$('#qnote').textContent=ok?(lines().length?tr('تم حفظ المسودة ✓','Draft saved ✓'):'') :tr('الحفظ التلقائي غير متاح. انسخ النتيجة قبل المغادرة.','Storage unavailable. Copy the result before leaving.')}
  const lines=()=>$('#qtext').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
  function auto(){return Math.min(300,lines().reduce((sum,x)=>sum+Math.max(4,Math.ceil(x.split(/\s+/).length/2.4)),0)||4)}
  const descriptions=EN?['Paper layers and soft shadows.','Clean shapes and rhythmic transitions.','A warm watercolor storybook.','A drawing that appears stroke by stroke.','Perspective, textured materials and light.','Hand-inked outlines and vivid skies.','Backlit silhouettes with strong contrast.']:['طبقات ورق وظلال ناعمة.','أشكال واضحة وانتقالات إيقاعية.','ألوان مائية دافئة مثل كتب القصص.','رسم يظهر تدريجيًا مع حركة القلم.','منظور وعمق وإضاءة على المجسمات.','خطوط مرسومة وسماء زاهية.','ظلال واضحة أمام إضاءة خلفية.'];
@@ -1872,7 +1924,7 @@ if(EN)Array.from($('#part11').options).forEach(o=>o.textContent=o.textContent.re
  }
  function show(move){
  let i=hashes.indexOf(location.hash);document.body.classList.toggle('guided12',i>=0);
- root.hidden=i<0;$('.switch7').hidden=i>=0;
+ root.hidden=i<0;
  if(i<0)return;
  if(i>0&&(!lines().length||lines().length>150))i=0;
  if(i===2&&invalid())i=1;
