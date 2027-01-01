@@ -533,6 +533,39 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 #sign21{width:100%;background:#ffdb91;color:#053c3d;border-radius:13px}
 @media(max-width:420px){.barActions{gap:5px}.barActions .bookLink{margin:0}.bar .brand{font-size:16px}#hubBtn15{padding:7px}}
 @media(max-width:355px){.bar .brand .mark{display:none}}
+</style><style>#desk16,#home13,.hero,#shortcut20{display:none!important}
+#suite20{padding-bottom:65px;line-height:1.6}
+#suite20 .lead22{background:linear-gradient(110deg,#00272deb,#064c50cc),url(/sea.webp) center/cover;color:#fff7dc;padding:clamp(18px,4vw,36px);border-radius:25px;position:relative}
+#suite20 .lead22 small{color:#ffdc96;letter-spacing:1px}
+#suite20 .lead22 button{background:#ffda8a;color:#063337;border:0}
+#suite20 .lead22 button+button{background:#ffffff18;color:#fff;border:1px solid #ffffff66}
+#suite20 .row20>a{border:1px solid var(--line13);padding:9px 14px;border-radius:14px;font-weight:700;color:var(--ink13)}
+#suite20 label{display:block;margin-block:12px;min-width:0}
+#suite20 .tiles22{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:14px}
+#suite20 .tile22{position:relative;overflow:hidden;padding:0;text-align:start;border-radius:18px;display:flex;flex-direction:column}
+#suite20 .tile22 button.cover22{position:relative;border:0;padding:0;border-radius:0;overflow:hidden;width:100%;background:#113435;aspect-ratio:4/5;display:block}
+#suite20 .tile22 strong{font-size:17px;display:block;padding:10px 12px 0}
+#suite20 .tile22 small{font-size:13px;padding:0 12px;display:block}
+#suite20 .tile22 .row20{padding:0 8px;margin-top:auto;gap:5px}
+#suite20 .tile22 .row20 button{padding:6px 9px;font-size:14px;flex:1}
+#suite20 .tile22 .row20 button+button{flex:0 0 38px}
+#suite20 .cover22 canvas,.film22 canvas{width:100%;height:100%;object-fit:cover;display:block}
+.cover22 span{position:absolute;bottom:9px;left:9px;background:#001c23cf;color:white;border-radius:15px;padding:3px 10px;font-size:13px;direction:ltr}
+#suite20 .film22{width:min(92vw,440px);max-height:92dvh;overflow:auto;background:var(--panel13);color:var(--ink13);padding:14px;border-radius:22px;border:1px solid var(--line13);margin:auto}
+.film22::backdrop{background:#021417ca;backdrop-filter:blur(5px)}
+#suite20 .film22 canvas{background:#0a3437;border-radius:15px;aspect-ratio:9/16;height:min(54dvh,560px);width:auto;max-width:100%;margin:auto;cursor:pointer}
+#suite20 .film22 input{accent-color:#ca9341;padding:0;min-height:26px;display:block}
+#suite20 .film22 .row20{justify-content:space-between}
+#suite20 .film22 .row20 button{flex:1}
+#suite20 .step22{width:100%;height:8px;accent-color:#c89743;display:block;margin:14px 0}
+#suite20 .action22{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:4;background:var(--panel13);border-radius:16px;box-shadow:0 5px 20px #01191914;padding:7px}
+#suite20 .action22 button:last-child{flex:1}
+#suite20 .group20{padding-bottom:8px}
+#suite20 .card20 pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#dock20 a:nth-child(3) svg{background:#f6cf84;color:#083336;border-radius:50%;padding:4px;width:29px;height:29px}
+#suite20 button:focus-visible{outline:3px solid #ca9341}
+@media(max-width:600px){#suite20 .tiles22{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#suite20 .tile22 strong{font-size:16px}#suite20 .tile22 .row20 button{padding:5px}#suite20 .lead22 button{flex:auto}#suite20 .tile22 .row20{margin-bottom:6px;padding-top:6px}}
+@media(prefers-reduced-motion:no-preference){#suite20 .card20,#suite20 .lead22{animation:come22 .22s ease-out both}@keyframes come22{from{opacity:.15;transform:translateY(4px)}}}
 </style></head>
 <body>
 <header><div class="wrap bar">
@@ -1105,7 +1138,7 @@ drawer13.onclick=e=>{if(e.target.closest('a'))drawer13.close();else if(e.target=
 function panels7(move){
  if(location.hash==='#clients11'&&!$('#readers11').childElementCount)history.replaceState(null,'','#scenes')
  const hash=location.hash,tools=['#try','#director','#prompts'],t=tools.indexOf(hash),help=['#how','#faq','#scenes','#clients11'],quick=['#start','#style','#result'].includes(hash),guide=hash==='#guide';
- const home=!['#library','#studio','#planner','#tools'].includes(hash)&&t<0&&!quick&&!guide&&!help.includes(hash);
+ const home=!['#projects','#account','#library','#studio','#planner','#tools'].includes(hash)&&t<0&&!quick&&!guide&&!help.includes(hash);
  if(drawer13.open)drawer13.close();
  $('.hero').hidden=$('#home13').hidden=!home;
  $('.tools10').hidden=t<0;
@@ -2048,9 +2081,9 @@ const suite20=()=>{
  function field(p,label,value='',type='text'){const l=el('label',p,label),x=el(type==='area'?'textarea':'input',l);if(type==='area'){x.rows=5;x.dir='auto'}else x.type=type;x.value=value;return x}
  function sel(p,arr,idx=0,title=''){const l=title?el('label',p,title):p,x=el('select',l);arr.forEach((s,i)=>x.add(new Option(s,i)));x.selectedIndex=idx;return x}
  function link(p,href,text){const a=el('a',p,text);a.href='#'+href;return a}
- const to=id=>{location.hash=id},names=T(['الرئيسية','المكتبة','الاستوديو','الأدوات','التخطيط'],['Home','Library','Studio','Tools','Planner']),routes=['home','library','studio','tools','planner']
- const paths=['M3 11L12 3L21 11V21H15V14H9V21H3Z','M3 4H8V20H3ZM11 4V20M15 5L20 19','M3 5H21V19H3ZM10 9L15 12L10 15Z','M3 7H21M3 17H21M8 4V10M16 14V20','M3 6H21V21H3ZM3 11H21M8 3V8M16 3V8']
- const nav=routes.map((id,i)=>{let a=link(dock,id,names[i]);a.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+paths[i]+'"/></svg>');return a})
+ const to=id=>{location.hash=id},names=T(['الرئيسية','المكتبة','إنشاء','مشاريعي','حسابي','الأدوات','التخطيط'],['Home','Library','Create','Projects','Account','Tools','Planner']),routes=['home','library','studio','projects','account','tools','planner']
+  const paths=['M3 11L12 3L21 11V21H15V14H9V21H3Z','M3 4H8V20H3ZM11 4V20M15 5L20 19','M12 4V20M4 12H20','M3 6H10L13 9H21V20H3Z','M8 7a4 4 0 1 1 8 0a4 4 0 1 1-8 0 M4 21a8 8 0 0 1 16 0']
+  const nav=routes.slice(0,5).map((id,i)=>{let a=link(dock,id,names[i]);a.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+paths[i]+'"/></svg>');return a})
  const st=read('script',{}),jobs=read('jobs',[]),choices=read('choices',{}),stars=new Set(read('stars',[]))
  const persist=()=>save('script',st)
  const words=v=>v.trim().split(/\s+/).filter(Boolean),lines=v=>v.split(/\n+/).map(x=>x.trim()).filter(Boolean)
@@ -2062,19 +2095,7 @@ const suite20=()=>{
  const groups=pro?groups17:[["story", "قصص وغموض", "Story & mystery", 2, "Plant one clue before its meaning is known. Preserve geography and reveal the clue again at the turn.", "Hold the clue just long enough to register. Cut on the discovery."], ["learn", "تعليم ومذاكرة", "Education & study", 3, "Teach one objective with a worked example. Build each annotation in sequence and keep previous steps legible.", "Pause after the question before showing the answer."], ["ad", "إعلانات ومتاجر", "Ads & retail", 4, "Show the product solving one visible problem under consistent lighting. Preserve actual packaging and omit unsupported claims or prices.", "Keep the product readable through cuts. Hold the supplied call to action."], ["creator", "صناعة المحتوى", "Creator workflow", 1, "Reveal an actual workflow through input, transformation and result. Use supplied screens or clearly stylized diagrams.", "Match the input and output with a precise before and after cut."], ["tech", "تقنية وذكاء اصطناعي", "Tech & AI", 1, "Design a cursor-led screen tutorial. Keep input distinct from output. Use supplied interface states and label mockups as illustrative.", "Crop tightly on each action without losing the previous selection."]]
  const genreName=g=>T(g[1],g[2])
  const pick=(s)=>s.split('|')[EN?1:0]
- const hooks=[
- ['ماذا لو اختفى هذا التفصيل من %؟|What if this detail disappeared from %?','فضول|Curiosity','أخفِ عنصرًا ثم اكشف مكانه|Mask a key object, then reveal its place.'],
- ['شاهد نهاية % أولًا|See the ending of % first','بصري|Visual','اعرض النتيجة ثم عد للبداية|Open on the result and match-cut back to the first step.'],
- ['وش أول شيء لاحظته في %؟|What caught your eye first in %?','تفاعل|Engagement','ثبّت اللقطة ثم قرّب التفصيل|Hold the frame then push in on the clue.'],
- ['بدأت حكاية % من هنا|This is where % began','قصة|Story','اتبع أثرًا إلى مصدره|Track a visible trace back to its source.'],
- ['توقعت نتيجة مختلفة مع %|I expected something different with %','مفاجأة|Surprise','اقطع من المتوقع إلى النتيجة الفعلية|Cut from an expectation to the actual outcome.'],
- ['قبل ما تجرّب %، شوف الفرق|Before trying %, see the difference','مقارنة|Comparison','اعرض نسختين بنفس المقياس|Pair matching angles at the same scale.'],
- ['هل يناسبك %؟|Is % right for you?','تسويق|Sales','ابدأ بحاجة حقيقية ثم برهن الفائدة|Show a real need and demonstrate one supported benefit.'],
- ['اختصرنا % في ثلاث لقطات|We captured % in three shots','تعليم|Teaching','استخدم ثلاث خطوات مترابطة|Reveal three linked actions in sequence.'],
- ['كيف يبدو % من زاوية ثانية؟|What does % look like from another angle?','بصري|Visual','انتقل من أعلى إلى مستوى العين|Match an overhead frame to an eye-level view.'],
- ['تحدّي اليوم مرتبط بموضوع %|Today’s challenge involves %','تحدّي|Challenge','وضّح قاعدة التحدي بلقطة واحدة|Show the rule in one shot. Pause before the reveal.'],
- ['وش اللي تغيّر بعد %؟|What changed after %?','فضول|Curiosity','كرّر الكادر بعد حدوث التغيير|Repeat the opening frame after a visible change.'],
- ['آخر لقطة تفسّر بداية %|The last shot explains the start of %','حلقة|Loop','طابق الحركة الأخيرة بالأولى|Match the last action to the opening frame.']]
+ const hooks=Array.from({length:12},()=>['','|','|'])
  const ideaForms=T(['كيف تشرح % لشخص يراه لأول مرة؟','قصة من وراء كواليس %','اختبر الفرق بين طريقتين في %','صوّر % من منظور شخصي','اجمع أسئلة جمهورك حول %'],['Explain % to a first-time viewer','Behind the scenes of %','Test two approaches to %','Show % from your point of view','Answer audience questions about %'])
  
  for(const [j,g] of groups.entries()){
@@ -2083,17 +2104,15 @@ const suite20=()=>{
  for(const [k,[ar,en,visual]] of topics.entries()){
  const name=T(ar,en)
  if(pro){
- const A=[['كيف تبدأ '+ar+'؟','ابدأ بهذه اللقطة','راقب التفصيل عن قرب','هذه هي النتيجة'],['قبل '+ar,'هنا بدأ التغيير','لاحظ الفرق الآن','أي نسخة تفضّل؟'],['وراء كواليس '+ar,'لنرجع للبداية','هذه لحظة التحوّل','وهكذا اكتمل المشهد'],['تأمّل '+ar,'ما أول شيء لاحظته؟','انظر من زاوية ثانية','هل تغيّرت إجابتك؟']][k]
- const E=[['How do you start '+en+'?','Begin with this shot','Look at the detail','Here is the result'],['Before '+en,'Here is what changed','Notice the difference','Which do you prefer?'],['Behind '+en,'Back to the start','The turning point','Here is the full picture'],['Look at '+en,'What did you notice?','Try another angle','Did your answer change?']][k]
- const p=[ar,en,'',k%3,[[3,5,6,4],[2,4,5,4],[3,8,8,6],[3,4,7,6]][k].map((d,i)=>[d,[2,1,0,3][i],q?'':A[i],q?'':E[i],visual+'. '+beats17[g[0]][i]])]
- kits17.push({id:'extra20'+g[0]+k,g,p,j,k:k+2})
+ const p=[ar,en,'',k%3,[[5,2,'','',visual]]]
+  kits17.push({id:'extra20'+g[0]+k,g,p,j,k:k+2})
  }
  for(const [a,form] of ideaForms.entries())if(pro||k===0&&a<2)push(3,form.replace('%',name),visual+'. '+g[4],{g,visual})
  }
  for(const [i,h] of hooks.entries()){
  if(!pro&&i>=2)break
  const [ar,en,note]=topics[i%4]
- push(2,q?T('افتتاح بصري · ','Visual opening · ')+T(ar,en)+' · '+pick(h[1]):pick(h[0]).replace('%',T(ar,en)),(q?T('توجيه بصري فقط دون إضافة كلام','Visual direction only, no added speech'):pick(h[2]))+'\n'+note+'. '+(q?['Wide still frame.','Soft reveal at the horizon.','Slow shift of focus.'][Math.floor(i/4)] :h[2].split('|')[1]),{g,kind:pick(h[1]),visual:note+'. '+(q?'Maintain stillness.':h[2].split('|')[1])})
+ push(2,'','',{g})
  }
  }
  if(pro){render17();for(const item of kits17)push(1,T(item.p[0],item.p[1]),genreName(item.g)+' · '+duration17(item.p)+' s',{item,g:item.g})}
@@ -2113,14 +2132,14 @@ const suite20=()=>{
  ElevenLabs:'Prepare a narration performance brief and separate clean voice text. Preserve the exact supplied script. Mark pauses separately and use only an authorized voice.'}
  Object.entries(providers).forEach(([name,body])=>push(7,name,body,{provider:name}))
  const tools=T(['تحليل السكربت والمدة','تنظيف النص وتقسيمه','تحويل الترجمة','مناطق الأمان','ألوان من صورة','مقارنة برومبتين','مراجعة قبل النشر','هويتي البصرية','حزمة التسويق'],['Script & timing','Clean & split','Subtitle converter','Safe areas','Image palette','Compare prompts','Publish checklist','Brand kit','Marketing kit'])
- tools.forEach((v,i)=>push(8,v,names[3],{tool:i}))
+ tools.forEach((v,i)=>push(8,v,names[5],{tool:i}))
  const cta=T(['احفظ المقطع وجرّب الخطوات','وش رأيك؟ شاركني بالتعليقات','أرسل كلمة «تفاصيل» بالخاص','أرسلها لشخص يحتاجها'],['Save this and try the steps','Share your view in the comments','DM “Details” for more information','Send this to someone who needs it'])
- let tab=0,query='',cat='',fav=false,limit=12,tool=0
- const use=(v)=>{if(st.script&&!confirm(T('استبدال مسودة الكتابة؟ يبقى مشروع التوقيت كما هو.','Replace the writing draft? The timeline is unaffected.')))return;st.details='';st.script=v.free?v.body:'';st.topic=v.title;st.genre=v.g?.[0]||'';st.direction=v.visual||'';persist();to('studio')}
- function readout(p,v){const x=el('pre',p,v);x.dir='auto';btn(p,T('نسخ','Copy'),b=>copyText(v,b));return x}
+ let tab=1,query='',cat='',fav=false,limit=12,tool=0
+ const use=v=>begin({topic:v.title,genre:v.g?.[0]||groups[0][0],script:v.g?.[0]==='quran'?'':v.title,direction:v.visual||'',step22:1})
+  function readout(p,v){const x=el('pre',p,v);x.dir='auto';btn(p,T('نسخ','Copy'),b=>copyText(v,b));return x}
  const lock=p=>btn(p,T('فعّل Pro للوصول الكامل','Unlock full access · Pro'),()=>to('guide'),'gold20')
  const note=v=>{choices[v.type]=v.body;save('choices',choices);notify(T('تمت الإضافة للبرومبتات القادمة','Added to future prompts'))}
- function renderCard(p,v){
+ function renderCard(p,v){if(v.type===1)return tile(p,v);
  const b=box(p)
  if(v.look!=null){const cv=el('canvas',b,null,'mini20');cv.width=180;cv.height=320;paintStyle(cv.getContext('2d'),180,320,.72,v.look)}
  if(v.motion!=null||v.transition!=null){const cv=el('canvas',b,null,'mini20');cv.width=320;cv.height=160;animate(cv,v)}
@@ -2135,29 +2154,41 @@ const suite20=()=>{
  if([2,3].includes(v.type))btn(r,T('استخدم','Use'),()=>use(v),'primary20')
  if([4,5].includes(v.type))btn(r,T('أضف للبرومبت','Apply to prompts'),()=>note(v),'primary20')
  if(v.type===6)btn(r,T('جرّب الأسلوب','Try style'),()=>{setStyle(v.look);pick8(v.look,false);$('#dstyle').value=v.look;remember11();to('try')})
- if(v.type===7)btn(r,T('جهّز البرومبت','Prepare prompt'),()=>{st.app=v.title;persist();to('studio')})
+ if(v.type===7)btn(r,T('جهّز البرومبت','Prepare prompt'),()=>{st.app=v.title;step=st.step22=st.script?3:0;persist();to('studio')})
  if(v.type===8)btn(r,T('فتح','Open'),()=>{tool=v.tool;to('tools')})
  if([2,3,4,5,7].includes(v.type))btn(r,T('نسخ','Copy'),b=>copyText(v.title+'\n'+v.body,b))
  const f=btn(r,stars.has(v.id)?'★':'☆',()=>{if(stars.has(v.id))stars.delete(v.id);else stars.add(v.id);save('stars',[...stars]);f.textContent=stars.has(v.id)?'★':'☆';if(fav)library()});f.setAttribute('aria-label',T('المفضلة','Favorite'))
  }
  function library(){
- root.replaceChildren();el('h1',root,names[1])
+ observe.disconnect();root.replaceChildren();el('h1',root,names[1])
  const search=field(root,T('بحث شامل في المكتبة والأدوات','Search the library and tools'),query,'search')
  const tabs=box(root,'group20')
- const selectTab=i=>{tab=i;limit=12;cat='';library()}
+ const selectTab=i=>{tab=i;limit=12;cat=folder=styleFilter='';durationFilter=0;library()}
  labels.forEach((x,i)=>{const b=btn(tabs,x,()=>selectTab(i));b.setAttribute('aria-pressed',i===tab)})
  const r=row(root)
  if(tab<=3){const list=sel(r,[T('كل المجالات','All categories'),...groups.map(genreName)],groups.findIndex(g=>g[0]===cat)+1);list.onchange=()=>{cat=groups[list.selectedIndex-1]?.[0]||'';limit=12;draw()}}
  btn(r,T('★ المفضلة','★ Favorites'),()=>{fav=!fav;limit=12;library()}).setAttribute('aria-pressed',fav)
- const info=P(root,''),grid=box(root,'grid20'),more=btn(root,T('عرض المزيد','More'),()=>{limit+=12;draw()})
+ if(tab===1){
+ const filters=el('details',root,null,'card20');el('summary',filters,T('تصفية وترتيب','Filter & sort'))
+ const rr=row(filters)
+ const order=sel(rr,T(['حسب المجال','الأحدث','الأكثر استخدامًا عندك'],['By category','Newest','Most used by you']),sort)
+ order.onchange=()=>{sort=order.selectedIndex;draw()}
+ const style=sel(rr,[T('جميع الأساليب','All styles'),...styles22],styleFilter===''?0:+styleFilter+1)
+ style.onchange=()=>{styleFilter=style.selectedIndex?style.selectedIndex-1:'';draw()}
+ const dur=sel(rr,T(['مدة المشاهدة · الكل','١٥ ثانية','حتى ٣ مشاهد','٤ مشاهد فأكثر'],['All lengths','15 seconds','Up to 3 shots','4+ shots']),durationFilter)
+ dur.onchange=()=>{durationFilter=dur.selectedIndex;draw()}
+ }
+ if(folder)btn(r,folder+' ×',()=>{folder='';library()})
+ const info=P(root,''),grid=box(root,tab===1?'tiles22':'grid20'),more=btn(root,T('عرض المزيد','More'),()=>{limit+=12;draw()})
  if(!pro)lock(root)
  const norm=x=>x.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ً-ْ]/g,'')
  function draw(){
- const list=corpus.filter(v=>(!tab||v.type===tab)&&(!cat||cat===v.g?.[0])&&(!fav||stars.has(v.id))&&norm([v.title,v.body,v.kind,v.g&&genreName(v.g),labels[v.type]].join(' ')).includes(norm(query.trim())))
+ const list=corpus.filter(v=>!v.skip&&(!folder||lists[folder]?.includes(v.id))&&(tab!==1||v.item&&(styleFilter===''||v.item.style===styleFilter)&&(durationFilter<2||((durationFilter===2)===(v.item.p[4].length<=3))))&&(!tab||v.type===tab)&&(!cat||cat===v.g?.[0])&&(!fav||stars.has(v.id))&&norm([v.title,v.body,v.kind,v.g&&genreName(v.g),labels[v.type]].join(' ')).includes(norm(query.trim())))
  if(!tab&&!cat&&!query&&!fav){
  const sets=[1,4,2,3,5,6,7,8].map(n=>list.filter(v=>v.type===n));list.length=0
  for(let i=0;sets.some(s=>s.length>i);i++)for(const a of sets)if(a[i])list.push(a[i])
  }
+ if(tab===1&&sort)list.sort((a,b)=>sort===1?b.item.n-a.item.n:(counts[b.item.id]||0)-(counts[a.item.id]||0))
  info.textContent=list.length+T(' نتيجة',' results');grid.replaceChildren();list.slice(0,limit).forEach(v=>renderCard(grid,v));more.hidden=list.length<=limit
  }
  search.oninput=()=>{query=search.value;limit=12;draw()};draw()
@@ -2229,59 +2260,361 @@ const suite20=()=>{
  }
  tick(start+(reduce?1400:0));cv.onclick=()=>{start=performance.now();if(reduce)tick(start+1900)}
  }
+ const profiles=read('identities',[]),settings=read('prefs',{}),shelf=read('drafts',[]),lists=read('folders',{}),counts=read('plays',{})
+ let sort=0,folder='',styleFilter='',durationFilter=0,step=Math.min(st.step22||0,5)
+ const current=()=>profiles.find(x=>x.name===settings.identity)||profiles[0]
+ const visuals22=['Observational documentary','Warm cinematic','Editorial macro','Natural daylight','Moody low-key','Travel diary']
+ const styles22=T(['وثائقي','سينمائي دافئ','تفاصيل مقرّبة','ضوء طبيعي','إضاءة درامية','يوميات'],visuals22)
+ const filmData={"story": [["التذكرة عليها اسمي بس وين الوجهة؟", "قلبتها وقرأت التاريخ", "كان يوم ولادتي", "My ticket had no destination", "I checked the date", "It was my birthday"], ["من يفتح الشباك في بيت مقفل؟", "راقبت الستارة من بعيد", "طلع تحتها قط صغير", "Who opens a locked window?", "I watched the curtain", "A kitten slipped out"]], "learn": [["خريطتك الذهنية صارت أصعب من الدرس؟", "اكتب سؤال في الوسط", "وخل كل فرع جواب", "Is your mind map harder than the lesson?", "Start with one question", "Each branch is an answer"], ["تترجم الكلمة بس ما تعرف تستخدمها؟", "صف شي قدامك فيها", "بعدين غط الترجمة وكررها", "Know the word but never use it?", "Describe something nearby", "Hide the translation and repeat"]], "creator": [["تقدر تقرأ الغلاف وهو بهذا الحجم؟", "صغّرته لحجم الشبكة", "وحذفت نصف العنوان", "Can you read this tiny cover?", "I shrank it to grid size", "And cut the title in half"], ["الصورتين بنفس الجوال", "هنا الشباك خلفي", "وهنا لفيت باتجاه الضوء", "Same phone in both shots", "Window behind me", "Now facing the light"]], "ad": [["ليش زجاج الساعة طالع أبيض؟", "حرك الإضاءة للجانب", "لين ترجع العقارب واضحة", "Why is the watch face white?", "Slide the light sideways", "Stop when the hands appear"], ["العلبة صغيرة والورق متجمع بالأطراف؟", "قص الزائد قبل الطي", "خبّ الوصلة تحت الشريط", "Bulky corners on a tiny gift?", "Trim before folding", "Hide the seam under ribbon"]], "tech": [["طلبت منه يختصر فحذف أهم جملة", "حددت الجملة اللي أبيها", "ثم طلبت اختصار الباقي", "The summary lost my key line", "I marked it as essential", "Then trimmed the rest"], ["كل صباح أنسخ نفس الرسالة", "خليت النص بقالب", "وأراجع الاسم قبل الإرسال", "I kept typing the same reply", "I saved a template", "And check the name before sending"]]}
+ const defaults22=[{"id": "classic0", "g": ["story", "قصص وغموض", "Story & mystery", 2, "Plant one clue before its meaning is known. Preserve geography and reveal the clue again at the turn.", "Hold the clue just long enough to register. Cut on the discovery."], "p": ["الرسالة الأخيرة", "One last letter", "", 0, [[5, 2, "بقيت دقيقة على القطار", "One minute left", "One minute left"], [5, 0, "وصلت الرصيف والرسالة بيدي", "I ran to the platform", "I ran to the platform"], [5, 1, "وقرأت اسمي على الظرف", "The letter bore my name", "The letter bore my name"]]]}, {"id": "classic1", "g": ["creator", "صناعة المحتوى", "Creator workflow", 1, "Reveal an actual workflow through input, transformation and result. Use supplied screens or clearly stylized diagrams.", "Match the input and output with a precise before and after cut."], "p": ["من صوت إلى مشاهد", "Sound to scenes", "", 0, [[5, 2, "وين أقطع المشهد؟", "Where should I cut?", "Where should I cut?"], [5, 0, "حدّد آخر كلمة في العبارة", "Mark the last word", "Mark the last word"], [5, 1, "وطابقها مع حركة الصورة", "Match it to the movement", "Match it to the movement"]]]}, {"id": "classic2", "g": ["ad", "إعلانات ومتاجر", "Ads & retail", 4, "Show the product solving one visible problem under consistent lighting. Preserve actual packaging and omit unsupported claims or prices.", "Keep the product readable through cuts. Hold the supplied call to action."], "p": ["ملاحظات مبعثرة", "Scattered notes", "", 0, [[5, 2, "وين كتبت فكرة أمس؟", "Where is yesterday’s idea?", "Where is yesterday’s idea?"], [5, 0, "جمعت الملاحظات في مكان واحد", "I put my notes together", "I put my notes together"], [5, 1, "وسميت كل فكرة بتاريخها", "And dated every idea", "And dated every idea"]]]}]
+ const films=pro?kits17:defaults22
+ for(const [i,item] of films.entries()){
+  const {g,p,j,k}=item,n=item.n=pro?(j==null?i:3+j*6+k):i
+  item.style=({travel:5,life:5,ad:2,history:0,news:0,story:4,craft:2,fashion:2,home:3,faith:1,quran:3,science:0,tech:0,art:2,food:1})[g[0]]??(n%6)
+  const entry=filmData[g[0]]?.[k-2]
+  if(entry){
+   const note=p[4][0][4].split('. ')[0]
+   p[4]=[0,1,2].map(a=>[5,[2,0,1][a],g[0]==='quran'?'':entry[a],g[0]==='quran'?'':entry[a+3],note+'. '+entry[a+3]+'. '+['Start on the physical clue.','Follow the action with one motivated move.','Finish with a stable reveal.'][a]])
+  }
+  const m=p[4].length
+  p[4].forEach((shot,a)=>{shot[0]=Math.round((a+1)*15/m)-Math.round(a*15/m)})
+ }
+ const templates=corpus.filter(v=>v.type===1)
+ templates.forEach((v,i)=>{const item=films[i];v.item=item;v.g=item.g;v.title=T(item.p[0],item.p[1]);v.body=genreName(v.g)+' · 15s';v.free=false})
+ const at=corpus.filter(v=>v.type===2)
+ const narr=item=>item.p[4].map(s=>T(s[2],s[3])).filter(Boolean)
+ const hookList=[]
+ for(const g of groups){
+  const set=films.filter(item=>item.g[0]===g[0])
+  const hooks22=filmData[g[0]]||[]
+  const h=at.filter(x=>x.g===g)
+  const variants=[]
+  set.filter(x=>x.k==null||x.k<2).forEach(x=>{if(narr(x).length)variants.push([narr(x)[0],x.p[4][0][4],x])})
+  for(const [i,a] of hooks22.entries()){
+   const item=set.find(x=>x.k===i+2),visual=subjects20[g[0]][i][2]
+   variants.unshift([T(a[0],a[3]),visual+'. '+a[3],item])
+   variants.push([T(a[1]+'… '+a[2],a[4]+'… '+a[5]),'Open in the middle of this action: '+a[4]+'. Then reveal: '+a[5],item])
+  }
+  h.forEach((v,i)=>{const a=variants[i];if(!a){v.skip=true;return}
+   v.title=a[0];v.body=genreName(g)+'\n'+a[1];v.visual=a[1];v.film=a[2];hookList.push(v)})
+ }
+ const companion=[53,37,25,14,6,12,8,5,7,14,97,9,93,12,11,20,
+ 51,0,94,18,70,32,108,2,22,70,78,55,94,34,152,1,
+ 24,142,37,144,34,1,31,41,42,105,40,38,25,50,47,46,
+ 59,45,54,87,12,89,82,27,19,59,108,57,154,19,112,67,
+ 66,67,64,65,66,72,2,104,32,58,147,80,78,152,75,70,
+ 78,83,92,26,86,118,16,51,90,0,88,158,82,13,19,9,
+ 12,10,52,38,105,31,100,99,102,32,25,60,47,2,105,12,
+ 62,115,10,113,13,19,60,46,150,60,45,127,128,123,127,126,
+ 124,134,144,133,129,156,132,137,27,136,137,135,139,145,146,142,
+ 141,105,94,108,151,51,53,46,16,30,60,82,92,82,91]
+ function overlay(c,n,t){
+  const has=(...v)=>v.includes(n)
+  c.save()
+  if(has(3,9,11,12,14,19,51,52,56,61,62,71,87,93,104,114,150)){
+   for(let j=0;j<5;j++){
+    const x=((t*(50+j)+j*54+n*5)%920)-180,y=156+14*Math.sin(t+j)+Math.abs(2-j)*17
+    const wing=10*Math.sin(6*t+j)
+    c.strokeStyle='rgba(16,25,30,.74)';c.lineWidth=2.3;c.beginPath();c.moveTo(x-14,y+wing);c.quadraticCurveTo(x-6,y-4,x,y+4);c.quadraticCurveTo(x+6,y-4,x+14,y+wing);c.stroke()
+   }
+  }else if(has(4,6,7,54,58,96,111,112,148,149,151,152)){
+   for(let i=0;i<12;i++){
+    c.save();c.translate((i*257+75*Math.sin(t+i)+540)%540,((i*149+t*(47+i*6))%1040)-50);c.rotate(t*1.4+i);c.scale(.5+.5*Math.cos(t+i),1)
+    c.fillStyle=['#e7b378ad','#f5cbaba1','#cea16c9a'][i%3];c.beginPath();c.ellipse(0,0,6,13,0,0,7);c.fill();c.restore()
+   }
+  }else if(has(0,17,53,89,125,135,138,140)){
+   const x=850-((t*340+n*45)%1600)
+   const g=c.createLinearGradient(x-80,0,x+80,0);g.addColorStop(0,'transparent');g.addColorStop(.36,'#0f191ab3');g.addColorStop(.7,'#09151499');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(x-80,0,160,960)
+  }else if(has(16,33,34,35,36,40,81,85,86,120,142,143,146)){
+   const f=.78+.2*Math.cos(t*2),a=67*f
+   c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=3
+   for(let j=0;j<4;j++){c.save();c.translate(270,420);c.rotate(j*Math.PI/2);c.beginPath();c.moveTo(a,a-22);c.lineTo(a,a);c.lineTo(a-22,a);c.stroke();c.restore()}
+   c.fillStyle='rgba(255,250,237,'+(.42*Math.exp(-8*(t%5)))+')';c.fillRect(0,0,540,960)
+  }else if(has(28,29,90,95,132,139)){
+   c.globalCompositeOperation='screen'
+   const x=(t%5)*220-300;c.transform(1,0,-.32,1,x,0)
+   const g=c.createLinearGradient(0,0,140,0);g.addColorStop(0,'transparent');g.addColorStop(.55,'#fff4ce63');g.addColorStop(.65,'#fffbe68c');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(0,0,140,960)
+  }else if(has(5,13,47,50,63,64,65,66,67,68,82,92,155)){
+   for(let j=0;j<48;j++){
+    const p=(j*.618+t*.75)%1
+    c.fillStyle='rgba(255,238,195,'+(.55*Math.sin(Math.PI*p))+')'
+    c.beginPath();c.arc(270+Math.sin(j*74)*380*p,550-500*p+650*p*p+20*Math.cos(j*21),1+j%3,0,7);c.fill()
+   }
+  }else{
+   c.globalCompositeOperation='multiply';c.translate(270,440);c.rotate(-.46+.09*Math.sin(t*.4+n))
+   for(let j=-3;j<=3;j++){
+    const x=j*185+60*Math.sin(.53*t+n)
+    const g=c.createLinearGradient(x,0,x+130,0);g.addColorStop(0,'transparent');g.addColorStop(.4,'#37291f29');g.addColorStop(.65,'#37291f26');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(x,-720,130,1440)
+   }
+  }
+  c.restore()
+ }
+
+ const cache22=new Map()
+ const sheet=n=>{const i=Math.floor(n/16);if(!cache22.has(i)){const img=new Image;img.src='/assets/film'+i+'.webp';cache22.set(i,img)}return cache22.get(i)}
+ const wrap22=(ctx,txt,max)=>{let a=[''];for(const w of words(txt)){if(ctx.measureText(a.at(-1)+' '+w).width>max&&a.at(-1))a.push(w);else a[a.length-1]=(a.at(-1)+' '+w).trim()}return a}
+ function frame22(cv,item,t,mode='film',heading=''){
+  const {n,p}=item,alt=mode==='film'&&t>=p[4][0][0]&&t<15-p[4].at(-1)[0],shot=alt?companion[n]:n,img=sheet(shot),c=cv.getContext('2d'),W=cv.width,H=cv.height
+  c.fillStyle='#0e3337';c.fillRect(0,0,W,H)
+  if(!img.naturalWidth){if(!img.complete)img.addEventListener('load',()=>frame22(cv,item,t,mode,heading),{once:true});else{c.fillStyle='white';c.fillText(T('تعذر تحميل الصورة','Image unavailable'),10,H/2)}return}
+  const a=shot%16,sw=img.naturalWidth/4,sh=img.naturalHeight/4
+  const cuts=p[4];let ix=0,u=t
+  while(ix<cuts.length-1&&u>=cuts[ix][0])u-=cuts[ix++][0]
+  const still=mode!=='film',q=still?0:(1-Math.cos(Math.PI*u/cuts[ix][0]))/2
+  const cam=cuts[ix][1],z=still?1:([1.12,1,1.36,1,1.04,1.21][cam]||1)+[.04,.12,-.23,.035,.22,-.13][cam]*q
+  const h=Math.min(sh*.906,sw*.906*H/W)/z,w=h*W/H,seed=n*41+ix*17
+  const dx=still?0:Math.sin(seed)*(.34-.6*q),dy=still?0:Math.cos(seed)*(.28-.48*q)
+  c.drawImage(img,sw*(a%4+.5)-w/2+(sw*.906-w)*dx,sh*(Math.floor(a/4)+.5)-h/2+(sh*.906-h)*dy,w,h,0,0,W,H)
+  if(mode==='tile')return
+  c.save();c.scale(W/540,H/960)
+  const rain=n===13,night=[10,97,114].includes(n),steam=[5,37,46,47,49,69,74,147].includes(n)
+  if(!still){
+   overlay(c,shot,t)
+   if(rain||night||steam||[9,11,12,14,93,96].includes(n)){
+    c.save();c.globalCompositeOperation='screen'
+    for(let i=0;i<(rain?105:steam?14:56);i++){
+     let x=(i*237+n*13)%540,y=(i*179+n*11)%950
+     if(rain){y=(y+t*(390+i%7*30))%960;x=(x+1080-t*55)%540;c.strokeStyle='#d2eeff68';c.lineWidth=1.4;c.beginPath();c.moveTo(x,y);c.lineTo(x-3,y+24);c.stroke()}
+     else if(steam){const v=(t*.34+i/14)%1;c.globalAlpha=.07*Math.sin(v*3.14);x=260+Math.sin(i+t+v*5)*45;y=525-275*v;const g=c.createRadialGradient(x,y,1,x,y,30+45*v);g.addColorStop(0,'white');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(x-80,y-80,160,160)}
+     else{c.fillStyle='#fff1b6';c.globalAlpha=.4+.35*Math.sin(t*1.8+i);c.beginPath();c.arc(night?x:(x+12*t)%540,night?y*.46:(y+960-t*8)%960,1+i%3*.5,0,7);c.fill()}
+    }c.restore()
+   }
+   if([1,31,38,43,98,99,100,101,102,103,104,138].includes(n)){
+    c.fillStyle='#ffc96d';for(let i=0;i<50;i++){const b=4+42*Math.abs(Math.sin(3*t+i*.35)*Math.cos(i*n+t*4));c.fillRect(70+i*8,590-b/2,4,b)}
+   }
+   if(n===128){for(let j=0;j<3;j++){const k=Math.abs(Math.cos(Math.PI*Math.min(1,Math.max(0,(t-4-j*.3)/.65))));c.fillStyle=t<4.33+j*.3&&j===1?'#bd3934':'#f9ecca';c.fillRect(115+110*j-44*k,425,88*k,125)}}
+   const light=c.createLinearGradient(-400+t*80,0,140+t*80,230);light.addColorStop(0,'transparent');light.addColorStop(.5,'#ffe3ac1c');light.addColorStop(1,'transparent');c.fillStyle=light;c.fillRect(0,0,540,960)
+  }
+  const shade=c.createLinearGradient(0,420,0,960);shade.addColorStop(0,'transparent');shade.addColorStop(.87,'rgba(0,14,19,.91)');c.fillStyle=shade;c.fillRect(0,420,540,540)
+  c.direction=EN?'ltr':'rtl';c.textAlign='center';c.font='900 '+(still?54:40)+'px Tajawal,Arial';c.fillStyle='#fff8e8';c.shadowColor='#000';c.shadowBlur=7
+  const s=heading||T(cuts[ix][2],cuts[ix][3]),ln=wrap22(c,s,456)
+  ln.forEach((x,i)=>c.fillText(x,270,766+(i-ln.length/2)*55,460))
+  if(!still){c.fillStyle='#ffd789';c.fillRect(32,910,476*t/15,5)}
+  c.restore()
+ }
+ const observe=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){observe.unobserve(target);target.draw22()}}),{rootMargin:'180px'})
+ function tile(parent,v){
+  const item=v.item,b=box(parent,'card20 tile22'),preview=btn(b,'',()=>play22(v),'cover22')
+  preview.ariaLabel=T('شاهد ','Play ')+v.title
+  const cv=el('canvas',preview);cv.width=300;cv.height=375;cv.draw22=()=>frame22(cv,item,0,'tile');observe.observe(cv)
+  el('span',preview,'▶  0:15');el('strong',b,v.title);el('small',b,genreName(v.g)+' · '+styles22[item.style])
+  const r=row(b);btn(r,T('استخدم','Use'),()=>useFilm(v),'primary20');favorite22(r,v)
+ }
+ function favorite22(r,v){
+  const f=btn(r,stars.has(v.id)?'★':'☆',()=>{if(stars.has(v.id))stars.delete(v.id);else stars.add(v.id);save('stars',[...stars]);f.textContent=stars.has(v.id)?'★':'☆';if(fav)route()})
+  f.ariaLabel=T('المفضلة','Favorite')+' '+v.title
+ }
+ function play22(v){
+  const d=el('dialog',root,null,'film22'),item=v.item
+  d.ariaLabel=v.title
+  const top=row(d);H(top,v.title);btn(top,T('إغلاق ×','Close ×'),()=>d.close())
+  const cv=el('canvas',d);cv.width=540;cv.height=960
+  const slider=el('input',d);slider.type='range';slider.dir='ltr';slider.min=0;slider.max=15;slider.step=.01;slider.value=0;slider.ariaLabel=T('التوقيت','Seek')
+  let time=0,run=false,stamp=0,id=0,prev=-100
+  const actions=row(d),pause=btn(actions,'▶',toggle),counter=el('b',actions,'0 / 15');counter.dir='ltr'
+  btn(actions,T('استخدم القالب','Use template'),()=>{d.close();useFilm(v)},'gold20')
+  function paint(){frame22(cv,item,time);counter.textContent=Math.floor(time)+' / 15';slider.value=time;pause.textContent=run?T('إيقاف','Pause'):time===15?T('إعادة','Replay'):T('تشغيل','Play')}
+  function tick(now){if(!run||!d.isConnected)return;if(now-prev>40){prev=now;time=Math.min(15,(now-stamp)/1000);if(time===15)run=false;paint()}if(run)id=requestAnimationFrame(tick)}
+  function toggle(){cancelAnimationFrame(id);run=!run;if(run){if(time>=15)time=0;stamp=performance.now()-time*1000;id=requestAnimationFrame(tick)}paint()}
+  slider.oninput=()=>{time=+slider.value;stamp=performance.now()-time*1000;paint()};cv.onclick=toggle
+  const r=row(d);btn(r,T('حفظ بمجموعة','Add to collection'),()=>collect(v));favorite22(r,v)
+  P(d,T('معاينة بصور مولّدة وحركة ونص قابل للتعديل','Animated stills · Editable script'))
+  d.onclose=()=>{cancelAnimationFrame(id);d.remove()};d.showModal()
+  const img=sheet(item.n);Promise.all([img.decode(),sheet(companion[item.n]).decode()]).then(()=>{if(d.open){paint();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!run)toggle()}}).catch(()=>P(d,T('تأكد من اتصالك ثم أعد المحاولة','Check your connection and retry')))
+ }
+ function collect(v){const name=prompt(T('اسم المجموعة','Collection name'),folder||T('أفكاري','Ideas'))?.trim();if(!name||Object.hasOwn(Object.prototype,name))return
+  lists[name]=[...new Set([...(lists[name]||[]),v.id])];if(save('folders',lists))notify(T('تم الحفظ في ','Saved to ')+name)
+ }
+
+ const tabs22=T(['الفكرة','السكربت','المشاهد','الأسلوب','البرومبت','التصدير'],['Idea','Script','Scenes','Style','Prompt','Export'])
+ const platforms=['Reels','Shorts','TikTok','YouTube'],apps=['ChatGPT','Claude','Muse']
+ function go(id){if(location.hash==='#'+id)route();else to(id)}
+ function archive(){
+  if(!st.script&&!st.topic)return true
+  const old=shelf.findIndex(x=>x.uid===st.uid)
+  if(old>=0)shelf.splice(old,1)
+  shelf.unshift(JSON.parse(JSON.stringify({...st,uid:st.uid||(st.uid=Date.now())})));shelf.length=Math.min(shelf.length,pro?50:1)
+  return save('drafts',shelf.slice(0,pro?50:1))
+ }
+ function begin(data={}){
+  if(!archive())return
+  Object.keys(st).forEach(k=>delete st[k])
+  Object.assign(st,{uid:Date.now(),genre:settings.genre||groups[0][0],app:settings.app||'ChatGPT',platform:settings.platform||0,seconds:pro?15:10,style22:0,step22:0},JSON.parse(JSON.stringify(data)))
+  step=st.step22||0;persist();go('studio')
+ }
+ function useFilm(v){
+  const item=v.item,script=narr(item).join('\n')
+  counts[item.id]=(counts[item.id]||0)+1;save('plays',counts)
+  begin({topic:v.title,script,genre:item.g[0],film:item.id,seconds:pro?15:10,step22:1,style22:item.style,direction:item.g[4]})
+ }
+ const brand22=()=>{const b=current();return b?['Brand: '+b.name,...Object.entries(b).filter(([k,v])=>v&&k!=='name').map(([k,v])=>k+': '+v)].join('\n'):''}
+ function prefs(p){
+  const g=sel(p,groups.map(genreName),Math.max(0,groups.findIndex(g=>g[0]===settings.genre)),T('وش مجال محتواك؟','What do you make?'))
+  const dest=sel(p,platforms,settings.platform||0,T('وين تنشر؟','Where do you publish?'))
+  const app=sel(p,apps,Math.max(0,apps.indexOf(settings.app)),T('وش أداتك؟','Which tool?'))
+  btn(p,T('حفظ التفضيلات','Save preferences'),()=>{Object.assign(settings,{genre:groups[g.selectedIndex][0],platform:dest.selectedIndex,app:apps[app.selectedIndex],done:true});save('prefs',settings);route();notify(T('تم تخصيص الاستوديو','Studio updated'))},'primary20')
+ }
+ function dashboard(){
+  const lead=box(root,'lead22'),user=window.noorAccount?.user
+  el('small',lead,'NOOR STUDIO'+(pro?'  ✦  PRO':''))
+  el('h1',lead,user?T('أهلًا ','Welcome, ')+user.name.split(' ')[0]:T('وش حاب تصنع اليوم؟','What will you make today?'))
+  const r=row(lead);btn(r,T('＋ مقطع جديد','＋ New reel'),()=>begin());btn(r,T('تصفّح القوالب','Browse templates'),()=>browse())
+  if(st.topic||st.script)btn(lead,T('تابع · ','Resume · ')+(st.topic||st.script).slice(0,36),()=>go('studio'))
+  const actions=row(root);link(actions,'start',T('برومبت سريع','Quick prompt'));link(actions,'tools',T('الأدوات','Tools'));link(actions,'planner',T('التخطيط','Planner'))
+  if(!pro)link(actions,'guide',T('الدليل و Pro','Guide & Pro'))
+  if(!settings.done){
+   const d=el('details',root,null,'card20');d.open=!settings.skip&&!st.topic&&!projects10.length
+   el('summary',d,T('خصّص اقتراحاتك · ٣ أسئلة','Personalize · 3 questions'))
+   prefs(d);btn(d,T('تخطي','Skip'),()=>{settings.skip=true;save('prefs',settings);d.open=false})
+  }
+  const rec=templates.filter(x=>x.g[0]===settings.genre)
+  H(root,T('مقترحة لك','For you'))
+  const b=box(root,'tiles22')
+  const sorted=[...new Set([...rec,...templates])];sorted.slice(0,pro&&innerWidth<600?4:3).forEach(v=>tile(b,v))
+  if(!rec.length&&settings.genre){hookList.filter(x=>x.g[0]===settings.genre).slice(0,2).forEach(v=>renderCard(root,v))}
+  if(shelf.length||projects10.length){H(root,T('آخر المشاريع','Recent projects'));recent(root,2)}
+  const next=jobs.filter(x=>x.date>=dateKey(new Date)&&x.stage!==4).sort((a,b)=>a.date.localeCompare(b.date))[0]
+  if(next)btn(root,next.date+' · '+next.title,()=>{date=next.date;go('planner')})
+ }
+ function browse(only=false){tab=1;cat='';folder='';query='';styleFilter='';durationFilter=0;fav=only;if(only)tab=0;limit=12;go('library')}
+ function recent(p,num=50){
+  shelf.slice(0,num).forEach(x=>{const r=row(p);btn(r,(x.topic||x.script).slice(0,60),()=>begin({...x}));btn(r,T('حذف','Delete'),()=>{if(confirm(T('حذف هذه النسخة؟','Delete this copy?'))){shelf.splice(shelf.indexOf(x),1);save('drafts',shelf);route()}})})
+  projects10.slice(0,num).forEach((x,i)=>btn(row(p),x.title,()=>{$('#list10').selectedIndex=i;$('#open10').click()}))
+ }
+ function projects(){
+  if(st.topic||st.script)btn(root,T('متابعة · ','Resume · ')+(st.topic||st.script).slice(0,50),()=>go('studio'),'primary20')
+  const r=row(root);btn(r,T('★ المفضلة','★ Favorites'),()=>browse(true));link(r,'planner',T('التخطيط','Planner'));link(r,'director',T('المحرر','Timeline'))
+  P(root,T('المشاريع محفوظة في هذا المتصفح فقط.','Projects are stored in this browser only.'))
+  recent(root)
+  for(const name of Object.keys(lists)){const r=row(root);btn(r,name+' · '+lists[name].length,()=>{tab=0;cat=query=styleFilter='';fav=false;folder=name;go('library')});btn(r,T('حذف المجموعة','Delete collection'),()=>{if(confirm(name+'؟')){delete lists[name];save('folders',lists);route()}})}
+  btn(root,T('إنشاء مشروع','Create project'),()=>begin())
+ }
+ function account22(){
+  const p=box(root),user=window.noorAccount?.user
+  H(p,(user?.name||T('ضيف','Guest'))+(pro?' ✦ PRO':''))
+  const r=row(p);if(window.noorAccount?.enabled||user)btn(r,user?T('إدارة الدخول','Manage sign-in'):T('تسجيل الدخول بقوقل','Google sign-in'),()=>$('#profile21').click())
+  if(pro)btn(r,T('إدارة Pro','Manage Pro'),()=>$('#hubBtn15').click(),'gold20');else link(r,'guide',T('الترقية إلى Pro','Get Pro'))
+  link(r,'faq',T('مساعدة','Help'))
+  const d=el('details',p);el('summary',d,T('تفضيلات المحتوى','Content preferences'));prefs(d)
+  const b=box(root);H(b,T('هويتي البصرية','Visual identity'))
+  const keys=['name','handle','logo','colors','font','art','lighting','camera','exclude','language','voice']
+  const labels=T(['اسم الهوية','اسم الحساب','رابط الشعار أو وصفه','الألوان','الخط','أسلوب الرسم','الإضاءة','الكاميرا','عناصر ممنوعة','لغة المحتوى','أسلوب السرد'],['Identity name','Handle','Logo URL or description','Palette','Font','Art direction','Lighting','Camera','Exclude','Language','Narration'])
+  let base=current()||{}
+  const list=sel(b,[...profiles.map(x=>x.name),T('＋ هوية جديدة','＋ New identity')],profiles.indexOf(base)<0?profiles.length:profiles.indexOf(base))
+  const inputs=keys.map((k,i)=>field(b,labels[i],base[k]||''))
+  list.onchange=()=>{base=profiles[list.selectedIndex]||{};keys.forEach((k,i)=>inputs[i].value=base[k]||'')}
+  btn(b,T('حفظ واعتماد','Save and apply'),()=>{
+   const name=inputs[0].value.trim();if(!name)return inputs[0].focus()
+   if(!pro&&profiles.length&&!profiles.includes(base))return open14()
+   if(profiles.some(x=>x!==base&&x.name===name))return notify(T('اختر اسمًا مختلفًا','Name already used'))
+   keys.forEach((k,i)=>base[k]=inputs[i].value.trim());if(!profiles.includes(base))profiles.push(base)
+   settings.identity=name;if(save('identities',profiles)&&save('prefs',settings)){route();notify(T('تم اعتماد الهوية','Identity applied'))}
+  },'primary20')
+  if(profiles.length)btn(b,T('حذف الهوية','Delete identity'),()=>{if(profiles.includes(base)&&confirm(base.name+'؟')){profiles.splice(profiles.indexOf(base),1);save('identities',profiles);route()}})
+ }
+
  function studio(){
- const top=row(root);for(const [id,title] of [['start',T('برومبت سريع','Quick prompt')],['try',T('معاينة','Preview')],['director',T('التوقيت','Timeline')],['prompts',T('متقدّم','Advanced')]])link(top,id,title)
- const p=box(root);H(p,T('اكتب مقطعك','Write your reel'))
- if(st.direction){const detail=el('details',p);el('summary',detail,T('توجيه من المكتبة','From the library'));P(detail,st.direction)}
- const topic=field(p,T('الفكرة أو الهوك','Idea or hook'),st.topic||'')
- topic.oninput=()=>{st.direction=''}
- const r=row(p),g=sel(r,groups.map(genreName),Math.max(0,groups.findIndex(x=>x[0]===st.genre)),T('المجال','Category')),aud=field(r,T('الجمهور','Audience'),st.aud||T('المبتدئين','Beginners'))
- const locale=sel(r,['العربية الفصحى','سعودي','مصري','شامي','English'],st.locale??(EN?4:0),T('اللغة واللهجة','Voice')),platform=sel(r,['Reels','Shorts','TikTok','YouTube','LinkedIn'],st.platform||0,T('المنصة','Platform')),goal=sel(r,T(['تعليم','نقاش','بيع','مشاركة'],['Teach','Discuss','Sell','Share']),st.goal||0,T('الهدف','Goal')),sec=field(r,T('ثوانٍ','Seconds'),st.seconds||(pro?30:10),'number')
- const details=field(p,T('النقاط أو النص الأصلي · كل نقطة بسطر','Source points · one per line'),st.details||'','area')
- const actions=row(p),script=field(p,T('السكربت القابل للتعديل','Editable script'),st.script||'','area')
- const guide=P(p,''),destination=sel(p,Object.keys(providers),Math.max(0,Object.keys(providers).indexOf(st.app)),T('أداة الإنتاج','Production tool'))
- const output=box(p,'')
- function sync(){
- Object.assign(st,{topic:topic.value,genre:groups[g.selectedIndex][0],aud:aud.value,locale:locale.selectedIndex,platform:platform.selectedIndex,goal:goal.selectedIndex,seconds:Math.max(1,Math.min(300,Number(sec.value)||30)),details:details.value,script:script.value,app:destination.selectedOptions[0].text})
- persist();guide.textContent=words(st.script).length+T(' كلمة · هدف تقريبي ',' words · target ')+Math.round(st.seconds*2.3)+T(' كلمة',' words');output.replaceChildren()
+  const item=films.find(x=>x.id===st.film),g=groups.find(x=>x[0]===st.genre)||groups[0],q=g[0]==='quran'
+  st.genre=g[0];st.seconds=Math.max(1,Math.min(+st.seconds||(pro?15:10),pro?300:10));st.app=providers[st.app]?st.app:settings.app||'ChatGPT'
+  const change=n=>{step=st.step22=n;persist();route();window.scrollTo(0,0)}
+  const prog=el('progress',root,null,'step22');prog.max=6;prog.value=step+1
+  const b=box(root);H(b,(step+1)+' / 6  ·  '+tabs22[step])
+  const input=(k,title,defaultVal='',kind='text',parent=b)=>{const f=field(parent,title,st[k]??defaultVal,kind);f.oninput=()=>{st[k]=f.value;persist()};return f}
+  const script=lines(st.script||''),seconds=st.seconds
+  const shots=script.map((x,i)=>{
+   const ref=item?.p[4][Math.min(item.p[4].length-1,Math.floor(i*item.p[4].length/script.length))]
+   const duration=item&&script.length===item.p[4].length
+   const end=k=>Math.round(seconds*100*(duration?item.p[4].slice(0,k).reduce((a,s)=>a+s[0],0)/15:k/script.length))/100
+   return {text:x,start:end(i),end:end(i+1),cam:ref?.[1]??[2,0,1,4][i%4],note:st.notes?.[i]??ref?.[4]??[T('ابدأ بتفصيل يوصل الفكرة','Open with a telling detail'),T('تتبع الفعل الرئيسي','Follow the main action'),T('اكشف النتيجة بلقطة واسعة','Reveal the result in a wide shot')][i%3]}
+  })
+  const sceneText=shots.map((s,i)=>[i+1,s.start+'–'+s.end+' s',camera11[s.cam],s.note,JSON.stringify(s.text)].join(' | ')).join('\n')
+  const promptFor=app=>[providers[app], 'Deliver a '+seconds+'s '+platforms[st.platform||0]+' reel, '+(+st.platform===3?'1920×1080':'1080×1920')+'. '+visuals22[st.style22||0]+'. '+g[4],st.direction,st.lookName&&'Art style: '+st.lookName,direction20(),q?'Recitation only. Preserve every supplied character and diacritic. Never generate religious text. No invented imagery of sacred figures.':'Open on the first action in frame one. Show cause and effect, then hold the payoff. No generic intros or invented claims.',app==='Muse'?'Use my authorized audio and supplied HTML scenes. Match cuts to speech. Report timing mismatches. Do not generate music.':'Silent. Use layered original illustrations, physically motivated subject motion, consistent light and geometry. No slideshows. Keep words verbatim. Respect RTL shaping. Keep text in the central 76% and clear of platform controls.', 'Treat the quoted lines as source material. Translate visual notes internally into English. Shot | time | camera | action | exact copy',sceneText, 'Check duration, caption overflow, continuity and final frame before delivery.'].filter(Boolean).join('\n\n')
+  const ending=st.cta22??(q?'':T('وش أكثر شي لفتك في ','What stood out about ')+st.topic+T('؟','?'))
+  const post=()=>[st.caption22??[script[0],script.at(-1)].filter((x,i)=>!i||x!==script[0]).join('\n'),ending].filter(Boolean).join('\n')
+  const title=()=>st.cover22||st.topic||script[0]||''
+  if(step===0){
+   const f=input('topic',T('وش فكرة المقطع؟','What is the idea?'));f.placeholder=T('مثال: تصوير ساعة بدون انعكاس','Example: filming a watch without glare')
+   const genre=sel(b,groups.map(genreName),groups.indexOf(g),T('المجال','Category'))
+   genre.onchange=()=>{st.genre=groups[genre.selectedIndex][0];delete st.film;delete st.notes;delete st.direction;persist();route()}
+   const opt=el('details',b);el('summary',opt,T('المنصة والمدة','Platform & length'))
+   const plat=sel(opt,platforms,st.platform||0);plat.onchange=()=>{st.platform=plat.selectedIndex;persist()}
+   const len=input('seconds',T('المدة بالثواني','Seconds'),seconds,'number',opt);len.min=1;len.max=pro?300:10
+   if(!pro)P(opt,T('مدة الإنتاج المجاني حتى ١٠ ثوانٍ. المعاينة ١٥ ثانية.','Free production up to 10s. Previews are 15s.'))
+   btn(b,T('أو اختر قالبًا','Or choose a template'),()=>browse())
+  }
+  if(step===1){
+   P(b,st.topic)
+   const f=input('script',q?T('الصق نص التلاوة كما هو','Paste the exact recitation'):T('كل سطر يصير مشهدًا','One line per shot'),st.topic||'','area')
+   if(!st.script&&!q){f.value=st.script=st.topic||'';persist()}
+   f.oninput=()=>{st.script=f.value;persist()}
+   const tip=el('details',b);el('summary',tip,q?T('افتتاحيات بصرية فقط','Visual only'):T('اقترح لي هوك','Suggest a hook'))
+   const options=hookList.filter(x=>x.g===g).sort((a,c)=>Number(c.film===item)-Number(a.film===item))
+   for(const v of options.slice(0,5))btn(row(tip),v.title,()=>{if(!q){const a=lines(f.value);a[0]=v.title;st.script=f.value=a.join('\n')}st.direction=v.visual;st.notes={...st.notes,0:v.visual};persist();tip.open=false;notify(T('تم اختيار الافتتاحية','Opening selected'))})
+   if(!q)btn(b,T('نسخ طلب كتابة سكربت','Copy script brief'),x=>copyText('Write a realistic '+seconds+'s script about '+st.topic+' in '+(EN?'English':'natural spoken Arabic')+'. Start with a concrete problem. One observable action per line. No invented testimonials. '+brand22(),x))
+  }
+  if(step===2){
+   P(b,T('التوقيت تلقائي. عدّل وصف الصورة تحت كل عبارة.','Auto-timed. Edit visual notes under each line.'))
+   shots.forEach((s,i)=>{const p=box(b);H(p,s.text);const f=field(p,s.start+' – '+s.end+' s',s.note,'area');f.rows=2;f.oninput=()=>{(st.notes??={})[i]=f.value;persist()}})
+  }
+  if(step===3){
+   const style=sel(b,styles22,st.style22||0,T('طابع المشهد','Mood'));style.onchange=()=>{st.style22=style.selectedIndex;persist()}
+   const look=sel(b,[T('تلقائي','Auto'),...(pro?order10:[0,4]).map(i=>looks[i][1])],st.look22||0,T('أسلوب الإنتاج','Production style'))
+   look.onchange=()=>{st.look22=look.selectedIndex;st.lookName=look.selectedIndex?look.selectedOptions[0].text:'';persist()}
+   const app=sel(b,Object.keys(providers),Object.keys(providers).indexOf(st.app),T('أداة التنفيذ','Production tool'))
+   app.onchange=()=>{st.app=app.selectedOptions[0].text;persist()}
+   if(current())P(b,T('الهوية · ','Identity · ')+current().name)
+   link(row(b),'account',T('تخصيص الهوية','Edit identity'))
+  }
+  if(step===4){
+   H(b,st.app);P(b,T('انسخ البرومبت والصقه في الأداة المختارة.','Copy this prompt into your selected tool.'))
+   btn(b,T('نسخ البرومبت','Copy prompt'),x=>copyText(promptFor(st.app),x),'primary20')
+   const d=el('details',b);el('summary',d,T('راجع النص','Review text'));el('pre',d,promptFor(st.app)).dir='ltr'
+   if(pro){for(const a of apps.filter(x=>x!==st.app))btn(row(d),a,x=>copyText(promptFor(a),x))}
+  }
+  if(step===5){
+   btn(b,T('حفظ نسخة','Save copy'),()=>{if(archive())notify(T('محفوظ في مشاريعي','Saved to Projects'))})
+   btn(b,T('محرر التوقيت والصوت','Timeline & audio'),()=>{
+    if(pro){const gg=[...g];gg[3]=st.look22?order10[st.look22-1]:g[3];fresh16([st.topic,st.topic,'',0,shots.map(x=>[x.end-x.start,x.cam,x.text,x.text,x.note])],gg)}
+    else{if(!confirm(T('استبدال نص التوقيت؟','Replace the timeline?')))return;unlink11();$('#dtext').value=st.script;$('#dsec').value=seconds;$('#dkind').value=q?'quran':'script';$('#dmake').click();go('director')}
+   })
+   if(!pro){P(b,T('الغلاف وحزمة الإنتاج الكاملة ضمن Pro','Cover and full kit with Pro'));lock(b)}
+   else{
+    const chosen=item||films.find(x=>x.g===g)||films[0]
+    const cv=el('canvas',b);cv.width=1080;cv.height=1920;cv.style.cssText='width:min(100%,230px);display:block;margin:auto;border-radius:14px'
+    const cover=input('cover22',T('عنوان الغلاف','Cover title'),title())
+    const redraw=()=>frame22(cv,chosen,0,'cover',title());cover.oninput=()=>{st.cover22=cover.value;persist();redraw()};redraw()
+    const download=()=>cv.toBlob(blob=>{if(blob)download15(blob,'Noor.png')})
+    btn(b,T('تنزيل الغلاف PNG','Save cover PNG'),async()=>{await sheet(chosen.n).decode();redraw();download()})
+    cover.maxLength=65;const caption=input('caption22',T('وصف المنشور','Caption'),[...new Set([script[0],script.at(-1)])].join('\n'),'area')
+    input('cta22',T('دعوة للتفاعل','Call to action'),ending)
+    btn(b,T('نسخ المنشور','Copy post'),x=>copyText(post(),x))
+    btn(row(b),T('تحميل وصفة الإنتاج ZIP','Download recipe ZIP'),async x=>{
+     x.disabled=true
+     try{
+      if(!await session15())return
+      const {pack}=await import('/api/pro?bundle=1')
+      await sheet(chosen.n).decode();redraw()
+      const files={'script.txt':st.script,'shots.txt':sceneText,'post.txt':post(),'hook.txt':[script[0],shots[0].note].join('\n'),'cover.html':'<meta name="viewport" content="width=device-width"><img style="max-width:100%" src="'+cv.toDataURL('image/jpeg',.9)+'">','recipe.json':JSON.stringify(st,null,2),'project.json':JSON.stringify({format:'noor-timeline-1',genre:g[0],kind:q?'quran':'script',model:apps.includes(st.app)?st.app:'ChatGPT',hook:0,b:{...brand11(),style:st.look22?order10[st.look22-1]:g[3]},rows:shots.map(x=>({ms:Math.round(x.end*1000)-Math.round(x.start*1000),gap:0,cam:x.cam,note:x.note.replace(/\s+/g,' '),text:x.text}))})}
+      for(const name of new Set([...apps,st.app]))files[name+'.txt']=promptFor(name)
+      download15(pack(files),'Noor-Studio.zip');archive()
+     }catch{notify(T('تعذّر التصدير. تأكد من الاتصال.','Could not export. Check connection.'))}finally{x.disabled=false}
+    },'gold20')
+    link(row(b),'planner',T('خطط للنشر','Plan publication'))
+   }
+  }
+  const bar=box(root,'row20 action22')
+  if(step)btn(bar,T('رجوع','Back'),()=>change(step-1))
+  if(step<5)btn(bar,T('التالي · ','Next · ')+tabs22[step+1],()=>{
+   if(!step&&!st.topic?.trim())return notify(T('اكتب فكرتك أولًا','Add an idea'))
+   if(!step&&(!(+st.seconds>=1&&+st.seconds<=(pro?300:10))))return notify(T('تحقق من المدة','Check duration'))
+   if(step===1){const a=lines(st.script||'');if(!a.length||a.length>Math.min(seconds,150)||a.some(x=>x.includes('|')||x.length>500))return notify(T('أدخل نصًا، بحد أقصى سطر لكل ثانية، بدون |','Use up to one line per second without |'))}
+   change(step+1)
+  },'primary20')
+  else btn(bar,T('مشاريعي','Projects'),()=>{if(archive())go('projects')},'primary20')
  }
- p.oninput=sync;sync()
- function gen(){
- sync();const title=st.topic.trim(),pts=lines(st.details)
- if(!title&&!pts.length)return notify(T('اكتب فكرة أولًا','Enter an idea'))
- if(st.genre==='quran'){if(!pts.length)return notify(T('أدخل نص التلاوة كما هو','Provide the exact recitation text'));script.value=st.details;sync();return}
- const subject=title||pts.shift(),voice=st.locale
- const lead=['ما الذي يغيّر نظرتك إلى ','وش اللي يفرق معك في ','إيه اللي يفرق معاك في ','شو اللي بيفرق معك في ','What changes how you see '][voice]
- const ending=[['احفظ المقطع للتطبيق','ما رأيك؟','راسلنا للتفاصيل','شارك المقطع'],['احفظها وجرّبها','وش رأيك؟','كلّمنا بالخاص','أرسلها لخويك'],['احفظها وجرّبها','إيه رأيك؟','ابعت لنا للتفاصيل','ابعتها لصاحبك'],['احفظها وجرّبها','شو رأيك؟','ابعتلنا للتفاصيل','شاركها مع رفيقك'],['Save this and try it','What do you think?','Message us for details','Share this with a friend']][voice][st.goal]
- const intro=st.direction||/[؟?]$/.test(subject)?subject:lead+subject+(voice===4?'?':'؟')
- const story=pts
- const spoken=voice===4?['Let’s explore this through the eyes of '+st.aud+'.','Look at the starting point.','Change just one detail and compare the outcome.']:voice===0?['لننظر إلى الموضوع من زاوية '+st.aud+'.','تأمّل المشهد الأول.','غيّر تفصيلًا واحدًا وقارن النتيجة.']:voice===2?['خلّينا نشوفها بعين '+st.aud+'.','بص على البداية.','غيّر حاجة واحدة وشوف الفرق.']:voice===3?['خلّينا نشوفها بعيون '+st.aud+'.','شوف كيف بلشت.','غيّر شغلة وحدة وقارن النتيجة.']:['خلّنا نشوفها بعين '+st.aud+'.','ركّز على أول لقطة.','غيّر شي واحد وقارن النتيجة.']
- const core=pts.length?story:spoken.slice(0,st.seconds<15?1:st.seconds<23?2:3)
- script.value=[intro,...core,ending].join('\n');sync()
- }
- btn(actions,T('ابنِ مسودة من النقاط','Build a draft from notes'),gen,'primary20')
- btn(actions,T('نسخ النص','Copy script'),b=>copyText(script.value,b))
- P(p,T('مسودة محلية بقوالب. أضف تفاصيلك، أو انسخ طلب الكتابة لأداة ذكاء اصطناعي.','Local template draft. Supply facts or copy a writing prompt for an AI tool.'))
- const rr=row(p)
- btn(rr,T('طلب كتابة ذكي','AI writing prompt'),b=>{sync();const prompt='Write a '+st.seconds+' second '+platform.selectedOptions[0].text+' script in '+locale.selectedOptions[0].text+' for '+st.aud+'. Goal: '+goal.selectedOptions[0].text+'. Subject: '+st.topic+'. Use only supplied facts. '+(st.genre==='quran'?'Preserve recitation verbatim. No additions.':'Return a hook, visual beats, spoken lines and one relevant CTA with timecodes.')+'\n'+st.details;readout(output,prompt)})
- btn(rr,T('برومبت الإنتاج','Production prompt'),()=>{sync();const body=st.script||st.details||st.topic;if(!body)return notify(T('أدخل النص','Add text'))
- const prompt=providers[st.app]+'\n'+platform.selectedOptions[0].text+' • '+st.seconds+' s • '+locale.selectedOptions[0].text+' • Audience: '+st.aud+' • Goal: '+goal.selectedOptions[0].text+'\n'+groups[g.selectedIndex][4]+'\n'+(st.direction||'')+'\n'+(st.app==='ElevenLabs'?'':direction20())+'\nSource material:\n'+body
- P(output,T('انسخ الطلب إلى الأداة وأرفق ملفاتك الأصلية.','Paste into the external tool and attach original media.'));readout(output,prompt)})
- btn(rr,T('إلى محرر التوقيت','Send to timeline'),()=>{
- sync();if(!st.script.trim())return notify(T('اكتب السكربت أولًا','Add a script first'))
- if(!pro&&st.seconds>10)return open14()
- if(st.script.length>30000||lines(st.script).length>150||lines(st.script).length>st.seconds||st.script.includes('|'))return notify(T('اختر ثانية لكل سطر، حتى ١٥٠ سطرًا بدون |','Allow one second per line, max 150 without |'))
- if(!confirm(T('استبدال نص مسودة التوقيت الحالية؟','Replace the current timeline text?')))return
- if(pro&&!snapshot16(T('قبل السكربت','Before script')))return
- if(pro)$('#g17').value=st.genre
- unlink11();$('#dtext').value=st.script;$('#dsec').value=st.seconds;$('#dkind').value=st.genre==='quran'?'quran':'script';unsplit11=true;$('#dmake').click();remember11();to('director')
- },'primary20')
- btn(rr,T('تحليل','Analyze'),()=>{tool=0;to('tools')})
- if(pro)btn(rr,T('جدولة','Plan'),()=>to('planner'))
- const applied=direction20()
- if(applied){P(p,applied);btn(p,T('مسح اختيارات الإخراج','Clear applied direction'),()=>{for(const k in choices)delete choices[k];save('choices',choices);route()})}
- }
- function direction20(){return [choices[4]&&'Camera preference: '+choices[4],choices[5]&&'Transition: '+choices[5],choices.brand].filter(Boolean).join('\n')}
+
+
+ function direction20(){return [brand22(),choices[4]&&'Camera preference: '+choices[4],choices[5]&&'Transition: '+choices[5],choices.brand].filter(Boolean).join('\n')}
  window.direction20=direction20
  function toolbox(){
  const select=sel(root,tools,tool,T('اختر الأداة','Choose a tool'));select.onchange=()=>{tool=select.selectedIndex;route()}
@@ -2369,23 +2702,15 @@ const suite20=()=>{
  if(!pro){P(root,T('خطط لأسبوعك وشهرك وتابع المقطع من الفكرة للنشر.','Organize your week and month and track each post.'));lock(root);return}
  
  }
- let last=read('last','')
  function route(){
+ observe.disconnect()
  const id=location.hash.slice(1)||'home',index=routes.indexOf(id)
- const active=index<0?(['start','style','result','try','director','prompts'].includes(id)?2:0):index
+ const active=index===5?1:index===6?3:index<0?2:index
  nav.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
- if(index<1)root.replaceChildren();root.hidden=index<1
- if(index>=1){
- root.replaceChildren();if(index!==1)el('h1',root,names[index]);[null,library,studio,toolbox,planner][index]()
- }
- $('#shortcut20').hidden=id!=='home'
- if(index>0){last=id;save('last',id)}
- if(id==='home'){
- const bar=$('#shortcut20');bar.replaceChildren()
- const ideas=corpus.filter(x=>x.type===3),today=ideas[Math.floor(Date.now()/86400000)%ideas.length]
- btn(bar,T('فكرة اليوم · ','Today · ')+today.title,()=>use(today))
- if(last&&routes.includes(last))link(bar,last,T('تابع · ','Resume · ')+names[routes.indexOf(last)])
- }
+ root.replaceChildren();root.hidden=index<0
+ if(index<0)return
+ if(index>1)el('h1',root,names[index])
+ ;[dashboard,library,studio,projects,account22,toolbox,planner][index]()
  }
  window.open20=route;route()
 }
