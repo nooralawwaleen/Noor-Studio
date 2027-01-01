@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>استوديو نور | جرّب صناعة ريل بالصوت والصورة وتعلّم مع نور الأولين</title>
 <meta property="og:title" content="استوديو نور | اصنع أول مشهد من صوتك">
 <meta property="og:description" content="اختر مشهدًا وجرّب عليه صوتك مجانًا. تعلّم صناعة الريلز مع Muse وChatGPT وClaude.">
@@ -322,11 +322,66 @@ body:not(.pro10) .hint6,body:not(.pro10) #advanced6,body:not(.pro10) #edit6{disp
 .styles.all10,.refs8.all10{flex-wrap:wrap;justify-content:center}
 .styles.all10 button,.refs8.all10 button{min-width:0}
 #maker{scroll-margin-top:7px}
-</style></head>
+</style><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>[hidden]{display:none!important}
+html{scroll-padding-top:calc(84px + env(safe-area-inset-top))}
+header{padding-top:env(safe-area-inset-top)}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.bar{gap:10px}.bar nav{flex:1;justify-content:center}.bar>a.btn.gold{display:none}
+#lang11,#night11{font:700 15px Tajawal;padding:9px 12px;border:1px solid #8a9c984d;border-radius:40px;min-height:42px}#night11{font-size:21px;line-height:1}
+.switch7{max-width:525px;align-items:center}.switch7 a{font-size:15px;line-height:1.4;min-height:40px}
+#director{max-width:1050px;margin-bottom:40px}.dintro{text-align:center;margin:18px auto}.dintro h2{font:900 clamp(30px,4vw,45px) Tajawal;margin:0;letter-spacing:-1px}
+.dgrid{display:grid;grid-template-columns:4fr 5fr;gap:16px}.dcard{min-width:0;background:white;border-radius:22px;padding:clamp(14px,2vw,26px);box-shadow:0 9px 30px #103e4210}
+.dcard h3{font-size:19px;margin:16px 0 9px}.dcard h3:first-child{margin-top:0}
+.drow{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+.drow>*{flex:1;min-width:0}.drow button,.dcard summary,.dcard small,.dcard label{font-size:15px}.dcard small{display:block;line-height:1.5;margin-top:8px;color:#526763}
+.dcard :is(textarea,select,input:not([type=file])),#parts11 select{padding:10px;background:#fffdf6;border:1px solid #cddcd5;color:#053d41;border-radius:11px;width:100%;font:500 16px/1.45 Tajawal;min-height:44px}
+.dcard input[type=color]{height:46px;cursor:pointer}.dcard button:not(.btn),#install11,#guide11{border-radius:14px;padding:9px 12px;background:#e1f0e9;color:#064c48;min-height:42px;font-weight:700}
+.dcard .btn{width:100%;justify-content:center;font-size:17px}.dcard details{padding:8px 0}.dcard summary{font-weight:700}
+#dhooks button{text-align:start;display:block;width:100%;margin:5px 0;font-size:15px;line-height:1.5}
+#dhooks [aria-pressed=true],#dtrack .active{background:#064647;color:#fff}
+#dtrack{display:flex;gap:3px;overflow:auto;padding:10px 0}
+#dtrack button{min-width:43px;padding:6px;touch-action:pan-x;cursor:grab;background:#f6d998;color:#483017}
+#dtrack button:nth-child(even):not(.active){background:#c4ded9;color:#064647}
+#dshots{max-height:560px;overflow:auto;margin-top:12px;scroll-padding:10px}
+#dshots article{border:1px solid #dde7e1;border-radius:16px;margin:7px 1px;padding:10px}
+#dshots article.active{border-color:#c2771a;box-shadow:inset 0 0 0 1px #c2771a}
+#dshots .drow{margin:5px 0}#dshots .stamp11{flex:3;font:700 13px Arial}
+#dshots input,#dshots select{padding:7px}#dplayer{width:100%}
+#derr,#dmsg{font-size:15px;color:#9e4610;margin:6px 0}
+#parts11{max-width:650px;margin:14px auto;text-align:start;padding:12px;border-radius:15px;background:#ffffffb5;color:#063f40}
+#parts11 p{font-size:16px;margin:10px 0 0}#parts11 summary{cursor:pointer;font-weight:700}
+#upsell11{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-end:14px;z-index:19;display:flex;align-items:center;gap:6px;border-radius:30px;background:#073b3d;color:white;padding:7px 14px;box-shadow:0 6px 20px #001a2340;font-size:15px}
+#upsell11 button{font-size:22px;width:32px;color:inherit}#upsell11 a{color:white}
+#install11{font-size:14px;margin:10px auto;display:block}
+#installHelp{text-align:center;font-size:15px}
+html[dir=ltr] .hero .art{transform:scaleX(-1);animation:none}html[dir=ltr] .pitch{text-align:left}html[dir=ltr] .hero h1{font:900 clamp(36px,5vw,70px)/1.02 Tajawal;letter-spacing:-1.5px}
+html[dir=ltr] :is(.lab,.editor,.more7,#cards10 button){text-align:left}
+html[dir=ltr] .moreStyles10{float:right}
+html[dir=ltr] .switch7 a{font-size:14px}
+body.dark11{color-scheme:dark;--ink:#f8edda;--mut:#bacfcb;--teal:#89d8c0;--line:#365254;background:#091c21;color:#f5ead2}
+.dark11 :is(header,.studio,#prompts,.guide,.guide .offers a,.lesson,.lessons button,.editor,.lab,.lab form,#shelf,.dcard,#parts11,#library10,#artView,#recordBox,#cards10 button,.workspace,.switch7){background:#112e33!important;color:#f7efde!important;border-color:#315054}
+.dark11 :is(.bar a, .lab label,.lab summary,.dcard small,.editor summary,.editor small,.editor label,.editor button:not(.btn),.more7 summary,.more7 p,.guide h2,.guide .lead,.guide small,.guide .tag,.guide .offers a span,.styleLabel,.refLabel b,.refLabel span,.help6,.formTop button,#cards10 small,#saved10,#shelf small,.more7 a,#lessonAction,#artTitle,.refs8 button,#styleHead,#timingHint,#err5,#feedback,#audioNote,#dmsg,#derr,#count5){color:#d5ece4!important}
+.dark11 :is(input:not([type=range]),textarea,select,#parts11 select,#shelf input,#shelf select,#category10,.result5,#basic10,.choices button,.sound,#edit6,.lab details,.styles button,.refs8 button,.lessons button,.more7 details){background:#0c2328!important;color:#f6eed8!important;border-color:#456460!important}
+.dark11 :is(.switch7 [aria-current=true],.choices button[aria-pressed=true],.styles button[aria-pressed=true],.lessons button[aria-pressed=true]){background:#17645b!important;outline:1px solid #edbf6f}
+.dark11 :is(.btn:not(.gold),#pick){background:#166058!important;color:white!important}
+.dark11 .hero{background:#132e34}.dark11 .hero .art{filter:brightness(.65)}
+.dark11 .hero :is(h1,em,p,.eyebrow,a){color:#fff6db!important;text-shadow:0 1px 8px #06141a}
+.dark11 :is(#tip5,#notice5,.result5 b,.guide strong,.guide .offers strong){color:#ffd997!important}
+@media(max-width:960px){.brand{margin-inline-end:auto}.bar{gap:5px}.dgrid{grid-template-columns:1fr}.bar .brand{font-size:18px}}
+@media(max-width:600px){.switch7{width:95%}.switch7 a{font-size:13px}.tools10{gap:4px}.tools10 button,.tools10 a{padding:7px 10px}.bar{min-height:60px}#dshots{max-height:62svh}#dshots .stamp11{font-size:11px}.dcard button:not(.btn){padding:7px}input,textarea,select{font-size:16px!important}html[dir=ltr] .editor .actions{grid-template-columns:1fr 1fr}.hero .actions{gap:12px}.styles button,.refs8 button{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference){button,.btn{transition:background-color .2s,transform .17s}button:active,.btn:active{transform:scale(.97)}.dcard,.lab,.workspace{animation:enter11 .28s ease-out}@keyframes enter11{from{transform:translateY(7px);opacity:.6}}}
+html[dir=ltr] .hero .art{transform-origin:center}
+html[dir=ltr] body,html[dir=ltr] .hero h1,.dintro h2{font-family:Tajawal,Arial,sans-serif}
+.dark11 .moreStyles10{color:#ffcd7a}.dark11 .choices{background:#10272a}
+.dark11 .dcard input[type=color]{padding:3px}
+body:has(#director:not([hidden])) #pro10{display:none}
+#dshots .drow label:last-child{flex:1.65}
+@media(max-width:760px){html[dir=ltr] .pitch{text-align:center}.hero .art{right:auto!important;transform-origin:center}html[dir=ltr] .hero .art{transform:none}.dcard .drow select{font-size:16px!important}.stage{top:calc(62px + env(safe-area-inset-top))}.hero .actions{justify-content:center}}</style></head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>استوديو نور</a>
-<nav><a href="#try">الاستوديو</a><a href="#prompts">مولّد البرومبت</a><a href="#scenes">أعمالنا</a></nav>
+<nav><a href="#director">Noor Director</a><a href="#try">الاستوديو</a><a href="#prompts">مولّد البرومبت</a><a href="#scenes">أعمالنا</a><a href="#guide" data-en="Guide">الدليل</a></nav><button id="night11" aria-label="Dark mode">☾</button><button id="lang11">EN</button>
 <a class="btn gold" href="#guide">احصل على الدليل</a>
 </div></header><main id="home">
 <section class="hero">
@@ -335,17 +390,47 @@ body:not(.pro10) .hint6,body:not(.pro10) #advanced6,body:not(.pro10) #edit6{disp
 <div class="eyebrow">من صُنّاع نور الأولين</div>
 <h1>خذ مقطعًا صوتيًا،<br><em>واصنع منه ريلًا</em></h1>
 <p>جرّب مشهدًا مجانًا أو حوّل فكرتك إلى برومبت إنجليزي.</p>
-<div class="actions"><a class="btn" href="#try"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg>جرّب الاستوديو</a><a class="textlink" href="#prompts">اكتب برومبت ↓</a></div>
+<div class="actions"><a class="btn" href="#director"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffcf73" d="M4 2L18 10L4 18Z"/></svg><span data-en="Open Director">ابدأ مع المخرج</span></a><a class="textlink" href="#try" data-en="Try a scene ↓">جرّب مشهدًا ↓</a></div>
 </div></div>
 <button id="motion" aria-label="إيقاف حركة الغلاف">Ⅱ</button></section>
-<div class="switch7" aria-label="الأدوات المجانية"><a href="#try">تجربة المشاهد</a><a href="#prompts">مولّد البرومبت</a></div>
+<div class="switch7" aria-label="الأدوات المجانية"><a href="#director" data-en="Director">المخرج</a><a href="#try">تجربة المشاهد</a><a href="#prompts">مولّد البرومبت</a></div>
 <div class="tools10"><button id="pro10" aria-pressed="false">إعدادات المحترف</button><button id="projects10" aria-expanded="false" aria-controls="shelf">مشاريعي</button><a href="#how">كيف أبدأ؟</a></div>
 <div id="shelf" class="wrap" hidden>
 <b>مشاريعي</b> · <span id="saved10" role="status"></span>
 <div class="project10"><input id="name10" maxlength="40" placeholder="اسم المشروع" aria-label="اسم المشروع" style="flex:1;min-width:110px"><button id="store10">حفظ نسخة</button></div>
 <div class="project10"><select id="list10" aria-label="المشاريع المحفوظة"></select><button id="open10">فتح</button><button id="delete10">حذف</button></div>
 <small>تُحفظ المسودة تلقائيًا في هذا المتصفح فقط. أعد إرفاق الصوت عند العودة.</small></div>
-<section class="studio" id="try" aria-label="الاستوديو"><div class="wrap">
+<section class="wrap" id="director" hidden>
+<div class="dintro"><h2>Noor Director</h2><span data-en="From transcript to a timed production prompt">من التفريغ إلى برومبت إنتاج مضبوط بالتوقيت</span></div>
+<div class="dgrid">
+<div class="dcard">
+<h3 data-en="1 · Script or subtitles">١ · النص أو الترجمة</h3>
+<textarea id="dtext" rows="5" dir="auto" maxlength="30000" aria-label="Script" placeholder="كل سطر مشهد" data-hint="One scene per line"></textarea>
+<div class="drow"><button id="dfile" data-en="Import SRT">استيراد SRT</button><input hidden type="file" id="srt" accept=".srt,text/plain"><button id="dexample" data-en="Try an example">جرّب مثالًا</button></div>
+<div class="drow"><label><span data-en="Seconds">الثواني</span><input id="dsec" type="number" min="0.001" max="300" step="any" value="12"></label><label><span data-en="Content">المحتوى</span><select id="dkind"><option value="script" data-en="Exact captions">عبارات حرفية</option><option value="idea" data-en="Visual ideas">أفكار بصرية</option><option value="quran" data-en="Recitation">تلاوة</option></select></label></div>
+<button class="btn" id="dmake" data-en="Build storyboard">قسّم المشاهد</button>
+<small data-en="Up to 150 cues or 5 min. Untimed lines get estimated durations.">حتى ١٥٠ مشهدًا و٥ دقائق. نُقدّر المدة للأسطر بلا توقيت.</small>
+<p role="alert" id="derr"></p>
+<h3 data-en="2 · Style & identity">٢ · الأسلوب والهوية</h3>
+<div class="drow"><select id="dstyle" aria-label="Style"></select><select id="dmodel" aria-label="Tool"><option>ChatGPT</option><option>Claude</option><option>Muse</option></select></div>
+<details><summary data-en="Brand kit">هويتي البصرية</summary>
+<label data-en="Account">الحساب</label><input type="text" id="dhandle" dir="ltr" maxlength="26" placeholder="@yourname">
+<div class="drow"><select id="dfont" aria-label="Font"><option>Amiri</option><option>Tajawal</option></select><select id="dtone" aria-label="Color grade"></select></div>
+<div class="drow"><label data-en="Caption color">لون النص</label><input id="dcolor" type="color" value="#f2cd7e"><button id="dsave" data-en="Save as default">احفظ كافتراضي</button></div>
+<small id="dstatus" role="status"></small></details>
+<h3 data-en="3 · Opening shot">٣ · افتتاحية المقطع</h3><div id="dhooks"></div>
+</div>
+<div class="dcard">
+<h3 data-en="4 · Edit the timeline">٤ · عدّل الخط الزمني</h3>
+<div class="drow"><button id="dsound" data-en="Link audio">اربط صوتًا</button><input hidden id="daudio" type="file" accept="audio/*"><button id="dremove" hidden data-en="Remove audio">إزالة الصوت</button><bdi id="dtotal"></bdi></div>
+<audio controls hidden id="dplayer" preload="metadata"></audio>
+<div id="dtrack" dir="ltr"></div>
+<small data-en="Drag a clip or use the arrows. Tap a time to seek. Audio stays on this device.">اسحب المقطع أو استخدم الأسهم. اضغط التوقيت لسماع الموضع. الصوت يبقى على جهازك.</small>
+<div id="dshots"></div>
+<div class="drow"><button id="dadd" data-en="+ Scene">+ مشهد</button><button id="dexport" data-en="Save SRT">حفظ SRT</button></div>
+<p id="dmsg" role="status"></p>
+<button id="dsend" class="btn" data-en="5 · Create English prompt →">٥ · أنشئ البرومبت بالإنجليزية ←</button>
+</div></div></section><section class="studio" id="try" aria-label="الاستوديو"><div class="wrap">
 <div class="workspace">
 <div class="editor">
 <h3>١ · اختر الأسلوب<button class="moreStyles10" type="button" aria-expanded="false">كل الأساليب</button></h3><div class="styles" role="group" aria-label="أسلوب الإنتاج"></div>
@@ -401,7 +486,7 @@ body:not(.pro10) .hint6,body:not(.pro10) #advanced6,body:not(.pro10) #edit6{disp
 <div class="formTop"><label for="scriptText">٢ · اكتب محتواك</label><button type="button" id="example5">مثال جاهز</button></div>
 <select id="kind6" aria-label="نوع المحتوى"><option value="script">نص يظهر على الشاشة</option><option value="quran">تلاوة قرآنية</option><option value="idea">فكرة أريد تحويلها لمشاهد</option></select>
 <div class="help6">كل سطر مشهد. جرّب فكرة من المكتبة أو اكتب نصّك.</div>
-<textarea id="scriptText" dir="auto" rows="4" maxlength="3200" placeholder="مع كل موجةٍ بداية&#10;ومع كل فجرٍ أمل"></textarea>
+<textarea id="scriptText" dir="auto" rows="4" maxlength="60000" placeholder="مع كل موجةٍ بداية&#10;ومع كل فجرٍ أمل"></textarea>
 <div class="formTop"><button type="button" id="loadScene">استخدم مشهدي</button><span id="count5"></span></div>
 <details class="hint6"><summary>توقيت ووصف اختياري</summary><p>اكتب الثواني قبل كل سطر، وأضف توجيهك بعد العلامة | إن رغبت.</p><bdi dir="ltr">0–3.5</bdi> تشرق الشمس | لقطة من خلف الجبل<br><bdi dir="ltr">3.5–7</bdi> تحلّق الطيور</details>
 <div class="pair"><label>٣ · اختر الأداة<select id="model" dir="ltr"><option>ChatGPT</option><option>Claude</option><option>Muse</option></select></label>
@@ -424,7 +509,7 @@ body:not(.pro10) .hint6,body:not(.pro10) #advanced6,body:not(.pro10) #edit6{disp
 <section class="pad guide" id="guide"><div class="wrap">
 <h2>دليل صناعة الريلز</h2>
 <p class="lead">٣٢ صفحة مصوّرة · ١٥ برومبت · ٤ مشاريع للتطبيق</p>
-<div class="offers">
+<details id="parts11"><summary data-en="Explore the bundle files">وش داخل الحزمة؟</summary><select aria-label="Bundle files" id="part11"></select><p id="partInfo"></p></details><div class="offers">
 <a href="https://ko-fi.com/s/9ce343364f"><span class="tag">النسخة العربية</span><strong>$7.99</strong><span>شراء عبر Ko-fi ↗</span></a>
 <a href="https://ko-fi.com/s/41b12e6b64"><span class="tag">English version</span><strong>$7.99</strong><span>Buy on Ko-fi ↗</span></a>
 <a class="best" href="https://ko-fi.com/s/b645c2bb0b"><span class="tag">النسختان معًا · وفّر $3.99</span><strong>$11.99</strong><span>شراء عبر Ko-fi ↗</span></a>
@@ -449,12 +534,14 @@ body:not(.pro10) .hint6,body:not(.pro10) #advanced6,body:not(.pro10) #edit6{disp
 <canvas width="750" height="330" id="sample" aria-label="مثال بصري لمراحل تحويل عبارة إلى مشهد"></canvas>
 <div aria-live="polite"><h3 id="topic"></h3><p id="ask"></p></div>
 <div class="example"><button class="textlink" id="copyStep">انسخ الأمر</button><button id="nextStep">الخطوة التالية ←</button></div><a id="lessonAction" href="#prompts">افتح المولّد ←</a></div></div></details>
+<details id="clients11"><summary data-en="Made by readers">أعمال المشترين</summary><div id="readers11"></div><p data-en="Made a reel with the guide? Send the reel link, your credit and permission to feature it here.">طبّقت الدليل؟ أرسل رابط الريل واسم حسابك وموافقتك على عرضه هنا.</p><a class="textlink" href="https://www.instagram.com/nooralawwaleen/" data-en="Submit on Instagram ↗">شارك عملك عبر إنستغرام ↗</a></details>
 <details id="faq"><summary>الشراء والمساعدة</summary>
 <p>فكّ ضغط الحزمة وافتح <bdi>00-START.html</bdi> على الكمبيوتر. اشتراكات الأدوات والصوت غير مشمولة.</p>
 <p>تحتاج مساعدة بعد الشراء؟ أرسل كلمة «مساعدة» <a href="https://www.instagram.com/nooralawwaleen/">على الخاص في إنستغرام</a>.</p>
 </details>
 </div>
-</main>
+<button id="install11" data-en="Install Noor Studio">ثبّت استوديو نور</button><p id="installHelp" hidden data-en="On iPhone, open in Safari, tap Share, then Add to Home Screen. On Android, use Install app in the browser menu.">على الآيفون افتح الموقع في سفاري ثم اضغط مشاركة واختَر إضافة إلى الشاشة الرئيسية. على أندرويد اختر تثبيت التطبيق من قائمة المتصفح.</p>
+<aside hidden id="upsell11"><a href="#guide" data-en="Explore the guide · $7.99">اكتشف الدليل · $7.99</a><button aria-label="Close" id="hide11">×</button></aside></main>
 <footer><div class="wrap">
 <span>© نور الأولين · Noor Al-Awwaleen</span>
 <span><a href="https://www.instagram.com/nooralawwaleen/">إنستغرام ↗</a> · <a href="https://ko-fi.com/nooralawwaleen/shop">المكتبة المجانية ↗</a> · <a href="https://athar-phi-lake.vercel.app">أَثَر ↗</a></span>
@@ -469,8 +556,33 @@ body:not(.pro10) .hint6,body:not(.pro10) #advanced6,body:not(.pro10) #edit6{disp
 <dialog id="recordBox" aria-labelledby="recordTitle"><h3 id="recordTitle">جاري تجهيز الفيديو</h3><progress id="meter" max="1" value="0"></progress><p id="recordNote"></p><div><a class="btn" id="downloadClip" hidden>تنزيل الفيديو</a><button id="cancelClip">إلغاء</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const state={scene:'sea',color:'#f2cd7e',caption:'مع كل موجةٍ بداية',handle:'@nooralawwaleen',dur:6,playing:true,t:0};
-const captions={sea:'مع كل موجةٍ بداية',baghdad:'حين نامت بغداد',seed:'بذرةٌ صغيرة… وأثرٌ كبير',duha:'وَالضُّحَىٰ'};
+function storage11(k,d=null){try{return JSON.parse(localStorage.getItem('noor11'+k))??d}catch{return d}}
+let EN=new URLSearchParams(location.search).get('lang')==='en'||(!new URLSearchParams(location.search).has('lang')&&storage11('lang')==='en');
+const tr=(a,b)=>EN?b:a;
+document.documentElement.lang=EN?'en':'ar';document.documentElement.dir=EN?'ltr':'rtl';
+if(EN){
+ const words={"استوديو نور | جرّب صناعة ريل بالصوت والصورة وتعلّم مع نور الأولين": "Noor Studio – Make a reel with Noor Al-Awwaleen", "استوديو نور": "Noor Studio", "الاستوديو": "Studio", "مولّد البرومبت": "Prompt maker", "أعمالنا": "Our work", "احصل على الدليل": "Get the guide", "من صُنّاع نور الأولين": "By Noor Al-Awwaleen", "خذ مقطعًا صوتيًا،": "Start with audio.", "واصنع منه ريلًا": "Create a reel.", "جرّب مشهدًا مجانًا أو حوّل فكرتك إلى برومبت إنجليزي.": "Try a scene for free or turn your idea into a detailed English prompt.", "جرّب الاستوديو": "Try the studio", "اكتب برومبت ↓": "Write a prompt ↓", "تجربة المشاهد": "Scenes", "إعدادات المحترف": "Pro settings", "مشاريعي": "My projects", "كيف أبدأ؟": "How it works", "حفظ نسخة": "Save copy", "فتح": "Open", "حذف": "Delete", "تُحفظ المسودة تلقائيًا في هذا المتصفح فقط. أعد إرفاق الصوت عند العودة.": "Drafts stay in this browser. Reattach audio when you return.", "١ · اختر الأسلوب": "1 · Choose a style", "كل الأساليب": "All styles", "٢ · اختر المشهد": "2 · Pick a scene", "رحلة البحر": "At sea", "بغداد": "Baghdad", "البذرة": "Seed", "الضحى": "Dawn", "عبارتك": "Your caption", "أضف صوتًا": "Add audio", "إزالة": "Remove", "اختياري · يبقى الملف على جهازك": "Optional · Your file stays on this device", "بداية الصوت": "Audio start", "الخط والكاميرا والألوان": "Font, camera and color", "الخط": "Font", "تلقائي": "Auto", "أميري": "Amiri", "تجوال": "Tajawal", "الكاميرا": "Camera", "الأصلية": "Original", "اقتراب هادئ": "Push in", "ابتعاد هادئ": "Pull back", "تتبّع أفقي": "Pan", "طابع المشهد": "Color grade", "الأصلي": "Original", "دفء الغروب": "Sunset warmth", "ضوء القمر": "Moonlight", "حبر قديم": "Vintage ink", "ألوان هادئة": "Pastel", "سينمائي": "Cinematic", "أبيض وأسود": "Monochrome", "ضباب الصباح": "Morning mist", "زمردي": "Emerald", "وردي": "Rose", "نحاسي": "Copper", "ألوان زاهية": "Vivid", "اسم حسابك": "Your handle", "لون العبارة": "Caption color", "مدة الحركة": "Duration", "تصدير فيديو": "Export video", "برومبت المشهد ↓": "Scene prompt ↓", "حفظ PNG": "Save PNG", "إعادة ضبط": "Reset", "حتى ١٠ ثوانٍ · 540×960 · الصيغة حسب المتصفح": "Up to 10 s · 540×960 · Format varies by browser", "معاينة 9:16": "9:16 preview", "مكتبة البرومبتات · ٣٢ فكرة جاهزة": "Prompt library · 32 ideas", "تأملات دينية": "Reflections", "تاريخ وحضارة": "History", "علوم وتعليم": "Science", "قصص قصيرة": "Short stories", "اختر فكرة لفتح مشاهدها وتعديلها قبل النسخ.": "Pick an idea to edit its shots before copying.", "١ · اختر أسلوب الإنتاج": "1 · Pick a style", "كبّر المثال": "Enlarge", "٢ · اكتب محتواك": "2 · Enter your script", "مثال جاهز": "Example", "نص يظهر على الشاشة": "On-screen captions", "تلاوة قرآنية": "Quran recitation", "فكرة أريد تحويلها لمشاهد": "Visual concepts", "كل سطر مشهد. جرّب فكرة من المكتبة أو اكتب نصّك.": "One shot per line. Start with a library idea or write your own.", "استخدم مشهدي": "Use my scene", "توقيت ووصف اختياري": "Optional timing and notes", "اكتب الثواني قبل كل سطر، وأضف توجيهك بعد العلامة | إن رغبت.": "Add seconds before each line and optional direction after the vertical bar.", "تشرق الشمس | لقطة من خلف الجبل": "Sunrise behind a ridge", "تحلّق الطيور": "Birds take flight", "٣ · اختر الأداة": "3 · Choose a tool", "المدة بالثواني": "Seconds", "المقاس والحركة والهوية": "Format, pace and identity", "المقاس": "Format", "ريل عمودي 1080x1920": "Vertical 1080x1920", "يوتيوب أفقي 1920x1080": "Landscape 1920x1080", "منشور مربع 1080x1080": "Square 1080x1080", "الحركة": "Pace", "انسيابية": "Smooth", "سريعة": "Fast", "هادئة": "Calm", "الجمهور والهدف والتفاصيل": "Audience, goals and details", "اختياري": "Optional", "هوية نور الأولين وضوابط المحتوى الديني": "Noor identity and religious content guidelines", "توليد البرومبت بالإنجليزية": "Generate English prompt", "برومبت قابل للتعديل": "Editable prompt", "قارن مع برومبت بسيط": "Compare with a basic prompt", "قبل التحسين": "Before", "بعد التحسين ↓": "After ↓", "نسخ البرومبت": "Copy prompt", "حفظ TXT ↓": "Save TXT ↓", "دليل صناعة الريلز": "The Reel Production Guide", "٣٢ صفحة مصوّرة · ١٥ برومبت · ٤ مشاريع للتطبيق": "32 illustrated pages · 15 prompts · 4 projects", "النسخة العربية": "Arabic edition", "شراء عبر Ko-fi ↗": "Buy on Ko-fi ↗", "النسختان معًا · وفّر $3.99": "Both editions · Save $3.99", "دفعة واحدة عبر Ko-fi · تحميل مباشر": "One-time payment via Ko-fi · Direct download", "شاهد أعمالنا على إنستغرام": "Our work on Instagram", "اضغط الغلاف للمشاهدة أو جرّب برومبت مقترحًا مستوحى من موضوع الريل.": "Open a reel or try a suggested prompt inspired by its theme.", "كيف نصنع الريل؟": "How to create a reel", "تفريغ الصوت": "Transcribe audio", "كتابة وصف المشهد": "Direct a scene", "تحريك المشهد": "Animate", "المونتاج والنشر": "Edit and publish", "مثال تطبيقي": "Worked example", "انسخ الأمر": "Copy instructions", "الخطوة التالية ←": "Next step →", "افتح المولّد ←": "Open prompt maker →", "الشراء والمساعدة": "Purchase and support", "فكّ ضغط الحزمة وافتح": "Unzip the bundle and open", "على الكمبيوتر. اشتراكات الأدوات والصوت غير مشمولة.": "on a computer. Audio and subscriptions are separate.", "تحتاج مساعدة بعد الشراء؟ أرسل كلمة «مساعدة»": "Need support? Send “مساعدة”", "على الخاص في إنستغرام": "via Instagram DM", "© نور الأولين · Noor Al-Awwaleen": "© Noor Al-Awwaleen", "إنستغرام ↗": "Instagram ↗", "المكتبة المجانية ↗": "Free library ↗", "أَثَر ↗": "Athar ↗", "العودة للأعلى ↑": "Back to top ↑", "تحميل المرجع": "Download reference", "استخدم هذا الأسلوب": "Use this style", "جاري تجهيز الفيديو": "Preparing your video", "تنزيل الفيديو": "Download video", "إلغاء": "Cancel", "مع كل موجةٍ بداية": "Every wave is a new beginning", "حين نامت بغداد": "When Baghdad slept", "بذرةٌ صغيرة… وأثرٌ كبير": "A small seed, a lasting impact", "وَالضُّحَىٰ": "Morning light", "ابدأ في Muse مع الصوت المرفق": "Start with the audio in Muse", "انقل النص والتوقيت إلى ChatGPT": "Send the timed transcript to ChatGPT", "أرسل الوصف إلى ChatGPT أو Claude": "Send your brief to ChatGPT or Claude", "أرفق المشهد والصوت في Muse": "Attach the scene and audio in Muse", "أدخل التفريغ في المولّد ←": "Enter your transcript →", "جرّب وصفًا جاهزًا ←": "Try a sample brief →", "جرّب الحركة والتصدير ←": "Try animation and export →", "استكشف الدليل الكامل ←": "Explore the complete guide →", "من البداية ↺": "Restart ↺", "تم النسخ ✓": "Copied ✓", "انسخ النص التالي": "Copy this text", "تشغيل حركة الغلاف": "Play cover animation", "إيقاف حركة الغلاف": "Pause cover animation", "اختر مقطعًا أصغر من ١٦ ميغابايت.": "Choose a clip under 16 MB.", "جارٍ تجهيز الموجة الصوتية…": "Preparing waveform…", "اختر ملفًا مدته من ثانية إلى ٣ دقائق.": "Choose audio between 1 and 180 seconds.", "تغيير الصوت": "Change audio", "تعذّر فتح الملف. جرّب MP3 أو WAV قصيرًا.": "Try a short MP3 or WAV file.", "توقف التصدير لأن الصفحة غير ظاهرة. أعد المحاولة واتركها مفتوحة.": "Export stopped. Keep the tab visible and try again.", "إغلاق": "Close", "تجهيز الفيديو": "Preparing video", "اترك هذه الصفحة مفتوحة حتى يكتمل التسجيل.": "Keep this tab open until recording ends.", "تعذّر التسجيل. جرّب متصفحًا آخر.": "Recording failed. Try another browser.", "لم ينتج المتصفح فيديو. جرّب متصفحًا آخر.": "No video was produced. Try another browser.", "مشهدك جاهز": "Your clip is ready", "فيديو مع الصوت المختار": "Video with selected audio", "فيديو صامت": "Silent video", "التسجيل غير متاح هنا. جرّب متصفحًا حديثًا أو احفظ صورة PNG.": "Use a recent browser to record, or save a PNG.", "قص ورقي": "Paper", "القص الورقي السينمائي": "Cinematic paper cut", "موشن": "Motion", "موشن جرافيك": "Motion graphics", "قصصي": "Story", "الرسوم القصصية": "Watercolor storybook", "يدوي": "Ink", "الرسم اليدوي": "Whiteboard drawing", "ثلاثي الأبعاد": "3D", "السينما ثلاثية الأبعاد": "Cinematic 3D", "أنمي": "Anime", "أنمي سينمائي": "Cinematic anime", "ظلال": "Shadow", "سينما الظلال": "Shadow cinema", "اضغط توليد لتطبيق الأسلوب على نسخة جديدة.": "Generate again to apply the new style.", " / 150 مشهد": " / 150 scenes", "المدة من آخر توقيت كتبته": "Duration from last time code", "توقيت تقديري": "Estimated timing", "اكتب فكرة أو عبارة في كل سطر.": "Enter a line or idea for each shot.", "استخدم ١٥٠ مشهدًا أو أقل.": "Use up to 150 shots.", "اكتب بداية ونهاية لكل سطر بالثواني، بالترتيب ومن دون تداخل.": "Enter non-overlapping start and end times for every line.", "أضف ثانية لكل سطر على الأقل أو اكتب التوقيت يدويًا.": "Allow at least one second per line or enter exact times.", "اختر مدة حتى ٣٠٠ ثانية.": "Choose a duration up to 300 seconds.", "صحّح المدخلات لتحديث النتيجة.": "Check the input to refresh the result.", "استبدال تعديلاتك بالبرومبت الجديد؟": "Replace your edits with the new prompt?", "أرفق موادك في Muse والصق البرومبت.": "Attach your materials in Muse and paste the prompt.", "انسخ البرومبت والصقه في ": "Paste the prompt in ", " لإنشاء المشهد.": " to create the scene.", "استخدمنا توقيتك كما كتبته.": "Your time codes are preserved.", "راجع التوقيت التقديري مع الصوت قبل النشر.": "Check estimated timing against your audio.", "تسقط بذرة صغيرة في التربة\\nتهطل الأمطار فتشقّ طريقها إلى الضوء\\nوتكبر يومًا بعد يوم حتى تصبح شجرة": "A seed falls into the soil\\nRain brings it to the light\\nDay after day it grows into a tree", "تسقط بذرة صغيرة": "A seed falls", "حفظنا تعديلك هنا. اضغط توليد لاستبداله.": "Your edits are preserved. Generate to replace them.", "سيشمل النسخ والحفظ تعديلاتك.": "Copying and saving will include your edits.", "عرض أقل": "Show less", "استبدال البرومبت المعدّل بهذا المثال؟": "Replace your edits with this example?", " · ١٢ ثانية": " · 12 s", "جرّب أسلوب ": "Try ", "استبدال البرومبت المعدّل بمثال الدرس؟": "Replace edits with the lesson example?", "محترف ✓ · العودة للمبتدئ": "Pro ✓ · Switch to basic", "حُفظت المسودة": "Draft saved", "تعذّر الحفظ في المتصفح": "Browser storage unavailable", "نسخة معدّلة محفوظة على الجهاز": "Edited draft saved locally", "لا توجد نسخ محفوظة": "No saved projects", "استعدنا المسودة": "Draft restored", "تعذّر فتح المسودة": "Draft unavailable", "حُفظت نسخة": "Copy saved", "فتح النسخة محل المسودة الحالية؟ احفظ نسخة من المسودة أولًا إذا كنت تريد الاحتفاظ بها.": "Replace your draft? Save a copy first to keep it.", "حذف النسخة «": "Delete “", "»؟": "”?", "مشروع ": "Project ", "فرّغ المقطع كما سمعته. ضع وقت البداية والنهاية بالثواني أمام كل عبارة، وعلّم أي كلمة غير واضحة للمراجعة. اقترح مشهدًا يعبّر عن كل عبارة.": "Transcribe each phrase with start and end times. Mark uncertain words and suggest a matching visual.", "حوّل عبارة «مع كل موجةٍ بداية» إلى مشهد مدته ٦ ثوانٍ. ابدأ بسفينة وسط الموج، ثم اكشف ضوء الفجر تدريجيًا. حدّد حركة الكاميرا وتوقيت ظهور العبارة.": "Direct a six-second scene from a boat in the waves to a dawn reveal. Specify camera and caption timing.", "أنشئ ملف HTML واحدًا للعرض الرأسي 1080×1920. حرّك سفينة شراعية فوق أمواج ورقية عند الفجر. أظهر «مع كل موجةٍ بداية» بخط أميري. اجعل المشهد صامتًا ومدته ٦ ثوانٍ مع تحكّم في التوقيت.": "Build a silent 1080×1920 HTML animation with paper waves, a moving boat and playback controls.", "طابق المشهد مع الصوت الأصلي من ثانية ٠ إلى ٦. تأكد أن العبارة تظهر مع بداية نطقها، وأن النص بعيد عن أزرار الريلز. جهّز معاينة عمودية للمراجعة قبل النشر.": "Sync the clip to the original audio, check safe areas and request a vertical review cut before publishing."};
+ const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+ let node;while(node=walker.nextNode()){if(node.parentElement.closest('script,style'))continue;const x=node.nodeValue.trim();if(Object.hasOwn(words,x))node.nodeValue=node.nodeValue.replace(x,words[x])}
+ $$('[data-en]').forEach(x=>x.textContent=x.dataset.en);
+ $$('[data-hint]').forEach(x=>x.placeholder=x.dataset.hint);
+ $$('[aria-label],[alt],[placeholder]').forEach(x=>{for(const k of ['aria-label','alt','placeholder'])if(x.hasAttribute(k)){const v=x.getAttribute(k);if(words[v])x.setAttribute(k,words[v]);else if(/[ء-ي]/.test(v))x.setAttribute(k,k==='alt'?'Instagram reel cover':x.id==='extra5'?'Audience, tone and closing line':x.id==='scriptText'?'One shot per line':x.id==='name10'?'Project name':x.textContent.trim().slice(0,35)||x.id||'Noor Studio')}});
+ $('#lang11').textContent='عربي';$('#caption').value='Every wave is a new beginning';
+}
+function dark11(on){document.body.classList.toggle('dark11',on);$('#night11').textContent=on?'☀':'☾';$('#night11').setAttribute('aria-pressed',on);$('meta[name="theme-color"]').content=on?'#112e33':'#fff7e5'}
+dark11(storage11('dark',false));
+$('#night11').onclick=()=>{const on=!document.body.classList.contains('dark11');dark11(on);keep11('dark',on)};
+$('#lang11').onclick=()=>{keep11('lang',EN?'ar':'en');save10();remember11();const url=new URL(location.href);url.searchParams.set('lang',EN?'ar':'en');location.assign(url)};
+let offered11=false;
+function offer11(){if(offered11||storage11('offer',0)>Date.now())return;offered11=true;$('#upsell11').hidden=false;setTimeout(()=>$('#upsell11').hidden=true,12500)}
+$('#hide11').onclick=()=>{$('#upsell11').hidden=true;keep11('offer',Date.now()+86400000)};
+let install11;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();install11=e});
+$('#install11').onclick=async()=>{if(!install11){$('#installHelp').hidden=!$('#installHelp').hidden;return}await install11.prompt();install11=null};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#install11').hidden=true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>$('#install11').hidden=true);
+const state={scene:'sea',color:'#f2cd7e',caption:(EN?'Every wave is a new beginning':'مع كل موجةٍ بداية'),handle:'@nooralawwaleen',dur:6,playing:true,t:0};
+const captions={sea:(EN?'Every wave is a new beginning':'مع كل موجةٍ بداية'),baghdad:(EN?'When Baghdad slept':'حين نامت بغداد'),seed:(EN?'A small seed, a lasting impact':'بذرةٌ صغيرة… وأثرٌ كبير'),duha:(EN?'Morning light':'وَالضُّحَىٰ')};
 function sky(c,w,h,stops){const g=c.createLinearGradient(0,0,0,h);stops.forEach((s,i)=>g.addColorStop(i/(stops.length-1),s));c.fillStyle=g;c.fillRect(0,0,w,h)}
 function stars(c,w,h,t,n){c.fillStyle='#ffe9b0';for(let i=0;i<n;i++){const x=(i*173)%w,y=(i*97)%(h*.45),r=1+((i*7)%3),a=.35+.65*Math.abs(Math.sin(t*3+i));c.globalAlpha=a;c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.globalAlpha=1}
 function moon(c,x,y,r){c.fillStyle='#ffe9b0';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle='rgba(6,34,43,.92)';c.beginPath();c.arc(x+r*.45,y-r*.25,r*.85,0,7);c.fill()}
@@ -550,24 +662,24 @@ function render(cv,t,withText){
 const main=$("#scene");
 const filters=['none','sepia(.3) saturate(1.5)','hue-rotate(168deg) saturate(.65) brightness(.85)','grayscale(1) sepia(.65)','saturate(.6) brightness(1.1)','contrast(1.3) brightness(.8) saturate(1.15)','grayscale(1) contrast(1.15)','brightness(1.18) contrast(.75)','hue-rotate(92deg) saturate(.8)','hue-rotate(-65deg) saturate(.8)','sepia(.75) contrast(1.2) saturate(1.7)','saturate(1.9) contrast(1.08)'];
 const steps=[
- ['ابدأ في Muse مع الصوت المرفق','فرّغ المقطع كما سمعته. ضع وقت البداية والنهاية بالثواني أمام كل عبارة، وعلّم أي كلمة غير واضحة للمراجعة. اقترح مشهدًا يعبّر عن كل عبارة.'],
- ['انقل النص والتوقيت إلى ChatGPT','حوّل عبارة «مع كل موجةٍ بداية» إلى مشهد مدته ٦ ثوانٍ. ابدأ بسفينة وسط الموج، ثم اكشف ضوء الفجر تدريجيًا. حدّد حركة الكاميرا وتوقيت ظهور العبارة.'],
- ['أرسل الوصف إلى ChatGPT أو Claude','أنشئ ملف HTML واحدًا للعرض الرأسي 1080×1920. حرّك سفينة شراعية فوق أمواج ورقية عند الفجر. أظهر «مع كل موجةٍ بداية» بخط أميري. اجعل المشهد صامتًا ومدته ٦ ثوانٍ مع تحكّم في التوقيت.'],
- ['أرفق المشهد والصوت في Muse','طابق المشهد مع الصوت الأصلي من ثانية ٠ إلى ٦. تأكد أن العبارة تظهر مع بداية نطقها، وأن النص بعيد عن أزرار الريلز. جهّز معاينة عمودية للمراجعة قبل النشر.']
+ [(EN?'Start with the audio in Muse':'ابدأ في Muse مع الصوت المرفق'),(EN?'Transcribe each phrase with start and end times. Mark uncertain words and suggest a matching visual.':'فرّغ المقطع كما سمعته. ضع وقت البداية والنهاية بالثواني أمام كل عبارة، وعلّم أي كلمة غير واضحة للمراجعة. اقترح مشهدًا يعبّر عن كل عبارة.')],
+ [(EN?'Send the timed transcript to ChatGPT':'انقل النص والتوقيت إلى ChatGPT'),(EN?'Direct a six-second scene from a boat in the waves to a dawn reveal. Specify camera and caption timing.':'حوّل عبارة «مع كل موجةٍ بداية» إلى مشهد مدته ٦ ثوانٍ. ابدأ بسفينة وسط الموج، ثم اكشف ضوء الفجر تدريجيًا. حدّد حركة الكاميرا وتوقيت ظهور العبارة.')],
+ [(EN?'Send your brief to ChatGPT or Claude':'أرسل الوصف إلى ChatGPT أو Claude'),(EN?'Build a silent 1080×1920 HTML animation with paper waves, a moving boat and playback controls.':'أنشئ ملف HTML واحدًا للعرض الرأسي 1080×1920. حرّك سفينة شراعية فوق أمواج ورقية عند الفجر. أظهر «مع كل موجةٍ بداية» بخط أميري. اجعل المشهد صامتًا ومدته ٦ ثوانٍ مع تحكّم في التوقيت.')],
+ [(EN?'Attach the scene and audio in Muse':'أرفق المشهد والصوت في Muse'),(EN?'Sync the clip to the original audio, check safe areas and request a vertical review cut before publishing.':'طابق المشهد مع الصوت الأصلي من ثانية ٠ إلى ٦. تأكد أن العبارة تظهر مع بداية نطقها، وأن النص بعيد عن أزرار الريلز. جهّز معاينة عمودية للمراجعة قبل النشر.')]
 ];
 let current=0;
 function lesson(i){
  current=i;
- const link=$('#lessonAction');link.href=['#prompts','#prompts','#try','#guide'][i];link.textContent=['أدخل التفريغ في المولّد ←','جرّب وصفًا جاهزًا ←','جرّب الحركة والتصدير ←','استكشف الدليل الكامل ←'][i];
+ const link=$('#lessonAction');link.href=['#prompts','#prompts','#try','#guide'][i];link.textContent=[(EN?'Enter your transcript →':'أدخل التفريغ في المولّد ←'),(EN?'Try a sample brief →':'جرّب وصفًا جاهزًا ←'),(EN?'Try animation and export →':'جرّب الحركة والتصدير ←'),(EN?'Explore the complete guide →':'استكشف الدليل الكامل ←')][i];
  $('#number').textContent='0'+(i+1)+' / 04';$('#topic').textContent=steps[i][0];$('#ask').textContent=steps[i][1];
  $$('.lessons button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
- $('#nextStep').textContent=i===3?'من البداية ↺':'الخطوة التالية ←';
+ $('#nextStep').textContent=i===3?(EN?'Restart ↺':'من البداية ↺'):(EN?'Next step →':'الخطوة التالية ←');
 }
 $$('.lessons button').forEach((b,i)=>b.onclick=()=>lesson(i));
 $('#nextStep').onclick=()=>lesson((current+1)%4);lesson(0);
 async function copyText(text,button){
- try{await navigator.clipboard.writeText(text);if(!button.dataset.label)button.dataset.label=button.textContent;button.textContent='تم النسخ ✓';setTimeout(()=>button.textContent=button.dataset.label,1800)}
- catch{window.prompt('انسخ النص التالي',text)}
+ try{await navigator.clipboard.writeText(text);if(!button.dataset.label)button.dataset.label=button.textContent;button.textContent=(EN?'Copied ✓':'تم النسخ ✓');setTimeout(()=>button.textContent=button.dataset.label,1800)}
+ catch{window.prompt((EN?'Copy this text':'انسخ النص التالي'),text)}
 }
 const tutorialPrompts=[
  'Transcribe the attached recording verbatim. Preserve all Arabic vowels, words and pauses. Return one line per phrase in the format 0.00–2.50 followed by the exact words. Mark uncertain audio for manual review and never fill in missing words.',
@@ -578,7 +690,7 @@ const tutorialPrompts=[
 $('#copyStep').onclick=()=>copyText(tutorialPrompts[current],$('#copyStep'));
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(reduce){state.playing=false;state.t=.78;$('#play').textContent='▶';$('#motion').hidden=true}
-$('#motion').onclick=()=>{const a=$('.art').getAnimations({subtree:true}),pause=a[0]?.playState==='running';a.forEach(x=>pause?x.pause():x.play());$('#motion').textContent=pause?'▶':'Ⅱ';$('#motion').setAttribute('aria-label',pause?'تشغيل حركة الغلاف':'إيقاف حركة الغلاف')};
+$('#motion').onclick=()=>{const a=$('.art').getAnimations({subtree:true}),pause=a[0]?.playState==='running';a.forEach(x=>pause?x.pause():x.play());$('#motion').textContent=pause?'▶':'Ⅱ';$('#motion').setAttribute('aria-label',pause?(EN?'Play cover animation':'تشغيل حركة الغلاف'):(EN?'Pause cover animation':'إيقاف حركة الغلاف'))};
 const sample=$('#sample'),ctx=sample.getContext('2d');
 function showExample(t){
  const c=ctx;c.save();c.fillStyle='#061e29';c.fillRect(0,0,750,330);
@@ -589,7 +701,7 @@ function showExample(t){
  for(let i=0;i<93;i++){const h=7+Math.abs(Math.sin(i*3.7)*Math.cos(i*.25))*80;c.fillStyle=i<93*t?'#ffd472':'#66969a';c.fillRect(i*8,265-h/2,5,h)}
  }
  c.textAlign='center';c.fillStyle='#fff7db';c.shadowColor='#032228';c.shadowBlur=8;c.font='bold 48px Amiri';c.lineWidth=5;c.strokeStyle='#04252caa';
- if(current!==1){let str='مع كل موجةٍ بداية';c.strokeText(str,375,135);c.fillText(str,375,135)}
+ if(current!==1){let str=(EN?'Every wave is a new beginning':'مع كل موجةٍ بداية');c.strokeText(str,375,135);c.fillText(str,375,135)}
  c.restore();
 }
 let last=0,lastStill='';
@@ -621,7 +733,7 @@ $$('.swatches button').forEach(b=>b.onclick=()=>{state.color=b.dataset.color;$$(
 $('#length').oninput=()=>{if(source)pauseStudio();syncTrim()};
 $('#scrub').oninput=e=>{if(state.playing)$('#play').click();state.t=+e.target.value};
 $('#play').onclick=()=>state.playing?pauseStudio():startStudio();
-$('#reset').onclick=()=>{$('#cam10').selectedIndex=$('#font10').selectedIndex=0;clearAudio();setStyle(0);$('#feedback').textContent='';$('#tone').selectedIndex=0;$('.choices button').click();$('.swatches button').click();$('#length').value=6;$('#length').oninput({target:$('#length')});state.t=0;state.caption=captions[state.scene];$('#caption').value=state.caption;state.handle='@nooralawwaleen';$('#handle').value=state.handle};
+$('#reset').onclick=()=>{$('#cam10').selectedIndex=$('#font10').selectedIndex=0;clearAudio();setStyle(0);$('#feedback').textContent='';$('#tone').selectedIndex=0;$('.choices button').click();$('.swatches button').click();$('#length').value=6;$('#length').oninput({target:$('#length')});state.t=0;state.caption=captions[state.scene];$('#caption').value=state.caption;state.handle='@nooralawwaleen';$('#handle').value=state.handle;importBrand11(storage11('brand'))};
 $('#save').onclick=async()=>{await document.fonts.ready;render(main,state.t,true);const a=document.createElement('a');a.download='noor-studio-'+state.scene+'.png';a.href=main.toDataURL('image/png');a.click()};
 $$('.cover').forEach(b=>b.onclick=()=>{$$('.cover').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#coverNote').textContent=b.dataset.note});
 let ac,buffer,source,startAt=0,recording=null,job=0,downloadURL,peaks=[];
@@ -653,25 +765,25 @@ function clearAudio(){
  job++;pauseStudio();buffer=null;peaks=[];state.t=0;
  $('#length').max=10;$('#length').min=3;$('#length').step=1;$('#offset').value=0;
  $('#trim').hidden=$('#drop').hidden=true;$('#audioFile').value='';
- $('#pick span').textContent='أضف صوتًا';note('اختياري · يبقى الملف على جهازك');syncTrim();
+ $('#pick span').textContent=(EN?'Add audio':'أضف صوتًا');note((EN?'Optional · Your file stays on this device':'اختياري · يبقى الملف على جهازك'));syncTrim();
 }
 $('#pick').onclick=()=>$('#audioFile').click();$('#drop').onclick=clearAudio;
 $('#audioFile').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  clearAudio();const id=job;
- if(file.size>16*1024*1024){note('اختر مقطعًا أصغر من ١٦ ميغابايت.');return}
- note('جارٍ تجهيز الموجة الصوتية…');
+ if(file.size>16*1024*1024){note((EN?'Choose a clip under 16 MB.':'اختر مقطعًا أصغر من ١٦ ميغابايت.'));return}
+ note((EN?'Preparing waveform…':'جارٍ تجهيز الموجة الصوتية…'));
  try{
   ac??=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
   const data=await ac.decodeAudioData(await file.arrayBuffer());if(job!==id||recording)return;
-  if(data.duration<1||data.duration>180){note('اختر ملفًا مدته من ثانية إلى ٣ دقائق.');return}
+  if(data.duration<1||data.duration>180){note((EN?'Choose audio between 1 and 180 seconds.':'اختر ملفًا مدته من ثانية إلى ٣ دقائق.'));return}
   pauseStudio();buffer=data;state.t=0;
   const samples=buffer.getChannelData(0),block=samples.length/160;
   for(let i=0;i<160;i++){let v=0;for(let j=Math.floor(block*i);j<(i+1)*block;j+=4)v=Math.max(v,Math.abs(samples[j]||0));peaks.push(Math.min(40,2+38*Math.sqrt(v)))}
   $('#length').min=1;$('#length').step=.1;$('#length').max=Math.min(10,Math.floor(data.duration*10)/10);
-  $('#trim').hidden=$('#drop').hidden=false;$('#pick span').textContent='تغيير الصوت';
+  $('#trim').hidden=$('#drop').hidden=false;$('#pick span').textContent=(EN?'Change audio':'تغيير الصوت');
   note(file.name+' · '+data.duration.toFixed(1)+' s');syncTrim();
- }catch{if(job===id)note('تعذّر فتح الملف. جرّب MP3 أو WAV قصيرًا.')}
+ }catch{if(job===id)note((EN?'Try a short MP3 or WAV file.':'تعذّر فتح الملف. جرّب MP3 أو WAV قصيرًا.'))}
 };
 $('#offset').oninput=()=>{pauseStudio();state.t=0;syncTrim()};
 $('#wave').onclick=e=>{$('#offset').value=e.offsetX/e.currentTarget.clientWidth*buffer.duration;$('#offset').oninput()};
@@ -690,10 +802,10 @@ function captureFrame(){
 }
 box.onclose=()=>{stopClip(true);if(downloadURL){URL.revokeObjectURL(downloadURL);downloadURL=null}};
 $('#cancelClip').onclick=()=>box.close();
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseStudio();if(recording){stopClip(true);report('توقف التصدير لأن الصفحة غير ظاهرة. أعد المحاولة واتركها مفتوحة.');$('#cancelClip').textContent='إغلاق'}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseStudio();if(recording){stopClip(true);report((EN?'Export stopped. Keep the tab visible and try again.':'توقف التصدير لأن الصفحة غير ظاهرة. أعد المحاولة واتركها مفتوحة.'));$('#cancelClip').textContent=(EN?'Close':'إغلاق')}}});
 $('#exportClip').onclick=async()=>{
- pauseStudio();$('#downloadClip').hidden=true;$('#recordTitle').textContent='تجهيز الفيديو';$('#meter').value=0;$('#cancelClip').textContent='إلغاء';
- report('اترك هذه الصفحة مفتوحة حتى يكتمل التسجيل.');box.showModal();
+ pauseStudio();$('#downloadClip').hidden=true;$('#recordTitle').textContent=(EN?'Preparing video':'تجهيز الفيديو');$('#meter').value=0;$('#cancelClip').textContent=(EN?'Cancel':'إلغاء');
+ report((EN?'Keep this tab open until recording ends.':'اترك هذه الصفحة مفتوحة حتى يكتمل التسجيل.'));box.showModal();
  let stream;
  try{
   if(buffer)await ac.resume();
@@ -707,31 +819,41 @@ $('#exportClip').onclick=async()=>{
   const mimeType=[sound?'video/mp4;codecs=avc1.42E01E,mp4a.40.2':'video/mp4;codecs=avc1.42E01E',sound?'video/webm;codecs=vp8,opus':'video/webm;codecs=vp8','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
   const rec=new MediaRecorder(stream,{...(mimeType?{mimeType}:{}),videoBitsPerSecond:2500000});
   const parts=[],r={rec,stream,sound};rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-  rec.onerror=()=>{stopClip(true);report('تعذّر التسجيل. جرّب متصفحًا آخر.');$('#cancelClip').textContent='إغلاق'};
+  rec.onerror=()=>{stopClip(true);report((EN?'Recording failed. Try another browser.':'تعذّر التسجيل. جرّب متصفحًا آخر.'));$('#cancelClip').textContent=(EN?'Close':'إغلاق')};
   rec.onstop=()=>{
    if(r.cancel||!box.open)return;
-   $('#cancelClip').textContent='إغلاق';
-   if(!parts.length){report('لم ينتج المتصفح فيديو. جرّب متصفحًا آخر.');return}
+   $('#cancelClip').textContent=(EN?'Close':'إغلاق');
+   if(!parts.length){report((EN?'No video was produced. Try another browser.':'لم ينتج المتصفح فيديو. جرّب متصفحًا آخر.'));return}
    const type=parts[0].type||rec.mimeType,ext=type.includes('mp4')?'mp4':'webm';
    downloadURL=URL.createObjectURL(new Blob(parts,{type}));
    const a=$('#downloadClip');a.href=downloadURL;a.download='Noor-Studio.'+ext;a.hidden=false;
-   $('#recordTitle').textContent='مشهدك جاهز';report((sound?'فيديو مع الصوت المختار':'فيديو صامت')+' · '+ext.toUpperCase()+' · '+state.dur+' s');
+   offer11();$('#recordTitle').textContent=(EN?'Your clip is ready':'مشهدك جاهز');report((sound?(EN?'Video with selected audio':'فيديو مع الصوت المختار'):(EN?'Silent video':'فيديو صامت'))+' · '+ext.toUpperCase()+' · '+state.dur+' s');
   };
   rec.start();r.begin=sound?ac.currentTime:performance.now()/1000;recording=r;
   if(sound)sound.start(r.begin,offset(),state.dur);
- }catch{stopClip(true);stream?.getTracks().forEach(t=>t.stop());report('التسجيل غير متاح هنا. جرّب متصفحًا حديثًا أو احفظ صورة PNG.');$('#cancelClip').textContent='إغلاق'}
+ }catch{stopClip(true);stream?.getTracks().forEach(t=>t.stop());report((EN?'Use a recent browser to record, or save a PNG.':'التسجيل غير متاح هنا. جرّب متصفحًا حديثًا أو احفظ صورة PNG.'));$('#cancelClip').textContent=(EN?'Close':'إغلاق')}
 };
 const switch7=$('.switch7');
 function panels7(move){
- const hash=location.hash;
- if(hash==='#try'||hash==='#prompts'||!hash||hash==='#home'){
+ const hash=location.hash,tool=['#director','#prompts','#try'].includes(hash);
+ $('.hero').hidden=tool;$('#director').hidden=hash!=='#director';
+ $('#try').hidden=hash!=='#try';$('#prompts').hidden=hash!=='#prompts';
+ $('.tools10').hidden=!tool;if(!tool){$('#shelf').hidden=true;$('#projects10').setAttribute('aria-expanded','false')}
+ if(hash!=='#director')$('#dplayer').pause();
+ if(hash!=='#try'&&source)pauseStudio();
+ if(!tool)$('#upsell11').hidden=true;
+ $$('.switch7 a').forEach(a=>a.setAttribute('aria-current',a.hash===hash?'true':'false'));
+ if(move&&hash==='#director')switch7.scrollIntoView({block:'start',behavior:'instant'});
+ if(move&&hash==='#home')window.scrollTo(0,0);
+ 
+ if(hash==='#try'||hash==='#prompts'){
   const prompts=hash==='#prompts';
   if(prompts&&source)pauseStudio();
   $('#try').hidden=prompts;$('#prompts').hidden=!prompts;
   $$('.switch7 a').forEach(a=>a.setAttribute('aria-current',a.hash===(prompts?'#prompts':'#try')?'true':'false'));
   if(move&&['#try','#prompts'].includes(hash))switch7.scrollIntoView({block:'start',behavior:'instant'});
  }
- if(['#scenes','#how','#faq'].includes(hash)){
+ if(['#scenes','#how','#faq','#clients11'].includes(hash)){
   $(hash).open=true;if(move)$(hash).scrollIntoView({block:'start'})
  }
 }
@@ -740,18 +862,18 @@ addEventListener('hashchange',()=>panels7(true));
 document.addEventListener('click',event=>{
  const a=event.target.closest('a[href^="#"]');
  if(!a||event.ctrlKey||event.metaKey||event.shiftKey)return;
- if(['#try','#prompts','#how','#scenes','#faq'].includes(a.hash)){
+ if(['#try','#prompts','#director','#how','#scenes','#faq','#home'].includes(a.hash)){
   event.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);panels7(true)
  }
 });
 addEventListener('load',()=>{if(location.hash)panels7(true)});
 let style=0;
 const looks=[
- ['قص ورقي','القص الورقي السينمائي','طبقات ورق مقصوص وظلال ناعمة وعمق بين المقدمة والخلفية.','ابنِ ثلاث طبقات على الأقل بحواف ورقية وظلال تماس. حرّك المقدمة أسرع من الأفق ومرّر الضوء على الحواف.'],
- ['موشن','موشن جرافيك','أشكال هندسية تتجمّع بإيقاع سريع لتكوّن المشهد.','استخدم شبكة محاذاة وأشكالًا هندسية واضحة. ابنِ العناصر بحركات متتابعة مع تباطؤ عند الوصول، واربط الانتقالات بشكل مشترك.'],
- ['قصصي','الرسوم القصصية','ألوان دافئة وتفاصيل مرسومة بخطوط حبر.','صمّم لوحات كتاب مصوّر بخطوط حبر وألوان مائية وتظليل متقاطع. حافظ على اتساق المكان والشخصيات وحرّك تفاصيل البيئة.'],
- ['يدوي','الرسم اليدوي','تظهر الخطوط تدريجيًا كأنها تُرسم على السبورة أمامك.','استخدم سبورة بيضاء وحبرًا داكنًا ولون إبراز واحدًا. ارسم المسارات تدريجيًا من موضع سن القلم ثم أكمل التفاصيل حسب ترتيب السرد.'],
- ['ثلاثي الأبعاد','السينما ثلاثية الأبعاد','منظور متحرّك وإضاءة سينمائية داخل بيئة المشهد.','ابنِ هندسة ثلاثية الأبعاد فعلية بكاميرا منظور وضوء رئيسي وإضاءة حواف وظلال تماس. حرّك الكاميرا في قوس قصير حول مركز الحدث، وتجنّب تمديد صورة مسطحة.']
+ [(EN?'Paper':'قص ورقي'),(EN?'Cinematic paper cut':'القص الورقي السينمائي'),'طبقات ورق مقصوص وظلال ناعمة وعمق بين المقدمة والخلفية.','ابنِ ثلاث طبقات على الأقل بحواف ورقية وظلال تماس. حرّك المقدمة أسرع من الأفق ومرّر الضوء على الحواف.'],
+ [(EN?'Motion':'موشن'),(EN?'Motion graphics':'موشن جرافيك'),'أشكال هندسية تتجمّع بإيقاع سريع لتكوّن المشهد.','استخدم شبكة محاذاة وأشكالًا هندسية واضحة. ابنِ العناصر بحركات متتابعة مع تباطؤ عند الوصول، واربط الانتقالات بشكل مشترك.'],
+ [(EN?'Story':'قصصي'),(EN?'Watercolor storybook':'الرسوم القصصية'),'ألوان دافئة وتفاصيل مرسومة بخطوط حبر.','صمّم لوحات كتاب مصوّر بخطوط حبر وألوان مائية وتظليل متقاطع. حافظ على اتساق المكان والشخصيات وحرّك تفاصيل البيئة.'],
+ [(EN?'Ink':'يدوي'),(EN?'Whiteboard drawing':'الرسم اليدوي'),'تظهر الخطوط تدريجيًا كأنها تُرسم على السبورة أمامك.','استخدم سبورة بيضاء وحبرًا داكنًا ولون إبراز واحدًا. ارسم المسارات تدريجيًا من موضع سن القلم ثم أكمل التفاصيل حسب ترتيب السرد.'],
+ [(EN?'3D':'ثلاثي الأبعاد'),(EN?'Cinematic 3D':'السينما ثلاثية الأبعاد'),'منظور متحرّك وإضاءة سينمائية داخل بيئة المشهد.','ابنِ هندسة ثلاثية الأبعاد فعلية بكاميرا منظور وضوء رئيسي وإضاءة حواف وظلال تماس. حرّك الكاميرا في قوس قصير حول مركز الحدث، وتجنّب تمديد صورة مسطحة.']
 ];
 const tau=Math.PI*2;
 const paperTexture=document.createElement('canvas');
@@ -1176,7 +1298,7 @@ function setStyle(i){
  $('.styleLabel').textContent=looks[i][1];
  if(!state.playing&&state.t<.1)state.t=.68;
 }
-looks.push(['أنمي','أنمي سينمائي'],['ظلال','سينما الظلال']);
+looks.push([(EN?'Anime':'أنمي'),(EN?'Cinematic anime':'أنمي سينمائي')],[(EN?'Shadow':'ظلال'),(EN?'Shadow cinema':'سينما الظلال')]);
 const order10=[0,4,5,2,6,1,3];
 looks.forEach(([title,name],i)=>{
  const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=144;cv.height=180;b.setAttribute('aria-label',name);b.style.order=order10.indexOf(i);b.append(cv,title);b.onclick=()=>setStyle(i);$('.styles').append(b);
@@ -1209,7 +1331,7 @@ function pick8(i,refresh=true){
  $$('.refs8 button').forEach((el,n)=>el.setAttribute('aria-pressed',String(i===n)));
  $('#selected8').textContent=looks[i][1];
  if(refresh){
-  if(dirty){$('#notice5').textContent='اضغط توليد لتطبيق الأسلوب على نسخة جديدة.';return}
+  if(dirty){$('#notice5').textContent=(EN?'Generate again to apply the new style.':'اضغط توليد لتطبيق الأسلوب على نسخة جديدة.');return}
   generate5()
  }
 }
@@ -1270,10 +1392,10 @@ function parseShots(){
 }
 function updateCount(){
  const list=parseShots(),timed=list.length>0&&list.every(x=>x.end!==null);
- $('#count5').textContent=list.length+' / 24 مشهد';
+ $('#count5').textContent=list.length+(EN?' / 150 scenes':' / 150 مشهد');
  $('#seconds').readOnly=timed;
  if(timed)$('#seconds').value=list.at(-1).end;
- $('#timingHint').textContent=timed?'المدة من آخر توقيت كتبته':'توقيت تقديري';
+ $('#timingHint').textContent=timed?(EN?'Duration from last time code':'المدة من آخر توقيت كتبته'):(EN?'Estimated timing':'توقيت تقديري');
 }
 function schedule(list,d){
  if(list[0].start!==null)return;
@@ -1305,14 +1427,15 @@ function direct(r,i,n,s,prev){
 }
 function generate5(){
  updateCount();const list=parseShots(),d=+$('#seconds').value,model=$('#model').value,s=$('#art5').selectedIndex,extra=$('#extra5').value.trim(),timed=list.some(x=>x.start!==null);
- const error=!list.length||list.some(x=>!x.text)?'اكتب فكرة أو عبارة في كل سطر.':list.length>24?'استخدم ٢٤ مشهدًا أو أقل.':timed&&list.some((x,i)=>x.start===null||x.end<=x.start||(i&&x.start<list[i-1].end))?'اكتب بداية ونهاية لكل سطر بالثواني، بالترتيب ومن دون تداخل.':!timed&&d<list.length?'أضف ثانية لكل سطر على الأقل أو اكتب التوقيت يدويًا.':d<.1||d>300?'اختر مدة حتى ٣٠٠ ثانية.':'';
+ const error=!list.length||list.some(x=>!x.text)?(EN?'Enter a line or idea for each shot.':'اكتب فكرة أو عبارة في كل سطر.'):list.length>150?(EN?'Use up to 150 shots.':'استخدم ١٥٠ مشهدًا أو أقل.'):timed&&list.some((x,i)=>x.start===null||x.end<=x.start||(i&&x.start<list[i-1].end))?(EN?'Enter non-overlapping start and end times for every line.':'اكتب بداية ونهاية لكل سطر بالثواني، بالترتيب ومن دون تداخل.'):!timed&&d<list.length?(EN?'Allow at least one second per line or enter exact times.':'أضف ثانية لكل سطر على الأقل أو اكتب التوقيت يدويًا.'):d<.1||d>300?(EN?'Choose a duration up to 300 seconds.':'اختر مدة حتى ٣٠٠ ثانية.'):'';
  $('#err5').textContent=error;
- if(error){$('#basic10').textContent='';if(!dirty)$('#output5').value='';$('#notice5').textContent='صحّح المدخلات لتحديث النتيجة.';return false}
- if(dirty&&!confirm('استبدال تعديلاتك بالبرومبت الجديد؟'))return false;
+ if(error){$('#basic10').textContent='';if(!dirty)$('#output5').value='';$('#notice5').textContent=(EN?'Check the input to refresh the result.':'صحّح المدخلات لتحديث النتيجة.');return false}
+ if(dirty&&!confirm((EN?'Replace your edits with the new prompt?':'استبدال تعديلاتك بالبرومبت الجديد؟')))return false;
  schedule(list,d);
  const [name,material,motion]=techniques[s],muse=model==='Muse',noor=$('#noor5').checked||$('#kind6').value==='quran',idea=$('#kind6').value==='idea';
  const [w,h]=[[1080,1920],[1920,1080],[1080,1080]][$('#format5').selectedIndex];
  const quran=$('#kind6').value==='quran';
+ const brand=storage11('brand');
  const parts=[
  (noor?'NOOR AL-AWWALEEN':'ORIGINAL PRODUCTION')+'  /  '+name+'\n'+model+'  •  '+w+' × '+h+' px  •  '+sec(d)+' seconds  •  '+list.length+' shots',
  '01   ROLE AND DELIVERABLE\n'+(muse?'Act as a short-film editor and timing supervisor. Inspect the attached material before editing. If only audio is available, return an exact timestamped transcript and a visual production brief per phrase for ChatGPT or Claude. If visuals are supplied, assemble a review cut. Never claim to have rendered media you cannot access.':'Act as a senior animation director, art director, Arabic typographer and creative front-end engineer. Build the finished animation in one self-contained HTML file. Include CSS, JS, original artwork and embedded fonts. Deliver working code, not a storyboard alone.'),
@@ -1322,18 +1445,19 @@ function generate5(){
  'If a style reference is attached, use its materials, lighting and visual language. Keep the subject and setting from the script. Do not introduce boats, waves or sunsets unless requested.',
  '04   CAMERA AND MOTION\n'+['Use continuous ease-in and ease-out, smooth tracking and stable horizons. Match motion vectors across cuts.','Lead with action. Stagger entrances by a few frames and cut on a meaningful gesture. Avoid repeated crash zooms, flashing or shake.','Use long, steady moves and soft changes of focus. Keep subtle secondary movement alive during holds.'][$('#pace5').selectedIndex]+' Use one dominant action per beat. Respect gravity, weight, overlap and natural follow-through. Keep the subject fully readable under captions.',
  imported?'05   STUDIO SETTINGS\n'+imported.info:'05   COMPOSITION\nCompose for '+(h>w?'a full-bleed vertical phone screen. Keep the right-side interaction rail and lower 18% clear of important details.':h===w?'a square feed. Keep the action inside a centered square with generous edge clearance.':'a widescreen frame. Balance opposing thirds and protect the centre from distracting detail.')+' No borders, mock phones or branding unless specified.',
+ brand&&!imported?'BRAND KIT\n'+brandLine11(brand):'',
  '06   SHOT LIST  /  '+(timed?'CREATOR TIME CODES':'ESTIMATED FROM WORD COUNTS')+'\nUse absolute seconds. '+(timed?'Honor the exact intervals. Keep the environment moving in gaps without showing the next line early.':'Check suggested cuts against the actual recording before final synchronization.')+' Source meaning and explicit scene notes override any suggested imagery.\n\n'+list.map((r,i)=>direct(r,i,list.length,s,list[i-1])).join('\n\n'),
- '07   TYPE AND TIMING\n'+(idea?'Use only concise titles explicitly requested by the creator. Otherwise keep the picture free of text.':'Show the full phrase on its first cue without a fade delay. Clear it at the end cue. If word timestamps exist, highlight only the current word. Never invent word-level sync.')+' Shape Arabic as complete right-to-left runs in '+(imported?.font||'Amiri')+'. Wrap at word boundaries and measure actual glyphs including diacritics. Keep text within 82% of frame width. Use an unobtrusive contrast treatment and a stable baseline. Set any supplied English translation separately below the Arabic.',
+ '07   TYPE AND TIMING\n'+(idea?'Use only concise titles explicitly requested by the creator. Otherwise keep the picture free of text.':'Show the full phrase on its first cue without a fade delay. Clear it at the end cue. If word timestamps exist, highlight only the current word. Never invent word-level sync.')+' Shape Arabic as complete right-to-left runs in '+(imported?.font||brand?.font||'Amiri')+'. Wrap at word boundaries and measure actual glyphs including diacritics. Keep text within 82% of frame width. Use an unobtrusive contrast treatment and a stable baseline. Set any supplied English translation separately below the Arabic.',
  '08   DELIVERY AND AUDIO\n'+(muse?'Use the authorized original track exactly once. Check for audio already embedded in the footage. Align cuts with speech and preserve natural pauses. If sound is missing, leave the preview silent. Provide a time-coded review list and wait for approval before posting.':'Silent output. Use a fixed '+w+' × '+h+' render surface and a single time-based render(t) function. Expose window.seek(t) in seconds. Seed procedural details once so seeking and replay are reproducible. Wait for document.fonts.ready and asset decoding. No external requests. Keep play, pause, replay, scrub and video download controls outside the exported frame. Detect MediaRecorder support, prefer a compatible MP4 or WebM codec and match the extension to the actual format.'),
  '09   FINAL CHECK\nInspect the first frame, every cut and the exact final frame. Check RTL shaping, clipped highlights, repeated text, empty frames, timing drift and total runtime. Report any unverified checks. '+(muse?'Return a preview and any missing media requirements.':model==='Claude'?'Present one runnable HTML Artifact with complete source.':'Return one downloadable HTML file, or one complete HTML code block if file delivery is unavailable.')
  ];
  $('#basic10').textContent='Make a '+sec(d)+'-second '+name+' video about '+list.map(x=>x.text).join(' / ')+'.';
  $('#output5').value=parts.map(x=>x.trim()).join('\n\n');$('#output5').scrollTop=0;$('#tag5').textContent=model+' · EN';
- $('#tip5').textContent=muse?'أرفق موادك في Muse والصق البرومبت.':'انسخ البرومبت والصقه في '+model+' لإنشاء المشهد.';
- $('#notice5').textContent=timed?'استخدمنا توقيتك كما كتبته.':'راجع التوقيت التقديري مع الصوت قبل النشر.';dirty=false;return true;
+ $('#tip5').textContent=muse?(EN?'Attach your materials in Muse and paste the prompt.':'أرفق موادك في Muse والصق البرومبت.'):(EN?'Paste the prompt in ':'انسخ البرومبت والصقه في ')+model+(EN?' to create the scene.':' لإنشاء المشهد.');
+ $('#notice5').textContent=timed?(EN?'Your time codes are preserved.':'استخدمنا توقيتك كما كتبته.'):(EN?'Check estimated timing against your audio.':'راجع التوقيت التقديري مع الصوت قبل النشر.');dirty=false;return true;
 }
 function example5(){$('#noor5').disabled=false;
- imported=null;$('#kind6').value='script';$('#seconds').value=15;$('#scriptText').value='تسقط بذرة صغيرة في التربة\nتهطل الأمطار فتشقّ طريقها إلى الضوء\nوتكبر يومًا بعد يوم حتى تصبح شجرة';$('#extra5').value='';generate5()
+ imported=null;$('#kind6').value='script';$('#seconds').value=15;$('#scriptText').value=(EN?'A seed falls into the soil\nRain brings it to the light\nDay after day it grows into a tree':'تسقط بذرة صغيرة في التربة\nتهطل الأمطار فتشقّ طريقها إلى الضوء\nوتكبر يومًا بعد يوم حتى تصبح شجرة');$('#extra5').value='';generate5()
 }
 function load5(){$('#noor5').disabled=false;
  pick8(style,false);$('#seconds').value=state.dur;$('#format5').selectedIndex=0;
@@ -1342,17 +1466,17 @@ function load5(){$('#noor5').disabled=false;
  generate5();
 }
 $('#example5').onclick=example5;$('#loadScene').onclick=load5;$('#useScene').onclick=load5;
-$('#scriptText').onfocus=()=>{if($('#scriptText').value==='تسقط بذرة صغيرة في التربة\nتهطل الأمطار فتشقّ طريقها إلى الضوء\nوتكبر يومًا بعد يوم حتى تصبح شجرة')$('#scriptText').select()};
+$('#scriptText').onfocus=()=>{if($('#scriptText').value===(EN?'A seed falls into the soil\nRain brings it to the light\nDay after day it grows into a tree':'تسقط بذرة صغيرة في التربة\nتهطل الأمطار فتشقّ طريقها إلى الضوء\nوتكبر يومًا بعد يوم حتى تصبح شجرة'))$('#scriptText').select()};
 $('#maker').oninput=e=>{if(e.target.id==='art5')pick8(e.target.selectedIndex,false);
  if(e.target.id==='kind6'){
  const q=e.target.value==='quran';$('#noor5').disabled=q;if(q)$('#noor5').checked=true;
- if(q&&$('#scriptText').value.startsWith('تسقط بذرة صغيرة'))$('#scriptText').value='';
+ if(q&&$('#scriptText').value.startsWith((EN?'A seed falls':'تسقط بذرة صغيرة')))$('#scriptText').value='';
  }
  if(['scriptText','seconds'].includes(e.target.id))imported=null;
- updateCount();if(!dirty)generate5();else $('#notice5').textContent='حفظنا تعديلك هنا. اضغط توليد لاستبداله.';
+ updateCount();if(!dirty)generate5();else $('#notice5').textContent=(EN?'Your edits are preserved. Generate to replace them.':'حفظنا تعديلك هنا. اضغط توليد لاستبداله.');
 };
-$('#maker').onsubmit=e=>{e.preventDefault();if(generate5())$('.result5').scrollIntoView({block:'start'})};
-$('#output5').oninput=()=>{dirty=true;$('#notice5').textContent='سيشمل النسخ والحفظ تعديلاتك.'};
+$('#maker').onsubmit=e=>{e.preventDefault();if(generate5()){$('.result5').scrollIntoView({block:'start'});offer11()}};
+$('#output5').oninput=()=>{dirty=true;$('#notice5').textContent=(EN?'Copying and saving will include your edits.':'سيشمل النسخ والحفظ تعديلاتك.')};
 $('#brief').onclick=()=>{if((dirty||generate5())&&$('#output5').value.trim())copyText($('#output5').value,$('#brief'))};
 $('#txt5').onclick=()=>{
  if(!dirty&&!generate5())return;
@@ -1361,7 +1485,7 @@ $('#txt5').onclick=()=>{
 };
 example5();
 function reveal10(which,on){
- const b=$$('.moreStyles10')[which];$(which?'.refs8':'.styles').classList.toggle('all10',on);b.textContent=on?'عرض أقل':'كل الأساليب';b.setAttribute('aria-expanded',on)
+ const b=$$('.moreStyles10')[which];$(which?'.refs8':'.styles').classList.toggle('all10',on);b.textContent=on?(EN?'Show less':'عرض أقل'):(EN?'All styles':'كل الأساليب');b.setAttribute('aria-expanded',on)
 }
 $$('.moreStyles10').forEach((b,i)=>b.onclick=()=>reveal10(i,b.getAttribute('aria-expanded')!=='true'));
 const ideas10=`نور الفجر|0|A hairline of dawn appears behind dark dunes|Warm light traces ripples across the sand|Long shadows recede toward a quiet valley
@@ -1396,6 +1520,7 @@ const ideas10=`نور الفجر|0|A hairline of dawn appears behind dark dunes|
 الجسر المكسور|3|Sketch a missing plank above a stream|Two travelers lift a fallen branch across the gap|Small steps cross safely to the far bank
 البوصلة|4|A compass needle spins near a magnet|A traveler moves the magnet away|The needle steadies as the map turns beneath it
 آخر ورقة|5|A red leaf shivers on a bare branch|Wind carries it through an open window|It lands between the pages of a sketchbook`.split('\n').map(x=>x.split('|'));
+if(EN)'Dawn light|Giving|Patience|Quiet rain|Turning back|Water|Prayer time|Reflection|Baghdad scribes|Incense route|Astrolabe|Making paper|City wall|Pearl divers|Mosaic tiles|Courier|Water cycle|Moon phases|Refraction|Roots|Sound waves|Balance|Shadows|Under the microscope|Last ship|A delayed letter|Kite|House key|Companions|Broken bridge|Compass|Last leaf'.split('|').forEach((n,i)=>ideas10[i][0]=n);
 const works10=[
  ['يا من يرى',0,'Track a dark ant along the edge of a moonlit rock','Reveal tiny grains of sand under its feet','Pull back into the vast night sky'],
  ['لا تدع على ولدك',2,'A small hand drops a clay cup','An adult hand pauses above the pieces','The two hands gather the fragments together'],
@@ -1404,7 +1529,7 @@ const works10=[
  ['ترك الصلاة',4,'Dust gathers along the edge of a folded prayer mat','Morning light reaches its woven threads','The mat unfurls toward an empty wall']
 ];
 function fill10([title,k,...shots],religious){
- if(dirty&&!confirm('استبدال البرومبت المعدّل بهذا المثال؟'))return;
+ if(dirty&&!confirm((EN?'Replace your edits with this example?':'استبدال البرومبت المعدّل بهذا المثال؟')))return;
  dirty=false;imported=null;pick8(+k,false);
  $('#kind6').value='idea';$('#scriptText').value=shots.join('\n');$('#seconds').value=shots.length*4;
  $('#noor5').disabled=false;$('#noor5').checked=religious;
@@ -1417,22 +1542,22 @@ function library10(){
  const n=$('#category10').selectedIndex;$('#cards10').replaceChildren();
  ideas10.slice(n*8,n*8+8).forEach(row=>{
  const b=document.createElement('button');b.type='button';b.textContent=row[0];
- const label=document.createElement('small');label.textContent=looks[row[1]][0]+' · ١٢ ثانية';b.append(label);
+ const label=document.createElement('small');label.textContent=looks[row[1]][0]+(EN?' · 12 s':' · ١٢ ثانية');b.append(label);
  b.onclick=()=>fill10(row,n===0);$('#cards10').append(b)})
 }
 $('#category10').addEventListener('input',e=>e.stopPropagation());$('#category10').onchange=library10;library10();
 $$('.gallery a').forEach((a,i)=>{
  const wrap=document.createElement('div'),b=document.createElement('button');wrap.className='work10';
- a.replaceWith(wrap);wrap.append(a,b);a.target='_blank';a.rel='noopener';b.textContent='جرّب أسلوب '+looks[works10[i][1]][0]+' ←';b.onclick=()=>fill10(works10[i],true);
+ a.replaceWith(wrap);wrap.append(a,b);a.target='_blank';a.rel='noopener';b.textContent=(EN?'Try ':'جرّب أسلوب ')+looks[works10[i][1]][0]+' ←';b.onclick=()=>fill10(works10[i],true);
  const img=a.querySelector('img');function fallback(){a.textContent='▶ '+works10[i][0];a.style.cssText='background:#073b3d;color:white;border-radius:15px;padding:35px 6px'}
  img.onerror=fallback;if(img.complete&&!img.naturalWidth)fallback()
 });
 $('#lessonAction').addEventListener('click',e=>{
- if(current===1){if(dirty&&!confirm('استبدال البرومبت المعدّل بمثال الدرس؟')){e.preventDefault();e.stopPropagation();return}dirty=false;e.preventDefault();e.stopPropagation();fill10(['البحر',0,'A paper dhow crests a breaking wave','A gust fills the sail','A line of dawn crosses the water'],true);$('#seconds').value=6;$('#extra5').value='Show this exact Arabic title throughout — «مع كل موجةٍ بداية». Keep the animation silent.';generate5();save10()}
+ if(current===1){if(dirty&&!confirm((EN?'Replace edits with the lesson example?':'استبدال البرومبت المعدّل بمثال الدرس؟'))){e.preventDefault();e.stopPropagation();return}dirty=false;e.preventDefault();e.stopPropagation();fill10(['البحر',0,'A paper dhow crests a breaking wave','A gust fills the sail','A line of dawn crosses the water'],true);$('#seconds').value=6;$('#extra5').value='Show this exact Arabic title throughout — «مع كل موجةٍ بداية». Keep the animation silent.';generate5();save10()}
 });
 function pro10(on){
  document.body.classList.toggle('pro10',on);
- $('#pro10').setAttribute('aria-pressed',on);$('#pro10').textContent=on?'محترف ✓ · العودة للمبتدئ':'إعدادات المحترف';
+ $('#pro10').setAttribute('aria-pressed',on);$('#pro10').textContent=on?(EN?'Pro ✓ · Switch to basic':'محترف ✓ · العودة للمبتدئ'):(EN?'Pro settings':'إعدادات المحترف');
  $('#advanced6').open=$('#edit6').open=on
 }
 $('#pro10').onclick=()=>pro10(!document.body.classList.contains('pro10'));
@@ -1441,44 +1566,44 @@ const fields10='caption handle length tone font10 cam10 kind6 scriptText model s
 const key10='noor.studio.v10',msg10=t=>$('#saved10').textContent=t;
 let projects10=[],restoring10=false;
 function snap10(){
- return {fields:fields10.map(id=>$('#'+id).value),scene:state.scene,color:state.color,style,art:$('#art5').selectedIndex,pro:document.body.classList.contains('pro10'),noor:$('#noor5').checked,imported,edit:dirty?$('#output5').value:null,panel:$('#try').hidden?'#prompts':'#try'}
+ return {fields:fields10.map(id=>$('#'+id).value),scene:state.scene,color:state.color,style,art:$('#art5').selectedIndex,pro:document.body.classList.contains('pro10'),noor:$('#noor5').checked,imported,edit:dirty?$('#output5').value:null,director:typeof ready11!=='undefined'&&ready11?draft11():null,panel:!$('#director').hidden?'#director':$('#try').hidden?'#prompts':'#try'}
 }
 function save10(){
  if(restoring10)return false;
- try{localStorage.setItem(key10,JSON.stringify({draft:snap10(),projects:projects10}));msg10('حُفظت المسودة');return true}
- catch{msg10('تعذّر الحفظ في المتصفح');return false}
+ try{localStorage.setItem(key10,JSON.stringify({draft:snap10(),projects:projects10}));msg10((EN?'Draft saved':'حُفظت المسودة'));return true}
+ catch{msg10((EN?'Browser storage unavailable':'تعذّر الحفظ في المتصفح'));return false}
 }
 function restore10(x){
  restoring10=true;
  try{
  clearAudio();pro10(x.pro);setStyle(x.style);pick8(x.art,false);
- $$('.choices button').find(b=>b.dataset.scene===x.scene).click();$$('.swatches button').find(b=>b.dataset.color===x.color).click();
+ $$('.choices button').find(b=>b.dataset.scene===x.scene).click();state.color=x.color;$$('.swatches button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===x.color));
  fields10.forEach((id,i)=>$('#'+id).value=x.fields[i]);
  state.caption=$('#caption').value;state.handle=$('#handle').value;syncTrim();state.t=.62;lastStill='';
  $('#noor5').checked=x.noor;$('#noor5').disabled=$('#kind6').value==='quran';imported=x.imported;dirty=false;generate5();
- if(x.edit!==null){dirty=true;$('#output5').value=x.edit;$('#notice5').textContent='نسخة معدّلة محفوظة على الجهاز'}
+ if(x.edit!==null){dirty=true;$('#output5').value=x.edit;$('#notice5').textContent=(EN?'Edited draft saved locally':'نسخة معدّلة محفوظة على الجهاز')}
  }finally{restoring10=false}
 }
 function list10(){
  $('#list10').replaceChildren();projects10.forEach((x,i)=>$('#list10').add(new Option(x.title,i)));
- if(!projects10.length)$('#list10').add(new Option('لا توجد نسخ محفوظة',''));
+ if(!projects10.length)$('#list10').add(new Option((EN?'No saved projects':'لا توجد نسخ محفوظة'),''));
  $('#open10').disabled=$('#delete10').disabled=!projects10.length
 }
 try{
  const data=JSON.parse(localStorage.getItem(key10));
- if(data){projects10=data.projects;restore10(data.draft);msg10('استعدنا المسودة')}
-}catch{msg10('تعذّر فتح المسودة')}
+ if(!data&&storage11('brand')){importBrand11(storage11('brand'));generate5()}if(data){projects10=data.projects;restore10(data.draft);msg10((EN?'Draft restored':'استعدنا المسودة'))}
+}catch{msg10((EN?'Draft unavailable':'تعذّر فتح المسودة'))}
 list10();
 $('#store10').onclick=()=>{
- const title=$('#name10').value.trim()||'مشروع '+new Date().toLocaleString('ar');
- projects10.unshift({title,...snap10()});if(!save10()){projects10.shift();return}list10();$('#name10').value='';msg10('حُفظت نسخة')
+ const title=$('#name10').value.trim()||(EN?'Project ':'مشروع ')+new Date().toLocaleString('ar');
+ projects10.unshift({title,...snap10()});if(!save10()){projects10.shift();return}list10();$('#name10').value='';msg10((EN?'Copy saved':'حُفظت نسخة'))
 };
 $('#open10').onclick=()=>{
- const x=projects10[$('#list10').selectedIndex];if(!x||!confirm('فتح النسخة محل المسودة الحالية؟ احفظ نسخة من المسودة أولًا إذا كنت تريد الاحتفاظ بها.'))return;
- restore10(x);history.pushState(null,'',x.panel);panels7(true);save10()
+ const x=projects10[$('#list10').selectedIndex];if(!x||!confirm((EN?'Replace your draft? Save a copy first to keep it.':'فتح النسخة محل المسودة الحالية؟ احفظ نسخة من المسودة أولًا إذا كنت تريد الاحتفاظ بها.')))return;
+ restore10(x);if(x.director){unlink11();recall11(x.director)}history.pushState(null,'',x.panel);panels7(true);save10()
 };
 $('#delete10').onclick=()=>{
- const i=$('#list10').selectedIndex;if(!projects10[i]||!confirm('حذف النسخة «'+projects10[i].title+'»؟'))return;
+ const i=$('#list10').selectedIndex;if(!projects10[i]||!confirm((EN?'Delete “':'حذف النسخة «')+projects10[i].title+(EN?'”?':'»؟')))return;
  const old=projects10.splice(i,1);if(!save10())projects10.splice(i,0,...old);list10()
 };
 for(const ev of ['input','change','click','submit'])document.addEventListener(ev,e=>{
@@ -1486,7 +1611,162 @@ for(const ev of ['input','change','click','submit'])document.addEventListener(ev
 });
 addEventListener('pagehide',save10);
 
-</script>
-</body>
-</html>
 
+const shots11=$('#dshots'),track11=$('#dtrack'),player11=$('#dplayer'),say11=t=>$('#dmsg').textContent=t;
+const camera11=['Smooth medium tracking','Wide establishing shot','Macro close-up','Locked camera','Slow dolly in','Overhead view'];
+const labels11=EN?camera11:['تتبّع متوسط','لقطة واسعة','تفصيل مقرّب','ثابتة','اقتراب هادئ','من الأعلى'];
+let rows11=[],hook11=0,drag11=-1,active11=-1,unsplit11=false;
+function keep11(k,data){try{localStorage.setItem('noor11'+k,JSON.stringify(data));return true}catch{return false}}
+const fmt11=t=>(t/1000).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
+function brand11(){return {style:+$('#dstyle').value,font:$('#dfont').value,color:$('#dcolor').value,handle:$('#dhandle').value.trim(),tone:$('#dtone').selectedIndex}}
+function apply11(b){
+ if(!b)return;
+ $('#dstyle').value=b.style;$('#dfont').value=b.font;$('#dcolor').value=b.color;$('#dhandle').value=b.handle;$('#dtone').selectedIndex=b.tone
+}
+function importBrand11(b){
+ if(!b)return;state.color=b.color;state.handle=$('#handle').value=b.handle;
+ $('#font10').selectedIndex=b.font==='Amiri'?1:2;$('#tone').selectedIndex=b.tone;setStyle(b.style);pick8(b.style,false);
+ $$('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.color===b.color));lastStill=''
+}
+order10.forEach(i=>$('#dstyle').add(new Option(looks[i][1],i)));
+$('#dtone').replaceChildren(...Array.from($('#tone').options,x=>x.cloneNode(true)));
+$('#dsave').onclick=()=>{const b=brand11();importBrand11(b);if(!dirty)generate5();save10();$('#dstatus').textContent=keep11('brand',b)?tr('حُفظت على هذا الجهاز','Saved on this device'):tr('تعذّر الحفظ','Storage unavailable')};
+function draft11(){return {rows:rows11,hook:hook11,b:brand11(),text:$('#dtext').value,sec:$('#dsec').value,model:$('#dmodel').value,kind:$('#dkind').value,unsplit:unsplit11}}
+function remember11(){keep11('draft',draft11())}
+function recall11(d){
+ if(!d)return;rows11=d.rows;hook11=d.hook;apply11(d.b);$('#dtext').value=d.text;$('#dsec').value=d.sec;$('#dmodel').value=d.model;$('#dkind').value=d.kind;unsplit11=d.unsplit;draw11()
+}
+const el11=(tag,value,cls)=>{const x=document.createElement(tag);if(value!=null)x.textContent=value;if(cls)x.className=cls;return x};
+function button11(label,fn,cls){const b=el11('button',label,cls);b.onclick=fn;return b}
+function hooks11(){
+ const p=$('#dhooks');p.replaceChildren();const text=rows11[0]?.text||$('#dtext').value.split('\n')[0];
+ const id=cueRules.find(([re])=>re.test(text.normalize('NFD').replace(/[\u064b-\u065f]/g,'')))?.[1];
+ const obj={sea:['حافة الموجة','a curling wave'],book:['طرف الصفحة','a turning page'],seed:['شقّ في التربة','a crack in the soil'],tree:['عرق ورقة','a leaf vein'],night:['نجمة','a star'],rain:['قطرة مطر','a raindrop'],baghdad:['قوس حجري','a stone arch'],duha:['أول شعاع','the first ray of light'],time:['طرف الظل','a shadow edge'],path:['منعطف','a turn in the path']}[id]||['تفصيل من «'+text.slice(0,32)+'»','a detail from “'+text.slice(0,60)+'”'];
+ const options=[
+ ['اقترب من '+obj[0]+' ثم اكشف المكان','Start tight on '+obj[1]+', then pull back to reveal the setting.'],
+ ['ابدأ بالحركة حول '+obj[0]+' ثم أظهر سببها','Open mid-motion around '+obj[1]+', then reveal the cause.'],
+ ['اكشف '+obj[0]+' من الظل إلى الضوء','Reveal '+obj[1]+' with a sweep of light across a dark foreground.']];
+ options.forEach((o,i)=>{const b=button11(o[EN?1:0],()=>{hook11=i;hooks11();remember11()});b.setAttribute('aria-pressed',i===hook11);p.append(b)});
+ return options[hook11][1]
+}
+function times11(){
+ let t=0;
+ rows11.forEach(r=>{r.start=t+r.gap;t=r.end=r.start+r.ms});
+ $('#dtotal').textContent=fmt11(t)+' s';return t
+}
+function select11(i){
+ if(i===active11)return;active11=i;
+ for(const parent of [shots11,track11])Array.from(parent.children).forEach((x,j)=>x.classList.toggle('active',j===i))
+}
+function jump11(i){select11(i);if(player11.src&&player11.readyState)player11.currentTime=rows11[i].start/1000;
+ const a=shots11.children[i];shots11.scrollTop=a.offsetTop-shots11.firstChild.offsetTop}
+player11.ontimeupdate=()=>select11(rows11.findIndex(r=>player11.currentTime*1000>=r.start&&player11.currentTime*1000<r.end));
+function check11(){
+ const t=times11();const err=!rows11.length||rows11.some(r=>!r.text.trim())?tr('أكمل نص المشاهد','Fill every scene'):t>300000?tr('المدة تتجاوز ٥ دقائق','Over 5 minutes'):unsplit11?tr('اضغط «قسّم المشاهد» لتطبيق النص الجديد','Build the storyboard to apply changes'):'';
+ say11(err||(player11.duration<t/1000-.02?tr('الصوت أقصر من المشاهد','Audio ends before the timeline'):''));return !err
+}
+function move11(i,j){
+ if(i===j||i<0||j<0||j>=rows11.length)return;
+ const pauses=rows11.map(r=>r.gap);rows11.splice(j,0,rows11.splice(i,1)[0]);rows11.forEach((r,n)=>r.gap=pauses[n]);draw11();jump11(j)
+}
+function draw11(){
+ track11.replaceChildren();shots11.replaceChildren();active11=-1;const t=times11();hooks11();
+ rows11.forEach((r,i)=>{
+ const tile=button11(i+1,()=>jump11(i));tile.draggable=true;tile.style.flex=r.ms+' 0 0';tile.style.marginLeft=(r.gap/Math.max(1,t)*100)+'%';tile.title=r.text;
+ tile.ondragstart=e=>{drag11=i;e.dataTransfer.setData('text/plain',String(i))};tile.ondragover=e=>e.preventDefault();tile.ondrop=e=>{e.preventDefault();move11(drag11,i);drag11=-1};tile.ondragend=()=>drag11=-1;
+ let startX;tile.ontouchstart=e=>startX=e.touches[0].clientX;tile.ontouchend=e=>{const u=e.changedTouches[0],j=[...track11.children].indexOf(document.elementFromPoint(u.clientX,u.clientY));if(Math.abs(u.clientX-startX)>20&&j>=0&&track11.scrollWidth<=track11.clientWidth+1)move11(i,j)};
+ track11.append(tile);
+ const a=el11('article'),top=el11('div',null,'drow'),stamp=button11((i+1)+' · '+fmt11(r.start)+' – '+fmt11(r.end)+' s',()=>jump11(i),'stamp11');stamp.dir='ltr';
+ const up=button11('↑',()=>move11(i,i-1)),down=button11('↓',()=>move11(i,i+1)),del=button11('×',()=>{rows11.splice(i,1);draw11()});
+ up.disabled=!i;down.disabled=i===rows11.length-1;up.ariaLabel=tr('تقديم','Move earlier');down.ariaLabel=tr('تأخير','Move later');del.ariaLabel=tr('حذف','Delete');top.append(stamp,up,down,del);
+ const txt=el11('textarea');txt.value=r.text;txt.dir='auto';txt.rows=2;txt.ariaLabel=tr('العبارة','Line');txt.oninput=()=>{r.text=txt.value.replace(/[\r\n]+/g,' ');tile.title=r.text;check11();if(!i)hooks11();if(!unsplit11)$('#dtext').value=rows11.map(q=>fmt11(q.start)+'–'+fmt11(q.end)+' '+q.text).join('\n');remember11()};
+ const row=el11('div',null,'drow');for(const k of ['gap','ms']){
+ const label=el11('label',k==='ms'?tr('المدة (ث)','Length (s)'):tr('صمت قبلها','Gap (s)')),n=el11('input');n.type='number';n.step=.001;n.min=k==='ms'?.001:0;n.max=300;n.value=fmt11(r[k]);n.onchange=()=>{if(n.value&&n.checkValidity())r[k]=Math.round(+n.value*1000);draw11()};label.append(n);row.append(label)}
+ const cam=el11('select');labels11.forEach(x=>cam.add(new Option(x)));cam.selectedIndex=r.cam;cam.onchange=()=>{r.cam=cam.selectedIndex;remember11()};const c=el11('label',tr('الكاميرا','Camera'));c.append(cam);row.append(c);
+ const note=el11('input');note.type='text';note.value=r.note;note.dir='auto';note.placeholder=tr('وصف الحركة والمكان','Describe motion and setting');note.oninput=()=>{r.note=note.value;remember11()};
+ a.append(top,txt,row,note);shots11.append(a)
+ });
+ if(!unsplit11&&rows11.length){$('#dtext').value=rows11.map(r=>fmt11(r.start)+'–'+fmt11(r.end)+' '+r.text).join('\n');$('#dsec').value=fmt11(t)}
+ check11();remember11()
+}
+function build11(list){
+ if(!list.length||list.length>150||list.some(r=>!r.text.trim()||r.text.includes('|')))throw Error(tr('استخدم ١ إلى ١٥٠ سطرًا بدون الرمز |','Use 1–150 lines without the | symbol'));
+ let last=0;
+ const out=list.map((r,i)=>{
+ const start=Math.round(r.start*1000),end=Math.round(r.end*1000);
+ if(!Number.isFinite(end+start)||start<last||end<=start||end>300000)throw Error(tr('راجع التوقيت أو التداخل عند المشهد ','Check timing or overlap in scene ')+(i+1));
+ const item={gap:start-last,ms:end-start,text:r.text,cam:[1,0,2,4,3][i%5],note:r.note||''};last=end;return item});
+ rows11=out;unsplit11=false;$('#derr').textContent='';$('#dsec').value=fmt11(last);draw11()
+}
+$('#dmake').onclick=()=>{
+ try{
+ const lines=$('#dtext').value.split(/\n+/).map(x=>x.trim()).filter(Boolean),d=+$('#dsec').value;
+ const list=lines.map(line=>{const m=numberText(line).match(exact);return {text:line.slice(m?m[0].length:0),start:m?+m[1]:null,end:m?+m[2]:null}});
+ if(list.some(x=>x.start!==null)&&list.some(x=>x.start===null))throw Error(tr('وقّت كل الأسطر أو اتركها بلا توقيت','Time all lines or none'));
+ if(list.length&&list[0].start===null){if(d<list.length||d>300)throw Error(tr('اختر ثانية لكل مشهد على الأقل وحتى ٣٠٠ ثانية','Allow 1 second per scene, up to 300 seconds'));schedule(list,d)}
+ build11(list)
+ }catch(e){$('#derr').textContent=e.message}
+};
+$('#dexample').onclick=()=>{$('#dtext').value=tr('تتفتح البذرة في التراب\nتستقبل أول قطرة مطر\nتمتد أوراقها إلى الشمس','A seed breaks through the soil\nIt catches the first drop of rain\nLeaves reach for the sun');$('#dsec').value=12;$('#dmake').click()};
+$('#dfile').onclick=()=>$('#srt').click();
+$('#srt').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+ if(file.size>500000)throw Error(tr('اختر ملفًا أصغر من 500KB','Choose a file under 500 KB'));
+ const s=(await file.text()).replace(/\r\n?/g,'\n').trim();
+ const list=s.split(/\n[ \t]*\n+/).map((block,i)=>{
+ const lines=block.split('\n');if(/^\d+$/.test(lines[0].trim()))lines.shift();
+ const m=lines.shift().trim().match(/^(\d{1,2}):([0-5]\d):([0-5]\d)[,.](\d{3})\s*-->\s*(\d{1,2}):([0-5]\d):([0-5]\d)[,.](\d{3})(?:\s+.*)?$/);
+ if(!m||block.includes('�')||lines.some(x=>x.includes('-->')))throw Error(tr('سطر SRT غير صالح. تحقق من UTF-8 عند ','Invalid SRT. Check UTF-8 at cue ')+(i+1));
+ const at=k=>+m[k]*3600 + +m[k+1]*60 + +m[k+2]+m[k+3]/1000;
+ return {start:at(1),end:at(5),text:lines.join(' ').replace(/<\/?(?:i|b|u|font)(?:\s[^>]*)?>/gi,'').trim()}
+ });build11(list);$('#dkind').value='script';$('#dtext').value=list.map(x=>x.start+'–'+x.end+' '+x.text).join('\n');remember11()
+ }catch(err){$('#derr').textContent=err.message}
+};
+$('#dsound').onclick=()=>$('#daudio').click();
+function unlink11(){player11.pause();if(player11.src)URL.revokeObjectURL(player11.src);player11.removeAttribute('src');player11.load();player11.hidden=$('#dremove').hidden=true;check11()}
+$('#dremove').onclick=unlink11;
+$('#daudio').onchange=e=>{const f=e.target.files[0];if(!f)return;unlink11();player11.src=URL.createObjectURL(f);player11.hidden=$('#dremove').hidden=false;e.target.value=''};
+player11.onloadedmetadata=check11;player11.onerror=()=>say11(tr('جرّب صوت MP3 أو WAV','Try MP3 or WAV audio'));
+$('#dadd').onclick=()=>{if(rows11.length>=150)return;rows11.push({gap:0,ms:3000,cam:0,text:'',note:''});draw11();jump11(rows11.length-1)};
+$('#director').addEventListener('input',e=>{if(['dtext','dsec'].includes(e.target.id)){if(e.target.id==='dsec'&&!unsplit11)$('#dtext').value=rows11.map(q=>q.text).join('\n');unsplit11=true;check11()}remember11()});
+function srtStamp11(t){return new Date(t).toISOString().slice(11,23).replace('.',',')}
+$('#dexport').onclick=()=>{if(!check11())return;const s=rows11.map((r,i)=>(i+1)+'\r\n'+srtStamp11(r.start)+' --> '+srtStamp11(r.end)+'\r\n'+r.text).join('\r\n\r\n');const a=el11('a');a.download='Noor.srt';a.href=URL.createObjectURL(new Blob(['\uFEFF',s],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+$('#dsend').onclick=()=>{
+ if(!check11())return;
+ if(rows11.some(r=>r.text.includes('|'))){say11(tr('احذف الرمز | من العبارة','Remove | from captions'));return}
+ if(dirty&&!confirm(tr('استبدال البرومبت المعدّل؟','Replace edited prompt?')))return;
+ const b=brand11();dirty=false;imported={font:b.font,info:brandLine11(b)+' Opening direction for the first shot only: '+hooks11()};
+ pick8(b.style,false);$('#model').value=$('#dmodel').value;$('#kind6').value=$('#dkind').value;$('#noor5').checked=$('#noor5').disabled=$('#dkind').value==='quran';
+ $('#scriptText').value=rows11.map(r=>fmt11(r.start)+'–'+fmt11(r.end)+' '+r.text+' | '+camera11[r.cam]+(r.note?' — '+r.note:'')).join('\n');$('#extra5').value='';$('#format5').selectedIndex=0;
+ if(!generate5()){say11($('#err5').textContent);return}
+ player11.pause();history.pushState(null,'','#prompts');panels7(true);save10();$('.result5').scrollIntoView({block:'start'});offer11()
+};
+function brandLine11(b){return 'Use '+b.font+' type, '+b.color+' captions, '+toneEN[b.tone]+' grading.'+(b.handle?' Sign above the bottom safe zone with «'+b.handle+'».':'')}
+const saved11=storage11('draft');
+if(saved11)recall11(saved11);else{apply11(storage11('brand'));$('#dexample').click()}
+const ready11=true;
+const kit11=[
+ ['00-START.html','افتحه أولًا بعد فك الضغط للتنقل بين ملفات الحزمة.','Open first after unzipping to navigate the bundle.'],
+ ['Start','تعليمات البدء ومكان فتح الملفات.','Read the opening instructions before moving files.'],
+ ['Quickstart','مسار مختصر لإنجاز تجربتك الأولى.','Use the quick-start PDF for your first reel.'],
+ ['Noor-Book','دليل الإنتاج الكامل من الصوت إلى المونتاج.','Follow the complete production guide from audio to edit.'],
+ ['Setup','اضبط أدوات العمل قبل بدء المشروع.','Set up your tools before starting.'],
+ ['Walkthrough','شاهد خطوات تطبيق طريقة الإنتاج.','Watch the workflow in action.'],
+ ['Brief','اكتب هدف الريل وجمهوره وتفاصيله.','Use the brief to define your goal and audience.'],
+ ['Noor-Prompts','اختر أمرًا وعدّل تفاصيله بحسب مقطعك.','Adapt the prompt collection to your own clip.'],
+ ['Noor-Practice','نفّذ التمرين وراجع النتيجة.','Complete the exercise and review your result.'],
+ ['Project','افتح مشروع التطبيق الرئيسي في المتصفح.','Open the main practice project in your browser.'],
+ ['Preview','شاهد نموذج النتيجة وقارنه بتطبيقك.','Compare the sample output with your own result.'],
+ ['Amiri-LICENSE.txt','شروط استخدام خط أميري.','License terms for Amiri.']
+];
+for(const p of ['Baghdad','Seed','Duha'])for(const [ext,ar,en] of [['txt','راجع وصف المشهد قبل تطبيقه.','Review the scene brief.'],['html','شغّل المشهد في المتصفح وافحص الحركة.','Run the scene in your browser.'],['mp4','قارن الفيديو النهائي بحركة ملف HTML.','Compare the finished clip with the HTML animation.']])kit11.push(['Projects/'+p+'-AR.'+ext,ar,en]);
+kit11.forEach(([n],i)=>$('#part11').add(new Option(n.includes('.')?n:n+'-AR.'+['','txt','pdf','pdf','html','mp4','txt','txt','html','html','mp4'][i],i)));
+$('#part11').onchange=()=>$('#partInfo').textContent=kit11[$('#part11').selectedIndex][EN?2:1];$('#part11').onchange();
+$('#parts11 summary').textContent=tr('ملفات الحزمة العربية · وظيفة كل ملف','English bundle · What each file does');
+const approvedReels11=[];
+for(const {credit,url,approved} of approvedReels11)if(approved&&/^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/?$/.test(url)){
+ const a=el11('a','▶ '+credit,'btn');a.href=url;a.target='_blank';a.rel='noopener';$('#readers11').append(a)
+}
+if(EN)Array.from($('#part11').options).forEach(o=>o.textContent=o.textContent.replace('-AR.','-EN.'));
+</script></body></html>
