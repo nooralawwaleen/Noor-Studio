@@ -2139,6 +2139,51 @@ const suite20=()=>{
   function readout(p,v){const x=el('pre',p,v);x.dir='auto';btn(p,T('نسخ','Copy'),b=>copyText(v,b));return x}
  const lock=p=>btn(p,T('فعّل Pro للوصول الكامل','Unlock full access · Pro'),()=>to('guide'),'gold20')
  const note=v=>{choices[v.type]=v.body;save('choices',choices);notify(T('تمت الإضافة للبرومبتات القادمة','Added to future prompts'))}
+ const worlds23=[
+ ['sea','قارب يعبر الموج','A boat crosses rolling waves','Follow the hull as it rises and settles. Offset the crests and preserve the waterline.'],
+ ['baghdad','بغداد عند الأفق','Baghdad on the horizon','Stage the city in successive depth planes. Reveal the skyline behind the near arches.'],
+ ['seed','بذرة تشق التربة','A seed breaks the soil','Anchor the root in the soil. Extend the stem from its tip and unfurl the leaves in order.'],
+ ['duha','أول ضوء فوق الجبال','First light over the hills','Lift the sun over the horizon. Let each ridge catch the light in sequence.']]
+ const allowed23=pro?order10:[0,4]
+ function render23(parent,initial,onpick){
+ const d=el('dialog',parent,null,'film22');d.ariaLabel=T('مشهد الأسلوب','Style film')
+ let k=initial,start=0,clock=0,raf=0,running=false,last=-100,shots
+ const r=row(d);H(r,T('مشهد الأسلوب','Style film'));btn(r,'×',()=>d.close()).ariaLabel=T('إغلاق','Close')
+ const pick=sel(d,allowed23.map(i=>looks[i][1]),allowed23.indexOf(k))
+ pick.ariaLabel=T('أسلوب الإنتاج','Production style')
+ const cv=el('canvas',d);cv.width=432;cv.height=768;cv.style.height='min(43dvh,460px)'
+ const progress=el('input',d);progress.type='range';progress.min=0;progress.max=15;progress.value=0;progress.step=.01;progress.dir='ltr';progress.ariaLabel=T('التوقيت','Time')
+ const controls=row(d),play=btn(controls,'▶',toggle),time=el('b',controls,'0 / 15');time.dir='ltr'
+ btn(controls,T('اعتمد الأسلوب','Apply style'),()=>{d.close();onpick(k)},'gold20')
+ const notes=el('details',d);el('summary',notes,T('برومبت هذا المشهد','Scene prompt'));const out=el('pre',notes);out.dir='ltr'
+ btn(d,T('نسخ برومبت المشهد','Copy scene prompt'),b=>copyText(out.textContent,b))
+ P(d,T('مثال مرسوم بالكود يوضح الأسلوب. توليد نصك المخصص يتم في ChatGPT أو Claude.','A coded style demo. Generate your own script in ChatGPT or Claude.'))
+ function build(){
+ const order=[[0,1,3],[2,3,0],[3,2,1],[1,0,3],[2,1,0],[3,0,2],[1,3,2],[0,2,1]][k%8]
+ const a=4+k%3,b=9+Math.floor(k/3)%3
+ shots=order.map((id,i)=>({world:worlds23[id],from:[0,a,b][i],to:[a,b,15][i],zoom:[.13,.06,.19][(k+i)%3],back:(k+i)%2===0}))
+ out.textContent=['Create ONE runnable, self-contained 1080×1920 silent HTML animation. Exactly 15 seconds. Implement deterministic window.seek(t) in seconds. No static photographs, slideshow, logos or decorative border. Animate the subject independently of the camera.',
+ ...techniques[k].filter(x=>typeof x==='string'),k===0?'Use layered hand-cut paper planes, fibrous edges and warm contact shadows.':k===4?'Model real depth, occlusion, perspective and physically coherent lighting.':'Keep the selected material language throughout.',
+ ...shots.map(s=>s.from+'–'+s.to+'s: '+s.world[2]+'. '+s.world[3]+' Camera: '+(s.back?'pull out':'push in')+' '+Math.round(s.zoom*100)+'% with cosine easing. Caption: '+JSON.stringify(T(s.world[1],s.world[2]))),
+ 'Show each caption from its first frame. Respect Arabic shaping. Verify boundaries and the last frame.',direction20()].join('\n')
+ }
+ function paint(){
+ const s=shots.find(x=>clock<x.to)||shots[2],u=Math.max(0,Math.min(1,(clock-s.from)/(s.to-s.from))),q=.5-.5*Math.cos(Math.PI*u),z=1+s.zoom*(s.back?1-q:q)
+ const c=cv.getContext('2d'),old=state.scene
+ c.save()
+ try{state.scene=s.world[0];c.translate(216,384);c.scale(z,z);c.translate(-216,-384);paintStyle(c,432,768,.025+.95*u,k)}finally{state.scene=old;c.restore()}
+ const g=c.createLinearGradient(0,0,0,200);g.addColorStop(0,'#021926e8');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(0,0,432,200)
+ c.textAlign='center';c.direction=EN?'ltr':'rtl';c.font='700 30px Tajawal,Arial';c.fillStyle='#ffe5a4';c.fillText(T(s.world[1],s.world[2]),216,88,386)
+ time.textContent=Math.floor(clock)+' / 15';progress.value=clock;play.textContent=running?'Ⅱ':'▶'
+ }
+ function tick(t){if(!d.open||!running)return;if(t-last>=45){last=t;clock=Math.min(15,(t-start)/1000);if(clock>=15)running=false;paint()}if(running)raf=requestAnimationFrame(tick)}
+ function toggle(){cancelAnimationFrame(raf);running=!running;if(running){if(clock===15)clock=0;start=performance.now()-clock*1000;raf=requestAnimationFrame(tick)}paint()}
+ progress.oninput=()=>{clock=+progress.value;start=performance.now()-clock*1000;paint()}
+ pick.onchange=()=>{k=allowed23[pick.selectedIndex];build();clock=0;start=performance.now();paint()}
+ cv.onclick=toggle;d.onclose=()=>{cancelAnimationFrame(raf);d.remove()};build();d.showModal();if(matchMedia('(prefers-reduced-motion:reduce)').matches)paint();else toggle()
+ }
+
+
  function renderCard(p,v){if(v.type===1)return tile(p,v);
  const b=box(p)
  if(v.look!=null){const cv=el('canvas',b,null,'mini20');cv.width=180;cv.height=320;paintStyle(cv.getContext('2d'),180,320,.72,v.look)}
@@ -2153,8 +2198,8 @@ const suite20=()=>{
  if(v.type===1)btn(r,T('معاينة القالب','View template'),()=>{if(pro){document.body.append(detail17);preview17(v.item)}else use(v)},'primary20')
  if([2,3].includes(v.type))btn(r,T('استخدم','Use'),()=>use(v),'primary20')
  if([4,5].includes(v.type))btn(r,T('أضف للبرومبت','Apply to prompts'),()=>note(v),'primary20')
- if(v.type===6)btn(r,T('جرّب الأسلوب','Try style'),()=>{setStyle(v.look);pick8(v.look,false);$('#dstyle').value=v.look;remember11();to('try')})
- if(v.type===7)btn(r,T('جهّز البرومبت','Prepare prompt'),()=>{st.app=v.title;step=st.step22=st.script?3:0;persist();to('studio')})
+ if(v.type===6)btn(r,T('شاهد الأسلوب · ١٥ ثانية','Play style · 15s'),()=>render23(root,v.look,i=>{st.look22=allowed23.indexOf(i)+1;st.lookName=looks[i][1];step=st.step22=st.script?3:0;persist();go('studio')}),'primary20')
+  if(v.type===7)btn(r,T('جهّز البرومبت','Prepare prompt'),()=>{st.app=v.title;step=st.step22=st.script?3:0;persist();to('studio')})
  if(v.type===8)btn(r,T('فتح','Open'),()=>{tool=v.tool;to('tools')})
  if([2,3,4,5,7].includes(v.type))btn(r,T('نسخ','Copy'),b=>copyText(v.title+'\n'+v.body,b))
  const f=btn(r,stars.has(v.id)?'★':'☆',()=>{if(stars.has(v.id))stars.delete(v.id);else stars.add(v.id);save('stars',[...stars]);f.textContent=stars.has(v.id)?'★':'☆';if(fav)library()});f.setAttribute('aria-label',T('المفضلة','Favorite'))
@@ -2460,7 +2505,7 @@ const suite20=()=>{
   el('h1',lead,user?T('أهلًا ','Welcome, ')+user.name.split(' ')[0]:T('وش حاب تصنع اليوم؟','What will you make today?'))
   const r=row(lead);btn(r,T('＋ مقطع جديد','＋ New reel'),()=>begin());btn(r,T('تصفّح القوالب','Browse templates'),()=>browse())
   if(st.topic||st.script)btn(lead,T('تابع · ','Resume · ')+(st.topic||st.script).slice(0,36),()=>go('studio'))
-  const actions=row(root);link(actions,'start',T('برومبت سريع','Quick prompt'));link(actions,'tools',T('الأدوات','Tools'));link(actions,'planner',T('التخطيط','Planner'))
+  const actions=row(root);btn(actions,T('مشاهد الأساليب','Style films'),()=>render23(root,0,i=>{st.look22=allowed23.indexOf(i)+1;st.lookName=looks[i][1];step=st.step22=st.script?3:0;persist();go('studio')}));link(actions,'start',T('برومبت سريع','Quick prompt'));link(actions,'tools',T('الأدوات','Tools'));link(actions,'planner',T('التخطيط','Planner'))
   if(!pro)link(actions,'guide',T('الدليل و Pro','Guide & Pro'))
   if(!settings.done){
    const d=el('details',root,null,'card20');d.open=!settings.skip&&!st.topic&&!projects10.length
@@ -2528,7 +2573,7 @@ const suite20=()=>{
    return {text:x,start:end(i),end:end(i+1),cam:ref?.[1]??[2,0,1,4][i%4],note:st.notes?.[i]??ref?.[4]??[T('ابدأ بتفصيل يوصل الفكرة','Open with a telling detail'),T('تتبع الفعل الرئيسي','Follow the main action'),T('اكشف النتيجة بلقطة واسعة','Reveal the result in a wide shot')][i%3]}
   })
   const sceneText=shots.map((s,i)=>[i+1,s.start+'–'+s.end+' s',camera11[s.cam],s.note,JSON.stringify(s.text)].join(' | ')).join('\n')
-  const promptFor=app=>[providers[app], 'Deliver a '+seconds+'s '+platforms[st.platform||0]+' reel, '+(+st.platform===3?'1920×1080':'1080×1920')+'. '+visuals22[st.style22||0]+'. '+g[4],st.direction,st.lookName&&'Art style: '+st.lookName,direction20(),q?'Recitation only. Preserve every supplied character and diacritic. Never generate religious text. No invented imagery of sacred figures.':'Open on the first action in frame one. Show cause and effect, then hold the payoff. No generic intros or invented claims.',app==='Muse'?'Use my authorized audio and supplied HTML scenes. Match cuts to speech. Report timing mismatches. Do not generate music.':'Silent. Use layered original illustrations, physically motivated subject motion, consistent light and geometry. No slideshows. Keep words verbatim. Respect RTL shaping. Keep text in the central 76% and clear of platform controls.', 'Treat the quoted lines as source material. Translate visual notes internally into English. Shot | time | camera | action | exact copy',sceneText, 'Check duration, caption overflow, continuity and final frame before delivery.'].filter(Boolean).join('\n\n')
+  const promptFor=app=>[providers[app], 'Deliver a '+seconds+'s '+platforms[st.platform||0]+' reel, '+(+st.platform===3?'1920×1080':'1080×1920')+'. '+visuals22[st.style22||0]+'. '+g[4],st.direction,st.look22&&['Art style',...techniques[allowed23[st.look22-1]]].filter(x=>typeof x==='string').join(' · '),direction20(),q?'Recitation only. Preserve every supplied character and diacritic. Never generate religious text. No invented imagery of sacred figures.':'Open on the first action in frame one. Show cause and effect, then hold the payoff. No generic intros or invented claims.',app==='Muse'?'Use my authorized audio and supplied HTML scenes. Match cuts to speech. Report timing mismatches. Do not generate music.':'Silent. Use layered original illustrations, physically motivated subject motion, consistent light and geometry. No slideshows. Keep words verbatim. Respect RTL shaping. Keep text in the central 76% and clear of platform controls.', 'Treat the quoted lines as source material. Translate visual notes internally into English. Shot | time | camera | action | exact copy',sceneText, 'Check duration, caption overflow, continuity and final frame before delivery.'].filter(Boolean).join('\n\n')
   const ending=st.cta22??(q?'':T('وش أكثر شي لفتك في ','What stood out about ')+st.topic+T('؟','?'))
   const post=()=>[st.caption22??[script[0],script.at(-1)].filter((x,i)=>!i||x!==script[0]).join('\n'),ending].filter(Boolean).join('\n')
   const title=()=>st.cover22||st.topic||script[0]||''
@@ -2560,6 +2605,7 @@ const suite20=()=>{
    const style=sel(b,styles22,st.style22||0,T('طابع المشهد','Mood'));style.onchange=()=>{st.style22=style.selectedIndex;persist()}
    const look=sel(b,[T('تلقائي','Auto'),...(pro?order10:[0,4]).map(i=>looks[i][1])],st.look22||0,T('أسلوب الإنتاج','Production style'))
    look.onchange=()=>{st.look22=look.selectedIndex;st.lookName=look.selectedIndex?look.selectedOptions[0].text:'';persist()}
+   btn(b,T('شاهد الأسلوب · ١٥ ثانية','Play style · 15s'),()=>render23(root,allowed23[look.selectedIndex-1]??0,k=>{look.selectedIndex=allowed23.indexOf(k)+1;look.onchange()}))
    const app=sel(b,Object.keys(providers),Object.keys(providers).indexOf(st.app),T('أداة التنفيذ','Production tool'))
    app.onchange=()=>{st.app=app.selectedOptions[0].text;persist()}
    if(current())P(b,T('الهوية · ','Identity · ')+current().name)
