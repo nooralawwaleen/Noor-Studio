@@ -588,7 +588,14 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 #suite20 .step22::-webkit-progress-bar{background:#bdab842e}
 #suite20 .step22::-webkit-progress-value{background:#bf9044;border-radius:10px}
 @media(max-width:540px){#suite20 .lead22+.row20{display:grid;grid-template-columns:1fr 1fr}#suite20 .lead22+.row20 :is(button,a){text-align:center;border-radius:12px;padding:7px;font-size:14px}#suite20 .lead22+.row20 a:nth-child(5){grid-column:span 2}#suite20 .lead22 .row20{flex-wrap:nowrap}#suite20 .lead22 .row20 button{padding:9px 6px;font-size:15px}#suite20 .film22{padding:12px}#suite20 .group20{scrollbar-width:thin}#suite20 .tile22 small{font-size:13px}}
-</style></head>
+</style><style>
+ #drawer13 :is(a[href="#try"],a[href="#start"],a[href="#director"],a[href="#prompts"],a[href="#clients11"],a[href="#scenes"],h3:first-of-type,#installSlot){display:none!important}
+ .flow26{list-style:none;padding:0;margin:20px 0 24px;display:flex;align-items:center;gap:10px;justify-content:space-between;color:var(--ink13);counter-reset:phase}
+ .flow26 li{display:flex;gap:6px;align-items:center;font:700 15px/1.5 Tajawal,Arial}
+ .flow26 li:before{counter-increment:phase;content:counter(phase);display:grid;place-items:center;border-radius:50%;background:#f5dfad;color:#123b3c;width:26px;height:26px;font:700 13px Arial}
+ @media(max-width:700px){.flow26{align-items:start;gap:3px}.flow26 li{flex:1;text-align:center;flex-direction:column;font-size:13px}}
+ #suite20 details{margin-block:14px}
+ </style></head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>استوديو نور</a>
@@ -598,7 +605,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 <button id="menu13" aria-haspopup="dialog" aria-controls="drawer13" aria-label="القائمة"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div></header><dialog id="drawer13" aria-labelledby="drawerTitle">
 <div class="dhead13"><b id="drawerTitle" data-en="Menu">القائمة</b><button id="close13" aria-label="Close">×</button></div>
-<button id="sign21">Google</button><a href="#home" data-en="Home">الرئيسية</a>
+<button id="sign21">Google</button><a href="#studio" data-en="Create a reel">إنشاء مقطع</a><a href="#library" data-en="Templates">القوالب</a><a href="#projects" data-en="Projects">مشاريعي</a><a href="#account" data-en="Account">حسابي</a><a href="#home" data-en="Home">الرئيسية</a>
 <a href="#start" data-en="Quick start">البداية السريعة</a>
 <h3 data-en="Production tools">أدوات الإنتاج</h3>
 <a href="#try"><b data-en="Preview a scene">تجربة المشاهد</b><small data-en="Add audio and export a short clip.">أضف صوتك وصدّر مقطعًا قصيرًا.</small></a>
@@ -1158,6 +1165,8 @@ $('#menu13').onclick=$('#explore13').onclick=()=>{drawer13.showModal();drawer13.
 $('#close13').onclick=()=>drawer13.close();
 drawer13.onclick=e=>{if(e.target.closest('a'))drawer13.close();else if(e.target===drawer13){const r=drawer13.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer13.close()}};
 function panels7(move){
+ if(['#tools','#planner'].includes(location.hash))history.replaceState(null,'','#home')
+
  if(location.hash==='#clients11'&&!$('#readers11').childElementCount)history.replaceState(null,'','#scenes')
  const hash=location.hash,tools=['#try','#director','#prompts'],t=tools.indexOf(hash),help=['#how','#faq','#scenes','#clients11'],quick=['#start','#style','#result'].includes(hash),guide=hash==='#guide';
  const home=!['#projects','#account','#library','#studio','#planner','#tools'].includes(hash)&&t<0&&!quick&&!guide&&!help.includes(hash);
@@ -2232,10 +2241,8 @@ const suite20=()=>{
  }
  function library(){
  observe.disconnect();root.replaceChildren();el('h1',root,names[1])
- const search=field(root,T('بحث شامل في المكتبة والأدوات','Search the library and tools'),query,'search')
- const tabs=box(root,'group20')
- const selectTab=i=>{tab=i;limit=12;cat=folder=styleFilter='';durationFilter=0;library()}
- labels.forEach((x,i)=>{const b=btn(tabs,x,()=>selectTab(i));b.setAttribute('aria-pressed',i===tab)})
+ const search=field(root,T('ابحث عن قالب','Search templates'),query,'search')
+ tab=1
  const r=row(root)
  if(tab<=3){const list=sel(r,[T('كل المجالات','All categories'),...groups.map(genreName)],groups.findIndex(g=>g[0]===cat)+1);list.onchange=()=>{cat=groups[list.selectedIndex-1]?.[0]||'';limit=12;draw()}}
  btn(r,T('★ المفضلة','★ Favorites'),()=>{fav=!fav;limit=12;library()}).setAttribute('aria-pressed',fav)
@@ -2263,7 +2270,7 @@ const suite20=()=>{
  info.textContent=list.length?list.length+T(' نتيجة',' results'):T('ما لقينا نتائج. جرّب كلمة أقصر أو امسح التصفية.','No results. Try fewer words or clear filters.');observe.disconnect();grid.replaceChildren();if(!list.length)btn(grid,T('مسح التصفية','Clear filters'),()=>browse());list.slice(0,limit).forEach(v=>renderCard(grid,v));more.hidden=list.length<=limit
  }
  search.oninput=()=>{query=search.value;limit=12;draw()};draw()
- tabs.querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})
+ 
  }
  function animate(cv,v){
  const c=cv.getContext('2d'),m=cam20[v.motion],a=m?.[2].split(' ').map(Number),id=v.motion
@@ -2750,7 +2757,7 @@ const suite20=()=>{
   lists[name]=[...new Set([...(lists[name]||[]),v.id])];if(save('folders',lists))notify(T('تم الحفظ في ','Saved to ')+name)
  }
 
- const tabs22=T(['الفكرة','السكربت','المشاهد','الأسلوب','البرومبت','التصدير'],['Idea','Script','Scenes','Style','Prompt','Export'])
+ const tabs22=T(['قالب أو فكرة','السكربت والهوك','المشاهد والأسلوب','المشاهد والأسلوب','البرومبت','التصدير'],['Template or idea','Script & hook','Scenes & style','Scenes & style','Prompt','Export'])
  const platforms=['Reels','Shorts','TikTok','YouTube'],apps=['ChatGPT','Claude','Muse']
  function go(id){if(location.hash==='#'+id)route();else to(id)}
  function archive(){
@@ -2784,33 +2791,26 @@ const suite20=()=>{
   el('h1',lead,user?T('أهلًا ','Welcome, ')+user.name.split(' ')[0]:T('وش حاب تصنع اليوم؟','What will you make today?'))
   const r=row(lead);btn(r,T('＋ مقطع جديد','＋ New reel'),()=>begin());btn(r,T('تصفّح القوالب','Browse templates'),()=>browse())
   if(st.topic||st.script)btn(lead,T('تابع · ','Resume · ')+(st.topic||st.script).slice(0,36),()=>go('studio'))
-  const actions=row(root);btn(actions,T('مشاهد الأساليب','Style films'),()=>render23(root,0,i=>{st.look22=allowed23.indexOf(i)+1;st.lookName=looks[i][1];step=st.step22=st.script?3:0;persist();go('studio')}));link(actions,'start',T('برومبت سريع','Quick prompt'));link(actions,'tools',T('الأدوات','Tools'));link(actions,'planner',T('التخطيط','Planner'))
-  if(!pro)link(actions,'guide',T('الدليل و Pro','Guide & Pro'))
-  if(!settings.done){
-   const d=el('details',root,null,'card20');d.open=false
-   el('summary',d,T('خصّص اقتراحاتك · ٣ أسئلة','Personalize · 3 questions'))
-   prefs(d);btn(d,T('تخطي','Skip'),()=>{settings.skip=true;save('prefs',settings);d.open=false})
-  }
+  const flow=el('ol',root,null,'flow26')
+  for(const label of [tabs22[0],tabs22[1],tabs22[2],tabs22[4],tabs22[5]])el('li',flow,label)
   const rec=templates.filter(x=>x.g[0]===settings.genre)
   H(root,T('مقترحة لك','For you'))
   const b=box(root,'tiles22')
   const sorted=[...new Set([...rec,...(pro?[0,96,53,29].map(n=>templates.find(v=>v.item.n===n)):[]),...templates])];sorted.slice(0,pro&&innerWidth<600?4:3).forEach(v=>tile(b,v))
   if(!rec.length&&settings.genre){hookList.filter(x=>x.g[0]===settings.genre).slice(0,2).forEach(v=>renderCard(root,v))}
   if(shelf.length||projects10.length){H(root,T('آخر المشاريع','Recent projects'));recent(root,2)}
-  const next=jobs.filter(x=>x.date>=dateKey(new Date)&&x.stage!==4).sort((a,b)=>a.date.localeCompare(b.date))[0]
-  if(next)btn(root,next.date+' · '+next.title,()=>{date=next.date;go('planner')})
  }
- function browse(only=false){tab=1;cat='';folder='';query='';styleFilter='';durationFilter=0;fav=only;if(only)tab=0;limit=12;go('library')}
+ function browse(only=false){tab=1;cat='';folder='';query='';styleFilter='';durationFilter=0;fav=only;limit=12;go('library')}
  function recent(p,num=50){
   shelf.slice(0,num).forEach(x=>{const r=row(p);btn(r,(x.topic||x.script).slice(0,60),()=>begin({...x}));btn(r,T('حذف','Delete'),()=>{if(confirm(T('حذف هذه النسخة؟','Delete this copy?'))){shelf.splice(shelf.indexOf(x),1);save('drafts',shelf);route()}})})
   projects10.slice(0,num).forEach((x,i)=>btn(row(p),x.title,()=>{$('#list10').selectedIndex=i;$('#open10').click()}))
  }
  function projects(){
   if(st.topic||st.script)btn(root,T('متابعة · ','Resume · ')+(st.topic||st.script).slice(0,50),()=>go('studio'),'primary20')
-  const r=row(root);btn(r,T('★ المفضلة','★ Favorites'),()=>browse(true));link(r,'planner',T('التخطيط','Planner'));link(r,'director',T('المحرر','Timeline'))
+  const r=row(root);btn(r,T('★ المفضلة','★ Favorites'),()=>browse(true));link(r,'director',T('المحرر','Timeline'))
   P(root,T('المشاريع محفوظة في هذا المتصفح فقط.','Projects are stored in this browser only.'))
   recent(root)
-  for(const name of Object.keys(lists)){const r=row(root);btn(r,name+' · '+lists[name].length,()=>{tab=0;cat=query=styleFilter='';fav=false;folder=name;go('library')});btn(r,T('حذف المجموعة','Delete collection'),()=>{if(confirm(name+'؟')){delete lists[name];save('folders',lists);route()}})}
+  for(const name of Object.keys(lists)){const r=row(root);btn(r,name+' · '+lists[name].length,()=>{tab=1;cat=query=styleFilter='';fav=false;folder=name;go('library')});btn(r,T('حذف المجموعة','Delete collection'),()=>{if(confirm(name+'؟')){delete lists[name];save('folders',lists);route()}})}
   btn(root,T('إنشاء مشروع','Create project'),()=>begin())
  }
  function account22(){
@@ -2838,11 +2838,13 @@ const suite20=()=>{
  }
 
  function studio(){
+  if(step===3)step=2
+  const seq=[0,1,2,4,5],idx=seq.indexOf(step)
   const item=films.find(x=>x.id===st.film),g=groups.find(x=>x[0]===st.genre)||groups[0],q=g[0]==='quran'
   st.genre=g[0];st.seconds=Math.max(1,Math.min(+st.seconds||(pro?15:10),pro?300:10));st.app=providers[st.app]?st.app:settings.app||'ChatGPT'
   const change=n=>{step=st.step22=n;persist();route();window.scrollTo(0,0)}
-  const prog=el('progress',root,null,'step22');prog.max=6;prog.value=step+1
-  const b=box(root);H(b,(step+1)+' / 6  ·  '+tabs22[step])
+  const prog=el('progress',root,null,'step22');prog.max=5;prog.value=idx+1
+  const b=box(root);H(b,(idx+1)+' / 5  ·  '+tabs22[step])
   const input=(k,title,defaultVal='',kind='text',parent=b)=>{const f=field(parent,title,st[k]??defaultVal,kind);f.oninput=()=>{st[k]=f.value;persist()};return f}
   const script=lines(st.script||''),seconds=st.seconds
   const shots=script.map((x,i)=>{
@@ -2880,10 +2882,6 @@ const suite20=()=>{
    if(!q)btn(b,T('نسخ طلب كتابة سكربت','Copy script brief'),x=>copyText('Write a realistic '+seconds+'s script about '+st.topic+' in '+(EN?'English':'natural spoken Arabic')+'. Start with a concrete problem. One observable action per line. No invented testimonials. '+brand22(),x))
   }
   if(step===2){
-   P(b,T('التوقيت تلقائي. عدّل وصف الصورة تحت كل عبارة.','Auto-timed. Edit visual notes under each line.'))
-   shots.forEach((s,i)=>{const p=box(b);H(p,s.text);const f=field(p,s.start+' – '+s.end+' s',s.note,'area');f.rows=2;f.oninput=()=>{(st.notes??={})[i]=f.value;persist()}})
-  }
-  if(step===3){
    function previewStep24(){
     const v=templates.find(x=>x.item===item)
     const edit=timed25(item,shots)
@@ -2893,36 +2891,34 @@ const suite20=()=>{
    const look=sel(b,[T('تلقائي','Auto'),...(pro?order10:[0,4]).map(i=>looks[i][1])],st.look22||0,T('أسلوب الإنتاج','Production style'))
    look.onchange=()=>{st.look22=look.selectedIndex;st.lookName=look.selectedIndex?look.selectedOptions[0].text:'';persist()}
    btn(b,item?T('عاين نصك · ','Preview script · ')+seconds+'s':T('شاهد الأسلوب','Play style'),()=>item?previewStep24():render23(root,allowed23[look.selectedIndex-1]??0,k=>{look.selectedIndex=allowed23.indexOf(k)+1;look.onchange()}))
-   const app=sel(b,Object.keys(providers),Object.keys(providers).indexOf(st.app),T('أداة التنفيذ','Production tool'))
-   app.onchange=()=>{st.app=app.selectedOptions[0].text;persist()}
+   const notes=el('details',b)
+   el('summary',notes,T('تعديل وصف اللقطات · ','Edit shot directions · ')+shots.length)
+   shots.forEach((s,i)=>{const p=box(notes);H(p,s.text);const f=field(p,s.start+' – '+s.end+' s',s.note,'area');f.rows=2;f.oninput=()=>{s.note=f.value;(st.notes??={})[i]=f.value;persist()}})
    if(current())P(b,T('الهوية · ','Identity · ')+current().name)
    link(row(b),'account',T('تخصيص الهوية','Edit identity'))
   }
   if(step===4){
-   H(b,st.app);P(b,T('انسخ البرومبت والصقه في الأداة المختارة.','Copy this prompt into your selected tool.'))
+   if(!apps.includes(st.app))st.app='ChatGPT'
+   const app=sel(b,apps,apps.indexOf(st.app),T('الأداة','Tool'))
+   app.onchange=()=>{st.app=apps[app.selectedIndex];persist();route()}
+   P(b,st.app==='Muse'?T('أرفق الصوت والمشاهد مع تعليمات المونتاج.','Attach audio and scenes with these editing instructions.'):T('انسخ البرومبت إلى ','Paste this prompt into ')+st.app+T(' لإنشاء المشاهد.',' to generate the scenes.'))
    btn(b,T('نسخ البرومبت','Copy prompt'),x=>copyText(promptFor(st.app),x),'primary20')
    const d=el('details',b);el('summary',d,T('راجع النص','Review text'));el('pre',d,promptFor(st.app)).dir='ltr'
-   if(pro){for(const a of apps.filter(x=>x!==st.app))btn(row(d),a,x=>copyText(promptFor(a),x))}
+   
   }
   if(step===5){
-   btn(b,T('حفظ نسخة','Save copy'),()=>{if(archive())notify(T('محفوظ في مشاريعي','Saved to Projects'))})
-   btn(b,T('محرر التوقيت والصوت','Timeline & audio'),()=>{
+   const advanced=el('details',b);el('summary',advanced,T('خيارات المشروع','Project options'));btn(advanced,T('حفظ نسخة','Save copy'),()=>{if(archive())notify(T('محفوظ في مشاريعي','Saved to Projects'))})
+   btn(advanced,T('محرر التوقيت والصوت','Timeline & audio'),()=>{
     if(pro){const gg=[...g];gg[3]=st.look22?order10[st.look22-1]:g[3];fresh16([st.topic,st.topic,'',0,shots.map(x=>[x.end-x.start,x.cam,x.text,x.text,x.note])],gg)}
     else{if(!confirm(T('استبدال نص التوقيت؟','Replace the timeline?')))return;unlink11();$('#dtext').value=st.script;$('#dsec').value=seconds;$('#dkind').value=q?'quran':'script';$('#dmake').click();go('director')}
    })
-   if(!pro){P(b,T('الغلاف وحزمة الإنتاج الكاملة ضمن Pro','Cover and full kit with Pro'));lock(b)}
+   if(!pro){btn(b,T('تنزيل النص والمشاهد','Download script and shots'),()=>download(st.script+'\n\n'+sceneText,'Noor.txt'),'primary20');P(b,T('حزمة الإنتاج الكاملة ضمن Pro','Full production kit with Pro'));lock(b)}
    else{
     P(b,T('تشمل الحزمة النص والترجمة والتوقيت والغلاف وبرومبتات الأدوات وملف المشروع.','Includes script, subtitles, timing, cover, prompts and project.'))
     if(item)P(b,T('معاينة HTML مرفقة تستخدم رسوم القالب مع نصك وتوقيتك.','The HTML preview pairs the template artwork with your script and timing.'))
     const chosen=item||films.find(x=>x.g===g)||films[0]
-    const cv=el('canvas',b);cv.width=1080;cv.height=1920;cv.style.cssText='width:min(100%,230px);display:block;margin:auto;border-radius:14px'
-    const cover=input('cover22',T('عنوان الغلاف','Cover title'),title())
-    const redraw=()=>frame22(cv,chosen,0,'cover',title(),allowed23[st.look22-1]??preferred24(chosen));cover.oninput=()=>{st.cover22=cover.value;persist();redraw()};redraw()
-    const download=()=>cv.toBlob(blob=>{if(blob)download15(blob,'Noor.png')})
-    btn(b,T('تنزيل الغلاف PNG','Save cover PNG'),async()=>{redraw();download()})
-    cover.maxLength=65;const caption=input('caption22',T('وصف المنشور','Caption'),[...new Set([script[0],script.at(-1)])].join('\n'),'area')
-    input('cta22',T('دعوة للتفاعل','Call to action'),ending)
-    btn(b,T('نسخ المنشور','Copy post'),x=>copyText(post(),x))
+    const cv=document.createElement('canvas');cv.width=1080;cv.height=1920
+    const redraw=()=>frame22(cv,chosen,0,'cover',title(),style25())
     btn(row(b),T('تحميل وصفة الإنتاج ZIP','Download recipe ZIP'),async x=>{
      x.disabled=true
      try{
@@ -2938,16 +2934,16 @@ const suite20=()=>{
       download15(pack(files),'Noor-Studio.zip');archive()
      }catch{notify(T('تعذّر التصدير. تأكد من الاتصال.','Could not export. Check connection.'))}finally{x.disabled=false}
     },'gold20')
-    link(row(b),'planner',T('خطط للنشر','Plan publication'))
+    
    }
   }
   const bar=box(root,'row20 action22')
-  if(step)btn(bar,T('رجوع','Back'),()=>change(step-1))
-  if(step<5)btn(bar,T('التالي · ','Next · ')+tabs22[step+1],()=>{
+  if(step)btn(bar,T('رجوع','Back'),()=>change(seq[idx-1]))
+  if(step<5)btn(bar,T('التالي · ','Next · ')+tabs22[seq[idx+1]],()=>{
    if(!step&&!st.topic?.trim())return notify(T('اكتب فكرتك أولًا','Add an idea'))
    if(!step&&(!(+st.seconds>=1&&+st.seconds<=(pro?300:10))))return notify(T('تحقق من المدة','Check duration'))
    if(step===1){const a=lines(st.script||'');if(!a.length||a.length>Math.min(seconds,150)||a.some(x=>x.includes('|')||x.length>500))return notify(T('أدخل نصًا، بحد أقصى سطر لكل ثانية، بدون |','Use up to one line per second without |'))}
-   change(step+1)
+   change(seq[idx+1])
   },'primary20')
   else btn(bar,T('مشاريعي','Projects'),()=>{if(archive())go('projects')},'primary20')
  }
@@ -3043,7 +3039,9 @@ const suite20=()=>{
  }
  function route(){
  observe.disconnect()
- const id=location.hash.slice(1)||'home',index=routes.indexOf(id)
+ let id=location.hash.slice(1)||'home'
+ if(['tools','planner'].includes(id)){id='home';history.replaceState(null,'','#home')}
+ const index=routes.indexOf(id)
  const active=index===5?1:index===6?3:index<0?2:index
  nav.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  root.replaceChildren();root.hidden=index<0
