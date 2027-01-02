@@ -2,18 +2,129 @@
 @font-face{font-family:T;src:url('/t500.woff2')}@font-face{font-family:T;font-weight:bold;src:url('/t700.woff2')}
 *{box-sizing:border-box}body{margin:auto;width:min(94%,1000px);background:#fffbf0;color:#103739;font:17px/1.55 T,Arial;padding-bottom:65px}header,nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:18px 0}header b{margin-inline-end:auto;font-size:21px}img{vertical-align:middle;width:34px}button,a,select,input{font:inherit;font-weight:bold;background:#fffdf7;color:inherit;border:1px solid #dcdcd0;border-radius:14px;padding:9px 15px;text-decoration:none;cursor:pointer;max-width:100%}button:hover,a:hover{border-color:#ba893c}button:focus-visible,a:focus-visible{outline:3px solid #cb9847}nav{border-block:1px solid #dfdfd1;padding:10px 0;margin-bottom:20px}nav a{flex:1;text-align:center;border:none;background:none}.active,.primary{background:#074849;color:#fff9e5}.gold{background:#f6d28c;color:#09363c;border:none}h1{font-size:clamp(23px,4vw,34px);margin:22px 0 6px}p{margin:0 0 18px;color:#526964}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:16px}.tile{overflow:hidden;padding:0;text-align:start;background:#fffef8;border-radius:19px}.tile span{display:block;padding:11px}.tile canvas{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#0b2937}dialog{margin:auto;background:#fffbf0;border:none;border-radius:20px;color:inherit;width:min(94vw,460px);max-height:94dvh;padding:18px}dialog::backdrop{background:#02141dd9}dialog .bar{justify-content:space-between}#movie{width:auto;max-width:100%;height:min(58dvh,560px);display:block;border-radius:14px;margin:12px auto;background:#142332}input,select{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;font:15px/1.6 Arial;padding:16px;background:#fffefb;border:1px solid #e8dfcc;border-radius:15px}.filter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.filter label:last-child{grid-column:1/-1}label{font-weight:bold;font-size:16px}label select{margin-top:5px;font-size:16px}#copy{width:100%;padding:14px}dialog a{display:block;margin:12px 0;text-align:center}#code{direction:ltr;cursor:text}#profile21{max-width:34%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#notice{font-weight:bold;text-align:center}
 @media(max-width:540px){.grid{grid-template-columns:1fr 1fr;gap:10px}.tile{font-size:15px}header b{font-size:17px}header :is(button,a){font-size:14px;padding:8px}header img{width:27px}.bar button{font-size:15px;padding:9px}select{padding:10px 5px}.filter{grid-template-columns:1fr}body{width:91%}}
+.top,.tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.top{justify-content:space-between;margin:18px 0 10px}.top input{width:min(50%,300px);cursor:text;font-weight:400}.top h1{margin:0;font-size:clamp(21px,4vw,32px)}.tabs{margin-bottom:20px}.tabs button{padding:5px 12px;font-size:15px;border-radius:30px}.tabs [aria-pressed=true]{background:#103739;color:white}.tile{position:relative;display:flex;flex-direction:column;padding-bottom:10px}.tile canvas{aspect-ratio:9/16;height:auto}.tile span{padding:10px 10px 0;line-height:1.35}.tile div{font:13px T,Arial;color:#506665;padding:3px 10px;text-align:start}.tile small,.tile em{position:absolute;top:9px;background:#071c25db;color:#ffdf95;padding:4px 7px;border-radius:9px;font:700 11px Arial;direction:ltr}.tile small{left:8px}.tile em{right:8px;color:white}.tile:hover{border-color:#a47630}
+html:has(#watch[open]){overflow:hidden}#watch[open]{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#06181e;color:white;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 8px max(10px,env(safe-area-inset-bottom));touch-action:pan-x}#watch button{color:white;background:#ffffff16;border-color:#ffffff33}#watch .primary{color:#10292a;background:#ffda8b}#watch .bar{width:min(100%,460px);flex-wrap:nowrap}#movie{height:auto;width:auto;max-height:calc(100dvh - 195px);max-width:100%;min-height:0;object-fit:contain;margin:7px auto}#details{margin:6px auto;text-align:center;font-size:15px}#progress{width:min(95%,390px);height:4px;accent-color:#ffd581;direction:ltr}#watch button{padding:8px 11px}#watch .step{font:18px Arial}#watch #take{flex:1;font-size:15px}@media(max-width:400px){#watch .bar{gap:4px}#watch button{padding:8px}.tabs button{font-size:14px;padding:5px 9px}}
 </style></head><body>
 <header><b><img src="/sun.svg" alt=""> استوديو نور</b><button id="profile21"></button><a id="lang"></a><button id="access" class="gold"></button></header>
 <nav><a id="styles" href="#styles"></a><a id="prompts" href="#prompts"></a></nav><main></main>
-<dialog id="watch"><div class="bar"><b id="title"></b><button onclick="this.closest('dialog').close()" aria-label="Close">×</button></div><canvas id="movie" width="432" height="768"></canvas><div class="bar"><button id="play"></button><button class="primary" id="take"></button></div></dialog>
+<dialog id="watch"><div class="bar"><b id="title"></b><button onclick="this.closest('dialog').close()" aria-label="Close">×</button></div><canvas id="movie" width="432" height="768"></canvas><progress id="progress" max="15"></progress><div id="details"></div><div class="bar"><button class="step" aria-label="Previous" onclick="step(-1)">↑</button><button class="step" aria-label="Next" onclick="step(1)">↓</button><button id="play"></button><button class="primary" id="take"></button></div></dialog>
 <dialog id="pro"><div class="bar"><b>Noor Studio Pro</b><button onclick="this.closest('dialog').close()" aria-label="Close">×</button></div><p id="info"></p><input autocomplete="off" id="code" placeholder="NS1.…" aria-label="Pro code"><button class="primary" id="activate"></button><a id="buy" href="https://ko-fi.com/nooralawwaleen/shop"></a><p id="status" role="status"></p></dialog>
 <dialog id="account21"><div class="bar"><b id="user21"></b><button id="close21" aria-label="Close">×</button></div><p id="status21"></p><div id="google21"></div><button id="out21" hidden></button></dialog>
 <script src="/api/account?boot=1"></script><script>
 const $=s=>document.querySelector(s),EN=new URLSearchParams(location.search).get('lang')==='en',T=(a,b)=>EN?b:a,tr=T,words=s=>s.trim().split(/\s+/).filter(Boolean)
 document.documentElement.lang=T('ar','en');document.documentElement.dir=T('rtl','ltr')
 $('header b').lastChild.nodeValue=T(' استوديو نور',' Noor Studio')
-const pro=false,films=[{"n": 0, "p": ["الرسالة الأخيرة", "One last letter", "", 0, [[5, 2, "بقيت دقيقة على القطار", "One minute left", "One minute left"], [5, 0, "وصلت الرصيف والرسالة بيدي", "I ran to the platform", "I ran to the platform"], [5, 1, "وقرأت اسمي على الظرف", "The letter bore my name", "The letter bore my name"]]], "g": ["story", "قصص وغموض", "Story & mystery", 2, "Plant one clue before its meaning is known. Preserve geography and reveal the clue again at the turn.", "Hold the clue just long enough to register. Cut on the discovery."]}, {"n": 1, "p": ["من صوت إلى مشاهد", "Sound to scenes", "", 0, [[5, 2, "وين أقطع المشهد؟", "Where should I cut?", "Where should I cut?"], [5, 0, "حدّد آخر كلمة في العبارة", "Mark the last word", "Mark the last word"], [5, 1, "وطابقها مع حركة الصورة", "Match it to the movement", "Match it to the movement"]]], "g": ["creator", "صناعة المحتوى", "Creator workflow", 1, "Reveal an actual workflow through input, transformation and result. Use supplied screens or clearly stylized diagrams.", "Match the input and output with a precise before and after cut."]}, {"n": 2, "p": ["ملاحظات مبعثرة", "Scattered notes", "", 0, [[5, 2, "وين كتبت فكرة أمس؟", "Where is yesterday’s idea?", "Where is yesterday’s idea?"], [5, 0, "جمعت الملاحظات في مكان واحد", "I put my notes together", "I put my notes together"], [5, 1, "وسميت كل فكرة بتاريخها", "And dated every idea", "And dated every idea"]]], "g": ["ad", "إعلانات ومتاجر", "Ads & retail", 4, "Show the product solving one visible problem under consistent lighting. Preserve actual packaging and omit unsupported claims or prices.", "Keep the product readable through cuts. Hold the supplied call to action."]}],namesAR=[[0, "القص الورقي السينمائي"], [4, "السينما ثلاثية الأبعاد"]],namesEN=[[0, "Cinematic paper cut"], [4, "Cinematic 3D"]],techniques={"0": ["CINEMATIC PAPER CUT", "Build a miniature theatre in layered card stock. Cut irregular silhouettes with restrained fibre grain. Separate the distant sky, relief landscape, subject, practical light and near framing elements. Let a warm key from screen left catch bevels and cast short, soft contact shadows onto the next layer.", "Move the near layer by 24 px, the subject by 10 px and the horizon by 3 px per 1080 px of frame width. Use a foreground contour as a motivated wipe."], "4": ["CINEMATIC 3D", "Construct real volumetric meshes with purposeful bevels and believable proportions. Use a perspective camera, matte textured materials, a soft area key, warm edge light, ambient occlusion and grounded contact shadows. Maintain consistent world units and near/far clipping.", "Use a restrained 35–50 mm equivalent lens. Ease through one short dolly or orbit. Preserve depth ordering, contact points and inertia. Render geometry at each frame instead of deforming a flat image."]},artRules={"0": ["Tactile cut-paper relief. Use visible cardstock edges, directional fibre and tiny variations in cut depth. No glossy plastic or flat icon shapes.", "Separate the subject from its background with a narrow raised edge and a cast shadow that tracks the key light.", "Move one near paper silhouette across the frame to reveal a second layer of action.", "Settle the layered pieces with a subtle overlap. Preserve their thickness through the cut."], "4": ["Cinematic 3D realism. Use lifelike surfaces, controlled reflections and atmospheric light. No miniature podiums or toy proportions.", "Establish depth with a near foreground edge, a grounded subject and a distant horizon.", "Track the movement with restrained perspective change and physically motivated highlights.", "Settle the camera on the focal plane and let secondary motion decay naturally."]};
+const pro=false,films=[{"n": 0, "p": ["قصة قصيرة", "Short story", "arba-kalimat", 0, [[3, 2, "بقيت دقيقة واحدة", "One minute remained", "Snap focus on the second hand of a station clock."], [3, 1, "وكان الرصيف فارغًا", "The platform was empty", "Reveal a deserted platform through drifting steam."], [3, 0, "ركضت أحمل الرسالة", "I ran with the letter", "Track an envelope in a running courier’s hand."], [3, 4, "لكن القطار تحرّك", "But the train pulled away", "Push toward the receding train as it enters fog."], [3, 2, "فتحتها وقرأت اسمي", "I opened it and read my own name", "Match the envelope seal to the round clock from the opening."]]], "g": ["story", "قصص وغموض", "Story & mystery", 2, "Plant one clue before its meaning is known. Preserve geography and reveal the clue again at the turn.", "Hold the clue just long enough to register. Cut on the discovery."]}, {"n": 1, "p": ["من صوت إلى مشاهد", "Sound to scenes", "", 0, [[5, 2, "وين أقطع المشهد؟", "Where should I cut?", "Where should I cut?"], [5, 0, "حدّد آخر كلمة في العبارة", "Mark the last word", "Mark the last word"], [5, 1, "وطابقها مع حركة الصورة", "Match it to the movement", "Match it to the movement"]]], "g": ["creator", "صناعة المحتوى", "Creator workflow", 1, "Reveal an actual workflow through input, transformation and result. Use supplied screens or clearly stylized diagrams.", "Match the input and output with a precise before and after cut."]}, {"n": 2, "p": ["ملاحظات مبعثرة", "Scattered notes", "", 0, [[5, 2, "وين كتبت فكرة أمس؟", "Where is yesterday’s idea?", "Where is yesterday’s idea?"], [5, 0, "جمعت الملاحظات في مكان واحد", "I put my notes together", "I put my notes together"], [5, 1, "وسميت كل فكرة بتاريخها", "And dated every idea", "And dated every idea"]]], "g": ["ad", "إعلانات ومتاجر", "Ads & retail", 4, "Show the product solving one visible problem under consistent lighting. Preserve actual packaging and omit unsupported claims or prices.", "Keep the product readable through cuts. Hold the supplied call to action."]}, {"n": 29, "p": ["تصوير ساعة", "a watch shoot", "", 0, [[3, 2, "ركز على الثواني", "Follow the seconds", "Macro push into a ticking steel watch"], [3, 1, "وين اختفت العقارب؟", "Where did the hands go?", "Tilt into the glare on the crystal"], [3, 0, "حرك الضوء للجانب", "Move the light sideways", "Slide the softbox until its reflection clears the dial"], [3, 2, "رجعت التفاصيل", "The dial is clear", "Cut tight to the gold minute hand"], [3, 4, "نفس الساعة، إضاءة مختلفة", "Same watch, different light", "Pull back to show the complete steel bracelet"]]], "g": ["ad", "إعلانات ومتاجر", "Ads & retail", 4, "Show the product solving one visible problem under consistent lighting. Preserve actual packaging and omit unsupported claims or prices.", "Keep the product readable through cuts. Hold the supplied call to action."]}],namesAR=[[0, "القص الورقي السينمائي"], [4, "السينما ثلاثية الأبعاد"]],namesEN=[[0, "Cinematic paper cut"], [4, "Cinematic 3D"]],techniques={"0": ["CINEMATIC PAPER CUT", "Build a miniature theatre in layered card stock. Cut irregular silhouettes with restrained fibre grain. Separate the distant sky, relief landscape, subject, practical light and near framing elements. Let a warm key from screen left catch bevels and cast short, soft contact shadows onto the next layer.", "Move the near layer by 24 px, the subject by 10 px and the horizon by 3 px per 1080 px of frame width. Use a foreground contour as a motivated wipe."], "4": ["CINEMATIC 3D", "Construct real volumetric meshes with purposeful bevels and believable proportions. Use a perspective camera, matte textured materials, a soft area key, warm edge light, ambient occlusion and grounded contact shadows. Maintain consistent world units and near/far clipping.", "Use a restrained 35–50 mm equivalent lens. Ease through one short dolly or orbit. Preserve depth ordering, contact points and inertia. Render geometry at each frame instead of deforming a flat image."]},artRules={"0": ["Tactile cut-paper relief. Use visible cardstock edges, directional fibre and tiny variations in cut depth. No glossy plastic or flat icon shapes.", "Separate the subject from its background with a narrow raised edge and a cast shadow that tracks the key light.", "Move one near paper silhouette across the frame to reveal a second layer of action.", "Settle the layered pieces with a subtle overlap. Preserve their thickness through the cut."], "4": ["Cinematic 3D realism. Use lifelike surfaces, controlled reflections and atmospheric light. No miniature podiums or toy proportions.", "Establish depth with a near foreground edge, a grounded subject and a distant horizon.", "Track the movement with restrained perspective change and physically motivated highlights.", "Settle the camera on the focal plane and let secondary motion decay naturally."]};
 const camera11=['Smooth medium tracking','Wide establishing shot','Macro close-up','Locked camera','Slow dolly in','Overhead view'];
+let surface18
+function ink18(c,w,h,t,k,render){
+ const W=k===7?108:k===14?144:324,H=W*16/9
+ if(!surface18)surface18=document.createElement('canvas')
+ const cv=surface18
+ if(cv.width!==W){cv.width=W;cv.height=H}
+ const a=cv.getContext('2d',{willReadFrequently:true})
+ a.save();a.scale(W/540,H/960);if(render)render(a);else graphic(a,t,k===8?5:k===13?2:0,state.scene,true);a.restore()
+ const im=a.getImageData(0,0,W,H),d=im.data,src=d.slice(),l=new Uint8Array(W*H)
+ for(let j=0;j<l.length;j++)l[j]=(src[j*4]*3+src[j*4+1]*6+src[j*4+2])/10
+ let seed=17+Math.floor(t*96)
+ const palette=[[24,17,52],[42,27,79],[64,50,117],[68,99,151],[65,154,164],[126,202,166],[249,159,93],[255,218,119],[255,246,203]]
+ const tile=k===12?new Map():null
+ for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+ const j=i*4,r=src[j],g=src[j+1],b=src[j+2],u=l[i]
+ const edge=Math.min(1,(Math.abs(u-l[x?i-1:i])+Math.abs(u-l[y?i-W:i]))/36)
+ let R,G,B
+ if(k===7){
+ const v=Math.floor((u+((x+y)%2?4:-4))/30)
+ ;[R,G,B]=palette[r>b+35&&u>95?Math.min(8,6+Math.floor((u-95)/64)):Math.min(8,Math.max(0,v))]
+ }else if(k===8){
+ const dot=((x+y)%8-4)**2+((x-y+H)%8-4)**2 < (220-u)*.055
+ const f=(1-edge*.94)*(dot?.42:1)
+ ;[R,G,B]=(u<49?[26,25,54]:u>215?[255,241,183]:r>b?(u>145?[255,179,55]:[228,65,62]):u>115?[49,187,192]:[48,75,143]).map(n=>n*f)
+ }else if(k===9||k===10){
+ const e=Math.max(edge,Math.abs(l[Math.max(i-W*2,0)]-u)/140)
+ if(k===9){
+ const hot=r>b,glow=e*(.85+.15*Math.cos(y*.03-t*6.28))
+ R=12+r*.1+glow*(hot?255:35);G=7+g*.042+glow*(hot?75:254);B=38+b*.2+255*glow
+ }else{
+ const grid=x%36===0||y%36===0?26:x%9===0||y%9===0?8:0
+ const v=grid+u*.17
+ R=5+v*.43+e*175;G=41+v+e*197;B=86+v+e*170
+ }
+ }else if(k===11){
+ const hatch=(x+y+Math.round(3*Math.sin(y*.075)))%6
+ const dark=edge>.6||hatch<(192-u)/33||(u<78&&(x-y+H)%5<2)
+ ;[R,G,B]=dark?[47,30,28]:[251,224,170]
+ }else if(k===12){
+ const row=Math.floor(y/8),xx=x+row%2*5,col=Math.floor(xx/10),dx=xx%10,dy=y%8
+ const side=(row+col)%2?dx:9-dx,tri=side*8>dy*10?1:0
+ const key=(row*40+col)*2+tri
+ let color=tile.get(key)
+ if(!color){
+ const pos=Math.min(H-1,row*8+(tri?2:5))*W+Math.max(0,Math.min(W-1,col*10-row%2*5+((row+col)%2===tri?7:2)))
+ const z=l[pos]
+ color=src[pos*4]>src[pos*4+2]?(z>173?[255,201,75]:z>95?[227,91,41]:[120,39,86]):z>153?[49,201,183]:z>76?[36,117,185]:[34,48,114]
+ tile.set(key,color)
+ }
+ const seam=!dx||!dy||Math.abs(side*8-dy*10)<4
+ const f=seam?.19:.89+.16*Math.cos(col*.53+row*.21-t*6.28)+dy*.014
+ R=color[0]*f;G=color[1]*f;B=color[2]*f
+ }else if(k===13){
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0
+ const grain=(seed>>>24)*.083-10
+ R=32+r*.73+u*.18+grain;G=27+g*.72+u*.1+grain;B=24+b*.53+u*.13+grain
+ }else{
+ const f=[.52,1.23,.94,.77][(x+y)%4]*(y%4===0?.69:1)
+ R=r*f+20;G=g*f+14;B=b*f+8
+ }
+ d[j]=R;d[j+1]=G;d[j+2]=B
+ }
+ a.putImageData(im,0,0);c.save();c.imageSmoothingEnabled=k!==7&&k!==14
+ if(k===9){c.filter='blur('+Math.max(1,w/115)+'px) brightness(2)';c.drawImage(cv,0,0,w,h);c.filter='none';c.globalCompositeOperation='screen'}
+ c.drawImage(cv,0,0,w,h);c.restore()
+}
+
+function film20(c,w,h,t,k,render){
+ const n=k-15,W=n===9?216:288,H=W*16/9
+ if(!surface18)surface18=document.createElement('canvas')
+ const cv=surface18
+ if(cv.width!==W){cv.width=W;cv.height=H}
+ const a=cv.getContext('2d',{willReadFrequently:true})
+ a.save();a.scale(W/540,H/960)
+ if(render)render(a);else if(n===6||n===3)solids(a,t,state.scene)
+ else graphic(a,n===1?Math.round(t*30)/30:t,n===2?2:n===14?1:0,state.scene,true)
+ a.restore()
+ const im=a.getImageData(0,0,W,H),d=im.data,z=d.slice()
+ const L=j=>.3*z[j]+.58*z[j+1]+.12*z[j+2]
+ for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i+=4){
+ let j=i
+ if(n===9){const o=x%9+y%8>8?6:2;j=4*((y-y%8+o)*W+x-x%9+o)}
+ if(n===2)j=Math.min(z.length-4,i+(y%74<4?24:0))
+ let r=z[j],g=z[j+1],b=z[j+2],v=L(j),noise=((x*719+y*391+x*y*37)%79-39)*.36,edge=Math.abs(v-L(Math.max(0,j-W*4)))+Math.abs(v-L(Math.max(0,j-4))),m
+ switch(n){
+ case 0:m=1.1-.32*((x/W-.5)**2+(y/H-.5)**2);r=r*m+10;g=g*m;b=b*m+13;break
+ case 1:m=Math.min(1,edge/130);r=r*.8+50+noise*.4-m*42;g=g*.86+30-m*25;b=b*.79+42-m*30;break
+ case 2:m=y%74<2+Math.sin(x*.16)?244:Math.floor(v/42)*38+noise;r=m+27;g=m+10;b=m*.85;break
+ case 3:m=Math.min(1,Math.abs(y/H-.59)*3);r=r*(1-m)+m*(z[Math.min(i+12,z.length-4)]*.7+63);g=g*1.09;b=b*.88;break
+ case 4:r=v*.78+68+noise;g=v*.68+34+noise;b=v*.46+22+noise;break
+ case 5:m=Math.max(0,(v-67)*1.35)*((x+y*2)%59<16?.43:1);r=m;g=m;b=m+10;break
+ case 6:if((x+y*2)%48<2||(x-y*2)%48===0){r+=18;g+=25;b+=26}break
+ case 7:r=104+r*.58+noise;g=97+g*.58+noise;b=114+b*.53+noise;break
+ case 8:r=g=b=v*1.1+noise*2-edge*.9-((x+y)%5===0?30:0);break
+ case 9:m=x%9+y%8>8?.84:1.13;r*=m;g*=m;b*=m;break
+ case 10:r=v*2-40;g=v*2.7-350;b=198-Math.abs(v-68)*1.35;break
+ case 11:m=Math.min(1,edge*.03+v*v/96000)*(.82+.28*Math.sin(x*.037+t*6.28));r=14+m*255;g=15+m*199;b=18+m*86;break
+ case 12:r=Math.floor(z[Math.max(0,j-8)]/68)*74+36;g=Math.floor(g/88)*79+34+noise;b=77+Math.floor(b/95)*56;break
+ case 13:r=64+v*.9-edge;g=r+6;b=r+1;break
+ case 14:r=v*1.3+32;g=v*.52;b=v*.69+104;if(y>H*.7&&(y%13===0||Math.abs((x-W/2)/(y-H*.56)*10)%2<.09)){g=211;b=250}break
+ }
+ d[i]=r;d[i+1]=g;d[i+2]=b
+ }
+ a.putImageData(im,0,0)
+ c.save();c.drawImage(cv,0,0,w,h)
+ if(n===3){c.filter='blur('+Math.max(2,w*.012)+'px)';c.beginPath();c.rect(0,0,w,h*.42);c.rect(0,h*.76,w,h*.24);c.clip();c.drawImage(cv,0,0,w,h)}
+ c.restore()
+}
+
  const plans24=["clock train letter train letter", "mic audio page camera plant folder", "notes folder page phone", "dawn mosque dawn stars", "sun letter hands flower", "sun bottle water", "door flower chair", "drop tap water", "book phone chair", "cloud dawn cloud sun", "stars moon hills stars", "dunes cloud wind", "grass tree ripple", "drop rain ripple", "hills stars dawn", "key house door letter", "photo city camera person", "ticket ticket clock", "house window cat", "city window person", "letter page cap", "pie half quarter pie", "book page book notes", "notes map tree", "card apple card", "book clock page", "chart ruler chart", "bag phone shoe bag", "shine bottle flower bottle", "watch lamp watch", "gift paper gift", "mic audio headset", "book pen page", "photo hills sun photo", "clock page camera audio", "photo phone page", "phone window lamp", "camera audio film", "mic wall curtain", "page pen page", "phone tapScreen folder", "page screen pen", "clock notes phone", "mic audio page", "folder clock notes", "bread greens plate bread", "door coffee cup chair", "cup water coffee", "dough ruler dough", "plate cake berry", "jar jar spice", "market arch boat dusk", "road hills water falls", "train city dusk", "market hammer pot", "bag shirt bag", "coast tide coast", "door chair room window", "chair window book chair", "board lamp board", "desk notes tray", "house sun dusk", "chair plant table", "ball pass runner goal", "runner shoe camera clock", "keeper kick goal", "runner track clock", "pitch flag crowd", "track runner clock", "phone lamp page moon", "clock pen notes page", "phone hand desk", "page pen book", "desk screen window", "phone cup dawn", "coin notes chart coin", "order gift van door", "order ruler box", "coin gift chart", "jar coin jar", "page folder coin", "paper camera page map", "door hammer pot lamp", "page pen paper", "photo city sign", "camera crowd stage", "photo camera clock", "town city tower dusk", "arch vase coin vase", "train rail sign", "coin lens coin", "book pen page", "hammer pot hammer", "cloud rain river sun", "sun tree shade dusk", "pencil water pencil", "seed sprout plant", "moon sun lunar", "audio wall echo", "mic chair mic person", "book page pen mic", "mic person road", "chair clock mic", "balance coin clock", "mic chair audio", "book pen page book", "notes clock pen page", "road folder pen", "book cup page", "notes clock folder", "clock page pen", "tree rock ears bunny", "flower garden butterfly flower", "ball wheel car", "stars tree stars", "car road car", "bunny rain window", "clock alarm moon dawn", "shirt desk camera calendar", "cup jar table", "camera clock crowd", "phone chair phone", "pan pancake pan", "bridge bridge jump hills", "box lock lens lock", "clock road jump", "map wall falls", "bridge town city", "cards flip cards", "shirt jacket bag shirt", "cloth window lamp cloth", "cloth thread scarf", "phone bag zip", "cloth lamp cloth", "shoe shirt shoe", "lamp car door wheel", "bag trunk bag trunk", "phone wheel tray", "car mic door", "wheel tire wheel", "lamp oldcar car", "pen hills shade painting", "tree camera branch photo", "phone lens camera", "painting town palette", "paper shade pen", "tree sun shade", "dawn cup book road", "table chair letter gift", "cap road gate", "dawn car dusk", "table cup crowd", "gift photo letter", "paper fold star letter", "tray notes tray box", "clay pot vase", "thread weave thread", "chair hammer chair", "book thread book"]
  const verbs24={"dawn": "move the celestial light behind layered ridges and drift the clouds", "dusk": "move the celestial light behind layered ridges and drift the clouds", "sun": "move the celestial light behind layered ridges and drift the clouds", "moon": "move the celestial light behind layered ridges and drift the clouds", "lunar": "move the celestial light behind layered ridges and drift the clouds", "stars": "move the celestial light behind layered ridges and drift the clouds", "hills": "move the celestial light behind layered ridges and drift the clouds", "dunes": "move the celestial light behind layered ridges and drift the clouds", "wind": "move the celestial light behind layered ridges and drift the clouds", "cloud": "move the celestial light behind layered ridges and drift the clouds", "mosque": "uncover the entrance and illuminate the windows in sequence", "city": "uncover the entrance and illuminate the windows in sequence", "town": "uncover the entrance and illuminate the windows in sequence", "tower": "uncover the entrance and illuminate the windows in sequence", "market": "uncover the entrance and illuminate the windows in sequence", "arch": "uncover the entrance and illuminate the windows in sequence", "house": "uncover the entrance and illuminate the windows in sequence", "gate": "uncover the entrance and illuminate the windows in sequence", "door": "uncover the entrance and illuminate the windows in sequence", "window": "uncover the entrance and illuminate the windows in sequence", "wall": "uncover the entrance and illuminate the windows in sequence", "room": "uncover the entrance and illuminate the windows in sequence", "stage": "uncover the entrance and illuminate the windows in sequence", "plant": "raise a stem and unfold leaves from their joints", "seed": "raise a stem and unfold leaves from their joints", "sprout": "raise a stem and unfold leaves from their joints", "tree": "raise a stem and unfold leaves from their joints", "shade": "raise a stem and unfold leaves from their joints", "grass": "raise a stem and unfold leaves from their joints", "branch": "raise a stem and unfold leaves from their joints", "flower": "raise a stem and unfold leaves from their joints", "garden": "raise a stem and unfold leaves from their joints", "water": "send a falling stream into expanding rings and moving wave crests", "rain": "send a falling stream into expanding rings and moving wave crests", "river": "send a falling stream into expanding rings and moving wave crests", "tide": "send a falling stream into expanding rings and moving wave crests", "drop": "send a falling stream into expanding rings and moving wave crests", "tap": "send a falling stream into expanding rings and moving wave crests", "falls": "send a falling stream into expanding rings and moving wave crests", "ripple": "send a falling stream into expanding rings and moving wave crests", "coast": "send a falling stream into expanding rings and moving wave crests", "boat": "send a falling stream into expanding rings and moving wave crests", "train": "turn the spokes and track the vehicle past the foreground", "rail": "turn the spokes and track the vehicle past the foreground", "car": "turn the spokes and track the vehicle past the foreground", "van": "turn the spokes and track the vehicle past the foreground", "oldcar": "turn the spokes and track the vehicle past the foreground", "trunk": "turn the spokes and track the vehicle past the foreground", "road": "turn the spokes and track the vehicle past the foreground", "track": "turn the spokes and track the vehicle past the foreground", "bridge": "turn the spokes and track the vehicle past the foreground", "wheel": "turn the spokes and track the vehicle past the foreground", "tire": "turn the spokes and track the vehicle past the foreground", "letter": "slide the stationery into view and reveal its contents in order", "book": "slide the stationery into view and reveal its contents in order", "page": "slide the stationery into view and reveal its contents in order", "paper": "slide the stationery into view and reveal its contents in order", "notes": "slide the stationery into view and reveal its contents in order", "ticket": "slide the stationery into view and reveal its contents in order", "card": "slide the stationery into view and reveal its contents in order", "order": "slide the stationery into view and reveal its contents in order", "folder": "slide the stationery into view and reveal its contents in order", "photo": "slide the stationery into view and reveal its contents in order", "calendar": "slide the stationery into view and reveal its contents in order", "sign": "slide the stationery into view and reveal its contents in order", "painting": "slide the stationery into view and reveal its contents in order", "fold": "slide the stationery into view and reveal its contents in order", "cards": "slide the stationery into view and reveal its contents in order", "flip": "slide the stationery into view and reveal its contents in order", "pen": "pivot the tool into contact and trace a precise mark", "pencil": "pivot the tool into contact and trace a precise mark", "ruler": "pivot the tool into contact and trace a precise mark", "hammer": "pivot the tool into contact and trace a precise mark", "key": "pivot the tool into contact and trace a precise mark", "lock": "pivot the tool into contact and trace a precise mark", "lens": "pivot the tool into contact and trace a precise mark", "alarm": "advance the indicator and reveal the comparison", "clock": "advance the indicator and reveal the comparison", "watch": "advance the indicator and reveal the comparison", "coin": "advance the indicator and reveal the comparison", "pie": "advance the indicator and reveal the comparison", "half": "advance the indicator and reveal the comparison", "quarter": "advance the indicator and reveal the comparison", "chart": "advance the indicator and reveal the comparison", "balance": "advance the indicator and reveal the comparison", "map": "advance the indicator and reveal the comparison", "mic": "respond to the sound or focus cue with a moving meter and articulated controls", "audio": "respond to the sound or focus cue with a moving meter and articulated controls", "echo": "respond to the sound or focus cue with a moving meter and articulated controls", "headset": "respond to the sound or focus cue with a moving meter and articulated controls", "screen": "respond to the sound or focus cue with a moving meter and articulated controls", "phone": "respond to the sound or focus cue with a moving meter and articulated controls", "tapScreen": "respond to the sound or focus cue with a moving meter and articulated controls", "camera": "respond to the sound or focus cue with a moving meter and articulated controls", "film": "respond to the sound or focus cue with a moving meter and articulated controls", "person": "animate the stride or kick and follow the airborne ball to its landing", "crowd": "animate the stride or kick and follow the airborne ball to its landing", "runner": "animate the stride or kick and follow the airborne ball to its landing", "keeper": "animate the stride or kick and follow the airborne ball to its landing", "hand": "animate the stride or kick and follow the airborne ball to its landing", "hands": "animate the stride or kick and follow the airborne ball to its landing", "jump": "animate the stride or kick and follow the airborne ball to its landing", "pass": "animate the stride or kick and follow the airborne ball to its landing", "kick": "animate the stride or kick and follow the airborne ball to its landing", "ball": "animate the stride or kick and follow the airborne ball to its landing", "goal": "animate the stride or kick and follow the airborne ball to its landing", "pitch": "animate the stride or kick and follow the airborne ball to its landing", "flag": "animate the stride or kick and follow the airborne ball to its landing", "cup": "pour, rise or settle onto the preparation surface", "coffee": "pour, rise or settle onto the preparation surface", "jar": "pour, rise or settle onto the preparation surface", "spice": "pour, rise or settle onto the preparation surface", "bottle": "pour, rise or settle onto the preparation surface", "pot": "pour, rise or settle onto the preparation surface", "vase": "pour, rise or settle onto the preparation surface", "clay": "pour, rise or settle onto the preparation surface", "dough": "pour, rise or settle onto the preparation surface", "bread": "pour, rise or settle onto the preparation surface", "cake": "pour, rise or settle onto the preparation surface", "berry": "pour, rise or settle onto the preparation surface", "plate": "pour, rise or settle onto the preparation surface", "greens": "pour, rise or settle onto the preparation surface", "apple": "pour, rise or settle onto the preparation surface", "pan": "pour, rise or settle onto the preparation surface", "pancake": "pour, rise or settle onto the preparation surface", "board": "pour, rise or settle onto the preparation surface", "cat": "peek over the foreground and turn toward the viewer", "bunny": "peek over the foreground and turn toward the viewer", "ears": "peek over the foreground and turn toward the viewer", "butterfly": "peek over the foreground and turn toward the viewer", "rock": "peek over the foreground and turn toward the viewer", "bag": "assemble the layers, fastening the last detail at the reveal", "zip": "assemble the layers, fastening the last detail at the reveal", "box": "assemble the layers, fastening the last detail at the reveal", "gift": "assemble the layers, fastening the last detail at the reveal", "tray": "assemble the layers, fastening the last detail at the reveal", "table": "assemble the layers, fastening the last detail at the reveal", "chair": "assemble the layers, fastening the last detail at the reveal", "desk": "assemble the layers, fastening the last detail at the reveal", "lamp": "assemble the layers, fastening the last detail at the reveal", "curtain": "assemble the layers, fastening the last detail at the reveal", "shirt": "assemble the layers, fastening the last detail at the reveal", "shoe": "assemble the layers, fastening the last detail at the reveal", "jacket": "assemble the layers, fastening the last detail at the reveal", "cloth": "assemble the layers, fastening the last detail at the reveal", "thread": "assemble the layers, fastening the last detail at the reveal", "scarf": "assemble the layers, fastening the last detail at the reveal", "weave": "assemble the layers, fastening the last detail at the reveal", "cap": "assemble the layers, fastening the last detail at the reveal", "palette": "assemble the layers, fastening the last detail at the reveal", "star": "assemble the layers, fastening the last detail at the reveal", "shine": "assemble the layers, fastening the last detail at the reveal"}
 
@@ -23,7 +134,7 @@ const camera11=['Smooth medium tracking','Wide establishing shot','Macro close-u
  return item.p[4].map(([seconds,cam,ar,en,note],i,a)=>{
  const actor=list[Math.round(i*(list.length-1)/Math.max(1,a.length-1))],from=time
  time+=seconds
- return {actor,from,to:time,cam,caption:T(ar,en),note,action:actor+' — '+(verbs24[actor]||"move into frame")}
+ return {actor,from,to:time,cam,caption:T(ar,en),note,action:[29,149,111,114].includes(item.n)?"":actor+' — '+(verbs24[actor]||"move into frame")}
  })
  }
  function theatre25(c,n,t,s){
@@ -323,20 +434,26 @@ const camera11=['Smooth medium tracking','Wide establishing shot','Macro close-u
  const wrap22=(ctx,txt,max)=>{let a=[''];for(const w of words(txt)){if(ctx.measureText(a.at(-1)+' '+w).width>max&&a.at(-1))a.push(w);else a[a.length-1]=(a.at(-1)+' '+w).trim()}return a}
 
  function frame22(cv,item,t,mode='film',heading='',k=0){
-  const c=cv.getContext('2d'),W=cv.width,H=cv.height,still=mode!=='film'
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,still=mode==='tile'
   if(still)t=item.n===96?11.5:Math.min(1.4,(item.runtime||15)*.4)
   const list=storyboard(item,k),shot=list.find(s=>t<s.to)||list.at(-1)
-  const render=a=>animate24(a,item,k,shot,k===16?Math.floor(t*12)/12:t)
+  const render=a=>{
+ if([2,4,5,6].includes(k)&&item.n===samples[k])return premiere(a,k,t)
+ const idx=list.indexOf(shot),detail=idx>0&&shot.caption===list[idx-1].caption
+ a.save()
+ if(detail){const z=1.22+.06*(t-shot.from)/(shot.to-shot.from);a.translate(270*(1-z),460*(1-z));a.scale(z,z)}
+ animate24(a,item,k,shot,k===16?Math.floor(t*12)/12:t);a.restore()
+ }
   if(k>=15)film20(c,W,H,t/15,k,render)
   else if(k>=7)ink18(c,W,H,t/15,k,render)
   else{c.save();c.scale(W/540,H/960);render(c);c.restore()}
-  if(mode==='tile')return
+  if(mode==='tile'||mode==='card')return
   c.save();c.scale(W/540,H/960)
    const shade=c.createLinearGradient(0,420,0,960);shade.addColorStop(0,'transparent');shade.addColorStop(.87,'rgba(0,14,19,.91)');c.fillStyle=shade;c.fillRect(0,420,540,540)
-  c.direction=EN?'ltr':'rtl';c.textAlign='center';c.font='900 '+(still?54:40)+'px Tajawal,Arial';c.fillStyle='#fff8e8';c.shadowColor='#000';c.shadowBlur=7
+  c.direction=EN?'ltr':'rtl';c.textAlign='center';c.font='900 '+(still?54:40)+'px T,Arial';c.fillStyle='#fff8e8';c.shadowColor='#000';c.shadowBlur=7
   const s=heading||shot.caption
   let size=still?49:40,ln=wrap22(c,s,448)
-  while(ln.length>3&&size>27){size-=2;c.font='900 '+size+'px Tajawal,Arial';ln=wrap22(c,s,448)}
+  while(ln.length>3&&size>27){size-=2;c.font='900 '+size+'px T,Arial';ln=wrap22(c,s,448)}
   if(ln.length>3){const pages=Math.ceil(ln.length/3),j=Math.min(pages-1,Math.floor(pages*Math.max(0,t-shot.from)/(shot.to-shot.from)));ln=ln.slice(3*j,3*j+3)}
   
   ln.forEach((x,i)=>c.fillText(x,270,738+(i-(ln.length-1)/2)*size*1.3,460))
@@ -350,10 +467,10 @@ $('#prompts').textContent=T('البرومبتات','Prompts')
 $('#out21').textContent=T('تسجيل الخروج','Sign out')
 $('#profile21').textContent=T('دخول','Sign in')
 $('#access').textContent=pro?'✦ Pro':T('تفعيل Pro','Get Pro')
-$('#access').onclick=()=>$('#pro').showModal()
+$('#access').onclick=()=>{sessionStorage.removeItem('chosenStyle');$('#pro').showModal()}
 $('#buy').hidden=$('#code').hidden=pro
 $('#buy').textContent=T('شراء الدليل','Get the guide')
-$('#info').textContent=pro?T('نسخة Pro مفعلة','Pro is active'):T('ألصق كود Muse لفتح كل الأساليب والبرومبتات.','Enter your Muse code for all styles and prompts.')
+$('#info').textContent=pro?T('نسخة Pro مفعلة','Pro is active'):T('ألصق كود Muse لفتح كل البرومبتات.','Enter your Muse code for all styles and prompts.')
 $('#activate').textContent=pro?T('إنهاء جلسة Pro','End Pro session'):T('تفعيل','Activate')
 const url27=paid=>(paid?'/api/pro':'/')+'?lang='+document.documentElement.lang+(location.hash==='#prompts'?'#prompts':'#styles')
 $('#activate').onclick=async()=>{
@@ -362,7 +479,7 @@ $('#activate').onclick=async()=>{
  if(!pro&&!code)return $('#code').focus()
  const b=$('#activate');b.disabled=true
  try{const r=await fetch('/api/pro',{method:'POST',headers:{'X-Noor':'activation','Content-Type':'application/json'},body:JSON.stringify(pro?{logout:true}:{code})})
- if(r.ok)location.replace(url27(!pro));else $('#status').textContent=r.status===401?T('تحقق من الكود','Check your code'):T('تعذر التفعيل','Activation unavailable')
+ if(r.ok)location.replace(!pro&&sessionStorage.chosenStyle?url27(true).split('#')[0]+'#prompts':url27(!pro));else $('#status').textContent=r.status===401?T('تحقق من الكود','Check your code'):T('تعذر التفعيل','Activation unavailable')
  }catch{$('#status').textContent=T('تحقق من الاتصال','Check connection')}finally{b.disabled=false}
 }
 async function session(){try{const r=await fetch('/api/pro',{headers:{'X-Noor':'status'},cache:'no-store'});if(r.ok){const data=await r.json();if(data.active!==pro)location.replace(url27(data.active))}}catch{}}
@@ -373,32 +490,168 @@ $('#lang').textContent=T('EN','عربي')
 const main=$('main'),watch=$('#watch'),movie=$('#movie'),title=$('#title'),play=$('#play')
 let k=0,item=films[0],app='ChatGPT',category='',start=0,pos=0,raf,playing=false
 const samples=[0,37,111,141,29,149,114,127,117,39,23,89,9,112,125,135,155,86,57,87,18,60,96,145,11,93,90,129,91,53]
-function example(i){return films.find(x=>x.n===samples[i])||films[i===4?1:0]}
+const allAR=[[0, "القص الورقي السينمائي"], [4, "السينما ثلاثية الأبعاد"], [5, "أنمي سينمائي"], [2, "الرسوم القصصية"], [6, "سينما الظلال"], [1, "موشن جرافيك"], [3, "الرسم اليدوي"], [7, "فن البكسل"], [8, "كوميكس مطبوع"], [9, "خطوط النيون"], [10, "المخطط الهندسي"], [11, "حفر خشبي"], [12, "زجاج معشّق"], [13, "فيلم كلاسيكي"], [14, "تطريز بالخيوط"], [15, "سينمائي"], [16, "صلصال"], [17, "كولاج"], [18, "مجسمات"], [19, "تاريخي"], [20, "غموض"], [21, "أيزومتري"], [22, "باستيل"], [23, "فحم"], [24, "مضلعات"], [25, "حراري"], [26, "ذهب"], [27, "طباعة"], [28, "حبر"], [29, "بنفسجي"]],allEN=[[0, "Cinematic paper cut"], [4, "Cinematic 3D"], [5, "Cinematic anime"], [2, "Watercolor storybook"], [6, "Shadow cinema"], [1, "Motion graphics"], [3, "Whiteboard drawing"], [7, "Pixel art"], [8, "Halftone comics"], [9, "Neon contours"], [10, "Architectural blueprint"], [11, "Woodcut print"], [12, "Stained glass"], [13, "Vintage film"], [14, "Thread embroidery"], [15, "Cinematic realism"], [16, "Clay stop motion"], [17, "Archive collage"], [18, "Tilt-shift miniature"], [19, "Historical fresco"], [20, "Film noir"], [21, "Isometric design"], [22, "Soft pastel"], [23, "Charcoal sketch"], [24, "Low poly"], [25, "Thermal poster"], [26, "Gold foil"], [27, "Risograph"], [28, "Sumi ink"], [29, "Synthwave"]],gallery=EN?allEN:allAR,demos=[{"n": 0, "p": ["قصة قصيرة", "Short story", null, null, [[3, 2, "بقيت دقيقة واحدة", "One minute remained"], [3, 1, "وكان الرصيف فارغًا", "The platform was empty"], [3, 0, "ركضت أحمل الرسالة", "I ran with the letter"], [3, 4, "لكن القطار تحرّك", "But the train pulled away"], [3, 2, "فتحتها وقرأت اسمي", "I opened it and read my own name"]]], "g": ["story", "قصص وغموض", "Story & mystery"]}, {"n": 9, "p": ["نور وسحاب", "Light and clouds", null, null, [[2.0, 1, "", ""], [2.0, 2, "", ""], [4, 0, "", ""], [3, 4, "", ""], [4, 3, "", ""]]], "g": ["quran", "تلاوة قرآنية", "Quran recitation"]}, {"n": 39, "p": ["تحسين البرومبت", "Prompt makeover", null, null, [[2.0, 5, "كتبت اصنع مشهدًا", "I wrote make a scene"], [2.0, 2, "كتبت اصنع مشهدًا", "I wrote make a scene"], [4, 2, "حددت المكان والوقت", "I set a time and place"], [3, 0, "أضفت مسار الكاميرا", "I added a camera path"], [4, 3, "وقارنت النتيجتين", "Then compared both results"]]], "g": ["tech", "تقنية وذكاء اصطناعي", "Tech & AI"]}, {"n": 57, "p": ["جولة شقة", "Apartment tour", null, null, [[2.0, 2, "من المدخل إلى الشرفة", "From entry to balcony"], [2.0, 2, "من المدخل إلى الشرفة", "From entry to balcony"], [4, 1, "هنا منطقة الجلوس", "Here is the living area"], [3, 0, "خلفها المطبخ", "The kitchen sits behind it"], [4, 4, "وهذا الضوء آخر النهار", "This is the late afternoon light"]]], "g": ["home", "عقار وديكور", "Property & interiors"]}, {"n": 87, "p": ["مدينة عبر الزمن", "City through time", null, null, [[2.0, 2, "هنا كان سور المدينة", "Here stood the city wall"], [2.0, 2, "هنا كان سور المدينة", "Here stood the city wall"], [4, 1, "عبر الناس من هذه البوابة", "People crossed this gate"], [3, 0, "امتد السوق خلفها", "The market grew behind it"], [4, 4, "ما الذي بقي اليوم؟", "What remains today?"]]], "g": ["history", "تاريخ وحضارات", "History"]}, {"n": 93, "p": ["رحلة قطرة", "Water cycle", null, null, [[2.0, 2, "أين ذهبت القطرة؟", "Where did the drop go?"], [2.0, 2, "أين ذهبت القطرة؟", "Where did the drop go?"], [4, 1, "تبخّر الماء", "Water evaporated"], [3, 0, "تكاثف في السحب", "Condensed into clouds"], [4, 4, "وعاد مطرًا", "Returned as rain"]]], "g": ["science", "علوم وطبيعة", "Science & nature"]}, {"n": 111, "p": ["أين الأرنب؟", "Find the bunny", null, null, [[3, 2, "آثار صغيرة في الرمل", "Tiny tracks in the sand"], [3, 1, "خلف الصخرة؟", "Behind the rock?"], [3, 0, "تحركت الأوراق", "The leaves moved"], [3, 2, "شفت الأذنين؟", "See those ears?"], [3, 4, "لقيناه تحت الشجرة", "Found him under the tree"]]], "g": ["family", "أطفال وعائلة", "Kids & family"]}, {"n": 112, "p": ["ألوان الحديقة", "Garden colors", null, null, [[2.0, 1, "لنبحث عن الأحمر", "Find something red"], [2.0, 2, "لنبحث عن الأحمر", "Find something red"], [4, 0, "هذه زهرة حمراء", "Here is a red flower"], [3, 2, "وهذه فراشة صفراء", "Here is a yellow butterfly"], [4, 3, "أين الزهرة الحمراء؟", "Where is the red flower?"]]], "g": ["family", "أطفال وعائلة", "Kids & family"]}, {"n": 117, "p": ["خمس دقائق", "Five minutes", null, null, [[2.0, 2, "قلت خمس دقائق فقط", "Just five minutes"], [2.0, 2, "قلت خمس دقائق فقط", "Just five minutes"], [4, 1, "ضبطت المنبّه", "I set the alarm"], [3, 0, "أغمضت عيني", "Closed my eyes"], [4, 4, "من أطفأ الشمس؟", "Who switched off the sun?"]]], "g": ["fun", "كوميديا وترفيه", "Comedy"]}, {"n": 129, "p": ["تنسيق قطعة", "One garment", null, null, [[2.0, 2, "قميص واحد", "One shirt"], [2.0, 2, "قميص واحد", "One shirt"], [4, 1, "مع سترة للعمل", "Add a jacket for work"], [3, 0, "ومع حقيبة للنزهة", "Add a bag for a walk"], [4, 4, "أي تنسيق تفضّل؟", "Which look do you prefer?"]]], "g": ["fashion", "أزياء وجمال", "Fashion & beauty"]}, {"n": 135, "p": ["جولة سيارة", "Car walkaround", null, null, [[2.0, 2, "من المصباح الأمامي", "From the headlight"], [2.0, 2, "من المصباح الأمامي", "From the headlight"], [4, 1, "يمتد الخط إلى الجانب", "the line travels along the side"], [3, 0, "نفتح الباب", "Open the door"], [4, 4, "وهنا تفاصيل المقصورة", "Look at the cabin detail"]]], "g": ["auto", "سيارات ومركبات", "Automotive"]}, {"n": 141, "p": ["من خط إلى لوحة", "Sketch to art", null, null, [[2.0, 5, "بدأت بخط منحني", "I began with a curve"], [2.0, 2, "بدأت بخط منحني", "I began with a curve"], [4, 2, "أضفت الأفق", "Added the horizon"], [3, 0, "رسمت ظلال الجبال", "Shaded the mountains"], [4, 3, "وهذه اللوحة كاملة", "Here is the full piece"]]], "g": ["art", "فن وتصوير", "Art & photography"]}, {"n": 11, "p": ["آفاق الصحراء", "desert horizons", null, null, [[2.5, 2, "", ""], [2.5, 2, "", ""], [2.5, 0, "", ""], [2.5, 2, "", ""], [5, 1, "", ""]]], "g": ["quran", "تلاوة قرآنية", "Quran recitation"]}, {"n": 18, "p": ["البيت المهجور", "the empty house", null, null, [[2.5, 2, "من يفتح الشباك في بيت مقفل؟", "Who opens a locked window?"], [2.5, 2, "من يفتح الشباك في بيت مقفل؟", "Who opens a locked window?"], [2.5, 0, "راقبت الستارة من بعيد", "I watched the curtain"], [2.5, 2, "راقبت الستارة من بعيد", "I watched the curtain"], [5, 1, "طلع تحتها قط صغير", "A kitten slipped out"]]], "g": ["story", "قصص وغموض", "Story & mystery"]}, {"n": 23, "p": ["الخرائط الذهنية", "mind maps", null, null, [[2.5, 2, "خريطتك الذهنية صارت أصعب من الدرس؟", "Is your mind map harder than the lesson?"], [2.5, 2, "خريطتك الذهنية صارت أصعب من الدرس؟", "Is your mind map harder than the lesson?"], [2.5, 0, "اكتب سؤال في الوسط", "Start with one question"], [2.5, 2, "اكتب سؤال في الوسط", "Start with one question"], [5, 1, "وخل كل فرع جواب", "Each branch is an answer"]]], "g": ["learn", "تعليم ومذاكرة", "Education & study"]}, {"n": 29, "p": ["تصوير ساعة", "a watch shoot", null, null, [[3, 2, "ركز على الثواني", "Follow the seconds"], [3, 1, "وين اختفت العقارب؟", "Where did the hands go?"], [3, 0, "حرك الضوء للجانب", "Move the light sideways"], [3, 2, "رجعت التفاصيل", "The dial is clear"], [3, 4, "نفس الساعة، إضاءة مختلفة", "Same watch, different light"]]], "g": ["ad", "إعلانات ومتاجر", "Ads & retail"]}, {"n": 37, "p": ["مونتاج صامت", "silent editing", null, null, [[2.5, 2, "شغّل المقطع بدون صوت", "Watch it on mute"], [2.5, 2, "شغّل المقطع بدون صوت", "Watch it on mute"], [2.5, 0, "وين ضعت في القصة؟", "Where did you get lost?"], [2.5, 2, "وين ضعت في القصة؟", "Where did you get lost?"], [5, 1, "هنا بالضبط أضفت لقطة", "That is where I added a shot"]]], "g": ["creator", "صناعة المحتوى", "Creator workflow"]}, {"n": 53, "p": ["رحلة القطار", "a train trip", null, null, [[2.5, 2, "ليش اخترت المقعد العكسي؟", "Why sit facing backwards?"], [2.5, 2, "ليش اخترت المقعد العكسي؟", "Why sit facing backwards?"], [2.5, 0, "عشان أشوف المدينة وهي تبتعد", "To see the city recede"], [2.5, 2, "عشان أشوف المدينة وهي تبتعد", "To see the city recede"], [5, 1, "وهذا آخر ضوء منها", "There goes its last light"]]], "g": ["travel", "سفر وسياحة", "Travel"]}, {"n": 60, "p": ["تنظيم المكتب", "desk layout", null, null, [[2.5, 2, "رتبت المكتب ورجعت الفوضى بيوم", "My tidy desk lasted a day"], [2.5, 2, "رتبت المكتب ورجعت الفوضى بيوم", "My tidy desk lasted a day"], [2.5, 0, "راقبت وين أحط أغراضي", "I watched where things landed"], [2.5, 2, "راقبت وين أحط أغراضي", "I watched where things landed"], [5, 1, "وحطيت صينية هناك", "Then put a tray there"]]], "g": ["home", "عقار وديكور", "Property & interiors"]}, {"n": 86, "p": ["مصدر الصورة", "image provenance", null, null, [[2.5, 2, "الصورة نفسها تحت خبرين مختلفين", "Same photo, two headlines"], [2.5, 2, "الصورة نفسها تحت خبرين مختلفين", "Same photo, two headlines"], [2.5, 0, "بحثت عن أقدم نشر لها", "Find the earliest posting"], [2.5, 2, "بحثت عن أقدم نشر لها", "Find the earliest posting"], [5, 1, "وقارنت الوصفين", "Compare both captions"]]], "g": ["news", "أخبار ووثائقي", "News & documentary"]}, {"n": 89, "p": ["سكة قديمة", "an old railway", null, null, [[2.5, 2, "وش بقي من المحطة غير السكة؟", "What survived besides the rails?"], [2.5, 2, "وش بقي من المحطة غير السكة؟", "What survived besides the rails?"], [2.5, 0, "تحت الغبار لوحة صغيرة", "A sign beneath the dust"], [2.5, 2, "تحت الغبار لوحة صغيرة", "A sign beneath the dust"], [5, 1, "عليها اسم المكان", "Still bearing the station name"]]], "g": ["history", "تاريخ وحضارات", "History"]}, {"n": 90, "p": ["حكاية عملة", "a historic coin", null, null, [[2.5, 2, "قبل ما تقلب العملة دقق بحافتها", "Before flipping it, check the rim"], [2.5, 2, "قبل ما تقلب العملة دقق بحافتها", "Before flipping it, check the rim"], [2.5, 0, "هنا أثر صغير", "See that small notch?"], [2.5, 2, "هنا أثر صغير", "See that small notch?"], [5, 1, "هل يظهر في النسخة الثانية؟", "Is it on the other coin?"]]], "g": ["history", "تاريخ وحضارات", "History"]}, {"n": 91, "p": ["مخطوطة نادرة", "a manuscript", null, null, [[2.5, 2, "أغرب سطر بالمخطوطة مو في النص", "The odd line is in the margin"], [2.5, 2, "أغرب سطر بالمخطوطة مو في النص", "The odd line is in the margin"], [2.5, 0, "على الهامش ملاحظة", "A handwritten note"], [2.5, 2, "على الهامش ملاحظة", "A handwritten note"], [5, 1, "بخط مختلف عن الباقي", "In a different hand"]]], "g": ["history", "تاريخ وحضارات", "History"]}, {"n": 96, "p": ["نمو البذور", "germination", null, null, [[2.5, 2, "قبل الورقة الخضرا وش يطلع؟", "What came before the leaf?"], [2.5, 2, "قبل الورقة الخضرا وش يطلع؟", "What came before the leaf?"], [2.5, 0, "انشق غلاف البذرة", "The seed coat split"], [2.5, 2, "انشق غلاف البذرة", "The seed coat split"], [5, 1, "طلع الجذر قبل الأوراق", "The root emerged before the leaves"]]], "g": ["science", "علوم وطبيعة", "Science & nature"]}, {"n": 114, "p": ["عد النجوم", "counting stars", null, null, [[3, 2, "فوق الشجرة نجمة", "One above the tree"], [3, 1, "وعلى يمينها نجمة ثانية", "Two to the right"], [3, 0, "الثالثة أعلى شوي", "Three a little higher"], [3, 2, "والرابعة جنبها", "Four beside it"], [3, 4, "خمس نجوم بلا تكرار", "Five stars counted once"]]], "g": ["family", "أطفال وعائلة", "Kids & family"]}, {"n": 125, "p": ["سباق الزمن", "time trial", null, null, [[2.5, 2, "باقي ثانية والباب بعيد", "One second, exit too far"], [2.5, 2, "باقي ثانية والباب بعيد", "One second, exit too far"], [2.5, 0, "تركت الطريق الرئيسي", "I left the main path"], [2.5, 2, "تركت الطريق الرئيسي", "I left the main path"], [5, 1, "وقفزت من فوق الحاجز", "And jumped the barrier"]]], "g": ["game", "ألعاب وتحديات", "Gaming & challenges"]}, {"n": 127, "p": ["بناء عالم", "world building", null, null, [[2.5, 2, "كيف بدأ بناء المدينة؟", "How did the city begin?"], [2.5, 2, "كيف بدأ بناء المدينة؟", "How did the city begin?"], [2.5, 0, "بجسر بين ضفتين", "A bridge across the river"], [2.5, 2, "بجسر بين ضفتين", "A bridge across the river"], [5, 1, "والبيوت تبعت الطريق", "Houses followed the road"]]], "g": ["game", "ألعاب وتحديات", "Gaming & challenges"]}, {"n": 145, "p": ["الرسم بالفحم", "charcoal drawing", null, null, [[2.5, 2, "كيف رسمت الضوء بالفحم؟", "How do you draw light with charcoal?"], [2.5, 2, "كيف رسمت الضوء بالفحم؟", "How do you draw light with charcoal?"], [2.5, 0, "غطيت الورقة بدرجة داكنة", "Shade the page"], [2.5, 2, "غطيت الورقة بدرجة داكنة", "Shade the page"], [5, 1, "ورفعت اللون بالممحاة", "Lift highlights with an eraser"]]], "g": ["art", "فن وتصوير", "Art & photography"]}, {"n": 149, "p": ["يوم التخرج", "graduation day", null, null, [[3, 2, "قبل ما أرمي القبعة", "Before the toss"], [3, 1, "صورت طريق الجامعة", "I filmed my campus walk"], [3, 0, "أربع سنين أمر من هنا", "Four years along this path"], [3, 2, "واليوم آخر مرة", "Today was the last time"], [3, 4, "رفعتها وودعت المكان", "One toss goodbye"]]], "g": ["life", "يوميات ومناسبات", "Lifestyle & events"]}, {"n": 155, "p": ["صناعة الفخار", "pottery", null, null, [[2.5, 2, "كيف يصير الطين كوب؟", "How does clay become a cup?"], [2.5, 2, "كيف يصير الطين كوب؟", "How does clay become a cup?"], [2.5, 0, "ضغطت المنتصف مع دوران العجلة", "Press the spinning center"], [2.5, 2, "ضغطت المنتصف مع دوران العجلة", "Press the spinning center"], [5, 1, "ورفعت الجدار بالتدريج", "Lift the walls slowly"]]], "g": ["craft", "حرف ومشاريع يدوية", "DIY & crafts"]}]
+function example(i){return films.find(x=>x.n===samples[i])||demos.find(x=>x.n===samples[i])}
+function premiere(c,k,t){
+const j=Math.floor(t/3)%5,u=t/3-j,q=.5-.5*Math.cos(u*Math.PI),pi=Math.PI
+function grad(y,h,...colors){const a=c.createLinearGradient(0,y,0,h);colors.forEach((v,i)=>a.addColorStop(i/(colors.length-1),v));return a}
+function rect(x,y,w,h,v){c.fillStyle=v;c.fillRect(x,y,w,h)}
+function oval(x,y,w,h,v,a=0){c.fillStyle=v;c.beginPath();c.ellipse(x,y,w,h,a,0,7);c.fill()}
+function poly(v,...p){c.fillStyle=v;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.fill()}
+function at(x,y,s,a,fn){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);fn();c.restore()}
+function halo(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');oval(x,y,r,r,g)}
+const navy='#10192c',gold='#ffc477',white='#fff5d7',sin=Math.sin
+c.save()
+if(k===4){
+ rect(0,0,540,960,grad(0,960,'#19354a','#040913','#1d2839'))
+ let x=[270,190,320,245,270][j],z=[1.55,1.03,.89,1.64,.81][j]+.083*q
+ let light=[.84,1,.99-q*.83,.16,.09][j]
+ halo(540*light,310,490,'#8fcff877')
+ at(x,423,z,[-.5,-.24,.12,.33,.38][j]+.09*q,()=>{
+ const metal=c.createLinearGradient(-214,-90,214,50);['#203341','#d1e6ee','#5a7284','#162234','#f8fbff','#506475','#c5d6df'].forEach((v,i)=>metal.addColorStop(i/6,v))
+ for(let i=-16;i<=16;i++){rect(-106,i*35,212,33,metal);rect(-52,i*35,104,32,'#01142a66');rect(-106,i*35,212,2,'#ffffff55')}
+ rect(190,-23,40,46,metal)
+ for(let i=0;i<5;i++)oval(0,16-i*4,210,210,metal)
+ oval(0,0,193,193,navy);oval(0,0,182,182,grad(-180,186,'#225369','#060f1b','#174253'))
+ for(let i=0;i<60;i++)at(0,0,1,i*pi/30,()=>rect(-2,-178,i%5?2:6,i%5?10:26,i%5?'#adceda':gold))
+ for(let [a,h,w,v] of [[-1.02,101,11,white],[1.08,143,7,gold],[t*pi/30+2.2,162,3,'#fc663d']])at(0,0,1,a,()=>rect(-w/2,-h,w,h+26,v))
+ oval(0,0,10,10,gold);c.save();c.beginPath();c.arc(0,0,191,0,7);c.clip()
+ let dx=(1-light)*475;const a=c.createLinearGradient(-260+dx,-80,230+dx,60);['#fff0','#fffffff5','#fff0'].forEach((v,i)=>a.addColorStop(i/2,v));rect(-200,-200,400,400,a);c.restore()
+ })
+}else if(k===2){
+ rect(0,0,540,960,grad(0,900,'#8cd4ce','#ffe998','#729541'))
+ at(270,480,[1.5,1.16,1.21,1.4,1][j]+.05*q,0,()=>{
+ c.translate([120,90,-55,-85,0][j]-q*25,-[172,46,4,-32,0][j])
+ for(let i=-7;i<9;i++)oval(i*81,-85+sin(i)*40,112,160,i%2?'#80ae66':'#aac866')
+ oval(0,350,750,430,'#a0c74d');oval(-80,390,220,465,'#efd693',.2)
+ for(let i=0;i<10;i++){let y=380-i*39,x=-88+i*15+(-1)**i*20;oval(x,y,10,13,'#bb895d');for(let d=-1;d<=1;d++)oval(x+d*8,y-15+Math.abs(d)*4,3,5,'#bb895d')}
+ poly('#805039',163,48,194,-510,283,-510,242,20,318,72,195,48,130,83)
+ for(let i=0;i<12;i++)oval(210+130*sin(i),-270+80*sin(i*7),108,103,i%2?'#28775e':'#509553')
+ oval(-138,43,96,81,'#628282');oval(-148,24,80,60,'#a5b8ad')
+ if(j>=2)at(111+(j===4?-105*q:0),j===2?118-55*q:j===3?64-50*q:20-64*sin(pi*q),1,0,()=>{
+ for(let d of [-1,1]){let a=d*.18+.06*sin(6*t);oval(d*19,-78,15,51,white,a);oval(d*19,-78,7,39,'#ffae9b',a)}
+ oval(0,29,39,49,white);oval(0,-20,47,43,white)
+ for(let d of [-1,1]){oval(d*22,-21,5,7,navy);oval(d*29,-9,9,5,'#ffbeb2');oval(d*25,70,19,10,white)}
+ oval(0,-12,6,4,'#a35046')
+ })
+ for(let i=0;i<47;i++){let x=i*16-380;if(j===4&&Math.abs(x)<83)continue;oval(x,123+15*sin(i),16,60,i%2?'#387f46':'#60973a',sin(i)+.09*sin(t));if(i%4===0)oval(x,85,7,8,white)}
+ })
+}else if(k===5){
+ rect(0,0,540,960,grad(0,815,'#303675','#c97492','#ffba72','#ffe7a3'))
+ oval(347,352,85,85,'#fff5c2');halo(347,352,220,'#ffcb7266')
+ for(let i=0;i<26;i++)oval((i*73+5*t)%750-110,130+i*13,70,3+i%4,'#ffeabc55')
+ let y=505+q*12
+ for(let i=-2;i<15;i++){let x=i*52-t*3,h=50+45*sin(23*i);rect(x,y-h,53,h,'#784967');for(let m=0;m<4;m++)rect(x+9*m,y-h+10,4,8,gold)}
+ rect(0,y,540,500,grad(y,960,'#f6a56e','#723e61',navy))
+ for(let d of [-1,1])for(let i=1;i<8;i++){let z=i/7,x=270+d*z*406;rect(x,y-z*329,z*24,z*385,navy);oval(x,y-317*z,145*z,145*z,'#452751');oval(x-d*44*z,y-305*z,89*z,85*z,'#803756')}
+ for(let i=0;i<10;i++)rect(0,y+4*i*i,540,2,'#64335177')
+ if(j>0&&j<4)at(265,581,[0,.6+q*.15,1.13,1][j],0,()=>{
+ for(let d of [-1,1])rect(d*(13+7*sin(7*t)),40,11,95,navy)
+ poly(navy,-29,-41,27,-42,57+12*sin(t*4),87,-52,87);oval(0,-61,29,36,navy);rect(-21,-34,45,6,'#9f5363')
+ })
+ at(j===0?256:j===4?226+80*q:270,j===0?394:j===4?485-300*q:581-94*[0,.6+q*.15,1.13,1][j],j===0?2.9:j===4?1.5:[0,.6+q*.15,1.13,1][j],j===4?q*4:.08,()=>{
+ rect(-35,0,70,25,navy);poly('#282447',-83,0,0,-30,83,0,0,28);poly('#655289',-83,0,0,-30,83,0,0,-26)
+ at(48,8,1,sin(t*4)*.26,()=>{rect(0,0,2,47,gold);rect(-3,41,8,15,gold)})
+ })
+ for(let i=0;i<32;i++)oval((i*123+t*57)%570-10,(i*59+t*34)%880,7,3,'#ffbfaf',i+t)
+}else{
+ rect(0,0,540,960,grad(0,860,'#100d2d','#413572','#cc738a',gold))
+ for(let i=0;i<170;i++)oval(i*173%540,i*i*47%550,1,1,'#fff9')
+ let dx=34*sin(t*.34)
+ for(let i=0;i<5;i++){let x=110+80*i+dx,y=345-110*sin(i*.8),r=i<j+q?12:4
+ halo(x,y,55,'#ffd98b88');at(x,y,r,0,()=>poly(white,0,-1.55,.24,-.24,1,0,.24,.24,0,1.55,-.24,.24,-1,0,-.24,-.24))}
+ for(let m=0;m<4;m++)for(let i=-1;i<15;i++)oval(i*52+dx*m/6,690+77*m+48*sin(i*.6+m),130,150,['#493967','#302753','#201b39','#0f1029'][m])
+ at(110+dx,668,1,0,()=>{poly(navy,-19,20,-4,-233,8,-232,22,20);for(let i=0;i<6;i++)poly(navy,0,-285+i*36,-45-i*14,-175+i*36,45+i*14,-175+i*36)})
+ for(let i=0;i<18;i++)oval(i*113%540,620+82*sin(t+i),2,2,gold)
+}
+c.restore()
+}
 const put=(tag,p,label)=>{let x=document.createElement(tag);if(label!=null)x.textContent=label;p.append(x);return x}
-function motion(now){if(!playing||!watch.open)return;pos=Math.max(0,(now-start)/1000)%15;frame22(movie,item,pos,'film','',k);raf=requestAnimationFrame(motion)}
+function motion(now){if(!playing||!watch.open)return;pos=Math.max(0,(now-start)/1000)%15;$('#progress').value=pos;frame22(movie,example(view),pos,'film','',view);raf=requestAnimationFrame(motion)}
 play.onclick=()=>{cancelAnimationFrame(raf);playing=!playing;play.textContent=playing?T('إيقاف','Pause'):T('تشغيل','Play');if(playing){start=performance.now()-pos*1000;motion(performance.now())}}
-watch.onclose=()=>{playing=false;cancelAnimationFrame(raf)}
-$('#take').textContent=T('عرض البرومبت','View prompt')
-$('#take').onclick=()=>{watch.close();category=item.g[0];location.hash='prompts'}
-const observer=new IntersectionObserver(events=>events.forEach(({target,isIntersecting})=>{if(isIntersecting){target.paint();observer.unobserve(target)}}))
+const cats=[['الكل','All'],['سينمائي','Cinematic'],['ثلاثي الأبعاد','3D'],['رسوم متحركة','Animation'],['واقعي','Realistic'],['فني','Art'],['وثائقي','Documentary']]
+const groups28=[1,3,3,5,2,3,1,3,3,5,6,5,5,4,5,4,2,5,2,6,1,2,5,5,2,6,5,5,5,1]
+const desc=[
+['طبقات ورقية بعمق مسرحي','Layered paper theatre'],['إيقاع بصري يبسّط الأرقام','Rhythmic graphic cues'],['حكايات بألوان دافئة','Warm storybook illustrations'],['خطوط تتكوّن أمامك','Progressive linework'],['انعكاسات معدنية وإضاءة متحركة','Moving light on polished metal'],['ضوء الغروب وحركة الريح','Sunset and wind'],['حواف مضيئة على خلفية ليلية','Backlit silhouettes'],['عوالم ألعاب مصغرة','Retro game worlds'],['تباين قوي ونقاط طباعة','Bold halftone panels'],['ضوء ملون على خلفية داكنة','Luminous color on dark'],['تفاصيل بخطوط قياس','Measured technical lines'],['ملمس محفور وتباين حاد','Carved textures'],['مساحات لونية شفافة','Translucent panes'],['حبوب فيلم وألوان قديمة','Vintage film grain'],['نسيج بخيوط متقاطعة','Woven textures'],['تدرج لوني سينمائي','Cinematic color grading'],['حركة متقطعة كالتصوير اليدوي','Stop-motion cadence'],['قصاصات وصور متراكبة','Layered clippings'],['عالم صغير بعمق بصري','Miniature scale'],['ألوان الأرشيف الدافئة','Warm archival tones'],['ظلال تخفي التفاصيل','Details hidden in shadow'],['منظور هندسي لتوزيع المساحات','Spatial diagrams'],['تدرجات ناعمة وهادئة','Soft muted hues'],['تظليل خشن بالأبيض والأسود','Rough monochrome shading'],['أسطح هندسية متجاورة','Faceted surfaces'],['ألوان تبرز اختلاف الشدة','Color-coded intensity'],['لمعان دافئ على خلفية داكنة','Gold highlights on dark'],['ملمس ورق مطبوع','Print texture'],['تباين الحبر والورق','Ink on paper'],['ضوء بنفسجي حالم','Dreamy violet light']]
+let filter=0,query='',visible=[],activeCard,loop=0,last=0,view=0
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+function cycle(now){
+ loop=0
+ if(watch.open||document.hidden||reduced.matches||!activeCard)return
+ if(now-last>65){last=now;activeCard.draw((now/1000)%15)}
+ loop=requestAnimationFrame(cycle)
+}
+const ratios=new Map()
+function pick(){
+ activeCard=[...ratios].sort((a,b)=>b[1]-a[1])[0]?.[0]
+ if(!loop)loop=requestAnimationFrame(cycle)
+}
+document.addEventListener('visibilitychange',pick);reduced.addEventListener('change',pick)
+const observer=new IntersectionObserver(entries=>{
+ for(const e of entries){
+ const x=e.target;if(!x.isConnected)continue
+ if(e.isIntersecting&&!x.ready){x.draw(x.cover);x.ready=true}
+ if(e.intersectionRatio>.45)ratios.set(x,e.intersectionRatio);else ratios.delete(x)
+ }pick()
+},{threshold:[0,.45,.6,.8,.99]})
+function show(i){
+ view=i;pos=0;playing=false;cancelAnimationFrame(raf)
+ const v=example(i)
+ title.textContent=new Map(gallery).get(i)
+ $('#details').textContent=T(...desc[i])+' · '+T(v.g[1],v.g[2])
+ $('#take').textContent=(names.some(x=>x[0]===i)?'':'PRO · ')+T('استخدم هذا الأسلوب','Use this style')
+ if(!watch.open)watch.showModal()
+ frame22(movie,v,0,'film','',i);$('#progress').value=0
+ play.textContent=T('تشغيل','Play')
+ if(!reduced.matches)play.click()
+}
+function step(d){if(visible.length>1)show(visible[(visible.indexOf(view)+d+visible.length)%visible.length])}
+let touchY
+watch.ontouchstart=e=>touchY=e.touches[0].clientY
+watch.ontouchend=e=>{let dy=touchY-e.changedTouches[0].clientY;if(Math.abs(dy)>52)step(Math.sign(dy))}
+watch.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();step(e.key==='ArrowDown'?1:-1)}}
+watch.onclose=()=>{playing=false;cancelAnimationFrame(raf);pick()}
+$('#take').onclick=()=>{
+ watch.close()
+ if(!names.some(x=>x[0]===view)){sessionStorage.setItem('chosenStyle',view);$('#pro').showModal();return}
+ k=view;item=example(k);category=item.g[0];location.hash='prompts'
+}
+function galleryPage(){
+ const top=put('div',main);top.className='top'
+ const h=put('h1',top),search=put('input',top);search.type='search';search.placeholder=T('ابحث عن أسلوب','Search styles');search.setAttribute('aria-label',search.placeholder);search.value=query
+ const tabs=put('div',main);tabs.className='tabs'
+ const grid=put('div',main);grid.className='grid'
+ const norm=x=>x.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ً-ْ]/g,'').trim()
+ const ar=new Map(allAR),en=new Map(allEN)
+ function refresh(){
+ observer.disconnect();ratios.clear();pick();grid.replaceChildren();visible=[]
+ Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===filter))
+ for(const [i,name] of gallery){
+ if(filter&&groups28[i]!==filter||!norm(ar.get(i)+' '+en.get(i)).includes(norm(query)))continue
+ visible.push(i)
+ const b=put('button',grid);b.className='tile'
+ const cv=put('canvas',b);cv.width=270;cv.height=480;cv.cover=({2:13,4:10,5:13,6:9})[i]||1.45
+ cv.draw=t=>frame22(cv,example(i),t,'card','',i);observer.observe(cv)
+ if(![0,4].includes(i))put('small',b,'✦ PRO')
+ put('em',b,'▶  0:15')
+ put('span',b,name);put('div',b,T(en.get(i),ar.get(i)))
+ b.onclick=()=>show(i)
+ }
+ h.textContent=T('الأساليب','Styles')+' · '+visible.length
+ if(!visible.length){const reset=put('button',grid,T('لا توجد نتائج · عرض الكل','No matches · Show all'));reset.onclick=()=>{filter=0;query=search.value='';refresh()}}
+ for(const a of watch.querySelectorAll('.step'))a.hidden=visible.length<2
+ }
+ cats.forEach((pair,i)=>{const b=put('button',tabs,T(...pair));b.onclick=()=>{filter=i;refresh()}})
+ search.oninput=()=>{query=search.value;refresh()};refresh()
+}
 function render(){
  if(watch.open)watch.close()
  main.replaceChildren();observer.disconnect()
  const prompts=location.hash==='#prompts'
  $('#styles').classList.toggle('active',!prompts);$('#prompts').classList.toggle('active',prompts)
  $('#lang').href='?lang='+T('en','ar')+(prompts?'#prompts':'#styles')
- if(!prompts){
- put('h1',main,T('اختر أسلوب مقطعك','Choose a style'))
- put('p',main,T('اضغط لمشاهدة ١٥ ثانية، ثم انسخ البرومبت.','Watch a 15-second example, then copy its prompt.'))
- const grid=put('div',main);grid.className='grid'
- for(const [i,name] of names){
- const v=example(i),b=put('button',grid);b.className='tile'
- const cv=put('canvas',b);cv.width=270;cv.height=480;cv.paint=()=>frame22(cv,v,0,'tile','',i);observer.observe(cv)
- put('span',b,'▶  '+name)
- b.onclick=()=>{item=v;k=i;title.textContent=name;pos=0;watch.showModal();frame22(movie,item,0,'film','',i);play.textContent=T('تشغيل','Play');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play.click()}
- }
- if(!pro){const b=put('button',main,T('كل الأساليب مع Pro','All styles with Pro'));b.className='gold';b.style.marginTop='20px';b.onclick=$('#access').onclick}
- return}
+ ratios.clear();pick()
+ if(!prompts)return galleryPage()
  put('h1',main,T('برومبت جاهز للنسخ','Ready-to-copy prompt'))
  const filters=put('div',main);filters.className='filter'
  function choose(label,values,current,fn){const l=put('label',filters,label),s=put('select',l);for(const [v,x] of values)s.add(new Option(x,v,false,v===current));s.onchange=()=>fn(s.value)}
@@ -413,7 +666,8 @@ function render(){
  const pre=put('pre',main,text)
  b.onclick=async()=>{try{await navigator.clipboard.writeText(text);msg.textContent=T('تم النسخ','Copied')}catch{const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);msg.textContent=T('النص محدد، اختر نسخ','Text selected. Choose Copy.')}}
 }
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});render()
+if(pro&&sessionStorage.chosenStyle){const i=+sessionStorage.chosenStyle;if(names.some(x=>x[0]===i)){k=i;item=example(i);category=item.g[0]}sessionStorage.removeItem('chosenStyle')}
+addEventListener('hashchange' ,()=>{render();scrollTo(0,0)});render()
 ;(()=>{
  const account=window.noorAccount, user=account?.user,dialog=$('#account21'),trigger=$('#profile21'),status=$('#status21')
  const post=async(action,credential)=>{
