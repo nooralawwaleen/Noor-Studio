@@ -45,7 +45,7 @@ module.exports=async(req,res)=>{
   const eligible=payload.type==='Shop Order'&&
    items.some(i=>ELIGIBLE.has(String(i.direct_link_code||'')))&&
    String(payload.currency||'USD').toUpperCase()==='USD'&&
-   Number(payload.amount||0)>=7.99&&
+   Number(payload.amount||0)>=5.50&&
    typeof payload.email==='string'&&payload.email.includes('@')&&
    typeof payload.kofi_transaction_id==='string'&&payload.kofi_transaction_id.length>=5
   if(eligible){
