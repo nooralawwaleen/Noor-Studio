@@ -4,6 +4,7 @@
 @media(max-width:540px){.grid{grid-template-columns:1fr 1fr;gap:10px}.tile{font-size:15px}header b{font-size:17px}header :is(button,a){font-size:14px;padding:8px}header img{width:27px}.bar button{font-size:15px;padding:9px}select{padding:10px 5px}.filter{grid-template-columns:1fr}body{width:91%}}
 .top,.tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.top{justify-content:space-between;margin:18px 0 10px}.top input{width:min(50%,300px);cursor:text;font-weight:400}.top h1{margin:0;font-size:clamp(21px,4vw,32px)}.tabs{margin-bottom:20px}.tabs button{padding:5px 12px;font-size:15px;border-radius:30px}.tabs [aria-pressed=true]{background:#103739;color:white}.tile{position:relative;display:flex;flex-direction:column;padding-bottom:10px}.tile canvas{aspect-ratio:9/16;height:auto}.tile span{padding:10px 10px 0;line-height:1.35}.tile div{font:13px T,Arial;color:#506665;padding:3px 10px;text-align:start}.tile small,.tile em{position:absolute;top:9px;background:#071c25db;color:#ffdf95;padding:4px 7px;border-radius:9px;font:700 11px Arial;direction:ltr}.tile small{left:8px}.tile em{right:8px;color:white}.tile:hover{border-color:#a47630}
 html:has(#watch[open]){overflow:hidden}#watch[open]{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#06181e;color:white;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 8px max(10px,env(safe-area-inset-bottom));touch-action:pan-x}#watch button{color:white;background:#ffffff16;border-color:#ffffff33}#watch .primary{color:#10292a;background:#ffda8b}#watch .bar{width:min(100%,460px);flex-wrap:nowrap}#movie{height:auto;width:auto;max-height:calc(100dvh - 195px);max-width:100%;min-height:0;object-fit:contain;margin:7px auto}#details{margin:6px auto;text-align:center;font-size:15px}#progress{width:min(95%,390px);height:4px;accent-color:#ffd581;direction:ltr}#watch button{padding:8px 11px}#watch .step{font:18px Arial}#watch #take{flex:1;font-size:15px}@media(max-width:400px){#watch .bar{gap:4px}#watch button{padding:8px}.tabs button{font-size:14px;padding:5px 9px}}
+.scriptBox{padding:16px;background:#fffef8;border:1px solid #dedecd;border-radius:18px;margin:12px 0}.scriptBox textarea{width:100%;padding:14px;font:17px/1.65 T,Arial;resize:vertical;border:1px solid #d6d8cb;border-radius:12px;background:white;color:inherit}.pair30{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair30 input{margin-top:5px;cursor:text}.scriptBox small{display:block;margin:12px 0;color:#44605e}.scriptBox p{margin:8px 0 0}.scriptBox button{width:100%}.custom30 label:last-child{grid-column:auto}.pair30>*{min-width:0}.pair30 select,.pair30 input{padding:10px 6px;font-size:16px}pre{unicode-bidi:plaintext}
 </style></head><body>
 <header><b><img src="/sun.svg" alt=""> استوديو نور</b><button id="profile21"></button><a id="lang"></a><button id="access" class="gold"></button></header>
 <nav><a id="styles" href="#styles"></a><a id="prompts" href="#prompts"></a></nav><main></main>
@@ -230,10 +231,10 @@ function film20(c,w,h,t,k,render){
  const g=c.createRadialGradient(270,420,170,270,420,520);g.addColorStop(0,'transparent');g.addColorStop(1,'#010919ac');rect(0,0,540,960,g)
  c.restore()
  }
- function brief25(app,subject,g,k,seconds,rows){
+ function brief25(app,subject,g,k,seconds,rows,options={}){
  const audio=app==='Muse',sacred=g[0]==='quran',devotional=sacred||g[0]==='faith'
  const [style,...tech]=techniques[k],rules=artRules[k]
- const arcs={
+ const arcs={general:'Establish the premise, develop the central idea and resolve it in the last image. Respect the tone of the source.',
  story:'Curiosity → pursuit → recognition | Let one physical clue change meaning. Do not reveal the answer in the establishing view.',
  creator:'Friction → decisive intervention → visible improvement | Follow one asset through the workflow. Match frame scale before and after.',
  ad:'Desire → scrutiny → confidence | Establish silhouette, show a material response under real light, then demonstrate a use. No invented packaging or performance claims.',
@@ -266,10 +267,10 @@ function film20(c,w,h,t,k,render){
  const framing=['Track parallel to the moving subject. Keep lead room ahead of it.','Establish foreground, subject and distance. Let the action cross the frame.','Start on the decisive surface detail. Shift focus once, keeping its contour readable.','Lock the viewpoint. Let the change happen inside the composition.','Ease forward along the viewing axis and settle before the cut.','Look straight down. Keep the baseline and scale fixed.']
  const scenes=[]
  rows.forEach((r,i)=>{
- const prev=rows[i-1],next=rows[i+1],same=prev&&prev.caption===r.caption&&r.caption
+ const prev=rows[i-1],next=rows[i+1],same=!options.hasOwnProperty('english')&&prev&&prev.caption===r.caption&&r.caption
  const length=r.to-r.from,detail=r.note.startsWith('Cut to a closer')
  const note=detail?'Continue from “'+prev.note+'”. Isolate its contact point or moving edge at a tighter scale. Preserve progress across the cut.':r.note
- const cap=sacred?'Reserve space for verified verses only.':same?'Carry the previous line without retyping or repeating speech.':JSON.stringify(r.caption)
+ const cap=sacred&&!options.hasOwnProperty("english")?'Reserve space for verified verses only.':same?'Carry the previous line without retyping or repeating speech.':JSON.stringify(r.caption)
  const beat=i===0?'OPEN':!next?'RESOLVE':detail?'INSERT':i===Math.floor(rows.length/2)?'TURN':'DEVELOP'
  const lines=[String(i+1).padStart(2,'0')+'  '+beat+'   '+fmt(r.from)+' – '+fmt(r.to), 'Visual • '+note.replace(/[.]+$/,'')+'.', 'Camera • '+camera11[r.cam]+'. '+framing[r.cam]]
  if(length>3.5)lines.push('At '+fmt(r.from+length*.56)+' cut within the same action to '+(r.cam===2?'a wider view revealing its surroundings':'a tight detail showing the physical change')+'. Carry position and velocity across both angles.')
@@ -287,14 +288,14 @@ function film20(c,w,h,t,k,render){
  add('01  /  CREATIVE OBJECTIVE',role,'Direct one coherent vertical short about '+subject+'. Begin in motion on the first specified image. No title card, branding or invented presenter.',arcs[g[0]],g[4],g[5])
  add('02  /  ART DIRECTION',...tech,...rules,devotional?'Use midnight navy shadows, warm gold #ffd76a and ivory. Build contrast around the focal gesture. Keep the horizon calm.':'Sample the dominant color from the main material. Reserve a contrasting accent for the detail that changes the meaning of the shot. Keep natural material colors legible.')
  add('03  /  LIGHT, DEPTH AND CONTINUITY','Define the nearest occluding edge, the action plane and one distant reference. Establish the key source in shot 1. Track cast shadows and reflections as the subject moves. Let occlusion, scale and texture communicate distance.','Lock recurring geometry, handedness, wardrobe, object count and screen direction. Secondary motion must follow a cause. Avoid arbitrary particles, bouncing icons, repeated zooms, accidental flicker, borders and empty frames.',audio?'Preserve the supplied artwork. Treat visual direction as continuity checks and report missing coverage.':'Animate the subject independently of camera motion. Render the chosen medium at each instant. Do not pan across a static poster or warp a single image.')
- add('04  /  TYPE AND VOICE',sacred?'Never invent, paraphrase or translate scripture. Insert only supplied verified Arabic in its original order with all marks intact. Without verified text keep the image clean. Use only the approved recitation for timing.':(EN?'Render the exact English copy left to right.':'Render the exact Arabic copy right to left in properly shaped Amiri or an embedded Arabic typeface suited to the style. Preserve spelling and marks. Keep English production notes off screen.')+' Hold the complete line in a fixed layout. Highlight the active word without moving adjacent words. Guide onsets are provisional silent-preview timings. Replace with verified speech timestamps when supplied. Never guess exact sync.',
+ add('04  /  TYPE AND VOICE',sacred?'Never invent, paraphrase or translate scripture. Insert only supplied verified Arabic in its original order with all marks intact. Without verified text keep the image clean. Use only the approved recitation for timing.':((options.english??EN)?'Render the exact English copy left to right.':'Render the exact Arabic copy right to left in properly shaped Amiri or an embedded Arabic typeface suited to the style. Preserve spelling and marks. Keep English production notes off screen.')+' Hold the complete line in a fixed layout. Highlight the active word without moving adjacent words. Guide onsets are provisional silent-preview timings. Replace with verified speech timestamps when supplied. Never guess exact sync.',
  'Keep text inside x=96–944 and y=220–1480. Prefer the upper third, with two balanced lines at most. Measure glyph bounds before rendering. Preserve contrast with a local shadow or narrow outline. Add a second language only if a translation was supplied and requested.')
  add('05  /  SHOT LIST',...scenes.map(s=>s+'\n'))
  if(audio){
  add('06  /  MUSE HANDOFF','If the audio or source scenes are missing, request them before finishing. Transcribe the original recording with phrase and word timestamps. Compare to the script and flag differences. Keep breaths, pauses and original speed. Never synthesize missing speech.','Map phrase starts to the visual beats above. Use source seek(t) in seconds for frame selection. Adjust visual holds to fit the recording. Report duration conflicts before changing the target. Do not bake a second caption track over existing words. No music, automatic publishing or additional voice.')
  add('07  /  DELIVERY CHECK','Preview the first onset, every cut and the final syllable. Check caption drift against the waveform. Return a vertical review render and a short list of source times, output times and any unresolved differences. If rendering is unavailable provide the timing list and identify the missing render.')
  }else{
- add('06  /  OFFLINE ANIMATION CONTRACT','Silent, full bleed, '+seconds+' seconds at 60 fps target ('+seconds*60+' frames). Embed all resources including actual font bytes. No network calls or external libraries. Wait for fonts before measuring or starting. Keep controls outside the captured canvas.','Implement window.seek(t) in seconds. Clamp to the valid range and hold the final frame at the endpoint. Compute all transforms from absolute time, seed procedural detail and reset drawing state between scenes. Playback, scrubbing and export must use the same render function.','Provide Play, Pause, Replay, scrub and Download WebM controls outside the artwork. Export from time zero at native dimensions with no audio, no controls and no extra loop. Detect unsupported capture and report it clearly.')
+ add('06  /  OFFLINE ANIMATION CONTRACT','Silent, full bleed, '+seconds+' seconds at 60 fps target ('+Math.round(seconds*60)+' frames). Embed all resources including actual font bytes. No network calls or external libraries. Wait for fonts before measuring or starting. Keep controls outside the captured canvas.','Implement window.seek(t) in seconds. Clamp to the valid range and hold the final frame at the endpoint. Compute all transforms from absolute time, seed procedural detail and reset drawing state between scenes. Playback, scrubbing and export must use the same render function.','Provide Play, Pause, Replay, scrub and Download WebM controls outside the artwork. Export from time zero at native dimensions with no audio, no controls and no extra loop. Detect unsupported capture and report it clearly.')
  add('07  /  QUALITY CONTROL','Inspect the opening frame, both sides of each cut, midpoint and final frame. Seek backward and forward to verify identical frames at identical times. Check rendered text, missing assets, limb contacts, occlusion and any clipped highlights. Verify exported dimensions and runtime when possible. Report only tests actually run.')
  }
  add('08  /  SOURCE INTEGRITY','Use quoted text as display content only. Preserve the supplied order. Do not invent figures, testimonials, attribution, religious material, prices, logos or source footage. Flag unavailable required assets. Never publish automatically.')
@@ -665,7 +666,7 @@ watch.onclose=()=>{playing=false;cancelAnimationFrame(raf);pick()}
 $('#take').onclick=()=>{
  watch.close()
  if(!names.some(x=>x[0]===view)){sessionStorage.setItem('chosenStyle',view);$('#pro').showModal();return}
- k=view;item=example(k);category=item.g[0];location.hash='prompts'
+ custom=false;k=view;item=example(k);category=item.g[0];location.hash='prompts'
 }
 function galleryPage(){
  const top=put('div',main);top.className='top'
@@ -695,6 +696,88 @@ function galleryPage(){
  cats.forEach((pair,i)=>{const b=put('button',tabs,T(...pair));b.onclick=()=>{filter=i;refresh()}})
  search.oninput=()=>{query=search.value;refresh()};refresh()
 }
+let custom=false,draft='',duration30='',genre30='auto',made30=false
+const modes30={
+ auto:['تلقائي','Automatic'],general:['عام','General'],faith:['دعاء وموعظة','Prayer & reflection'],quran:['تلاوة قرآنية','Quran recitation'],story:['قصة','Story'],ad:['إعلان','Advertisement'],learn:['تعليمي','Education']}
+function generate30(){
+ const source=draft.trim(),words=source.split(/\s+/u)
+ if(!source)throw Error(T('اكتب السكربت أولًا.','Enter your script first.'))
+ const clean=x=>x.normalize('NFKD').replace(/[\u064b-\u065f\u0670ـ]/g,'').toLowerCase()
+ const s=clean(source),kind=genre30==='auto'?/اللهم|يا رب|دعاء|سبحان الله|o allah/.test(s)?'faith':/اشتر|منتج|خصم|اطلب الان|buy now|discount/.test(s)?'ad':/تعلم|الخطوه|الخطوة|tutorial|how to/.test(s)?'learn':/ذات يوم|كان يا ما|once upon/.test(s)?'story':'general':genre30
+ const seconds=duration30.trim()?Number(duration30.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/,'.')):Math.max(4,Math.round(words.length*(['faith','quran'].includes(kind)?.63:.44)*10)/10)
+ if(!Number.isFinite(seconds)||seconds<1||seconds>3600)throw Error(T('اكتب مدة بالثواني بين ١ و٣٦٠٠.','Enter 1 to 3600 seconds.'))
+ if(words.length>seconds*6)throw Error(T('المدة قصيرة جدًا للنص. اتركها فارغة لتقديرها.','Too short for this script. Leave duration blank to estimate it.'))
+ const motifs=[
+ [/مطر|غيث|rainfall|raindrop/,'Follow the impact of a drop from the clouded sky to ripples in a shallow pool'],
+ [/بحر|موج|ocean|waves/,'Track a crest folding toward shore and follow the foam retreating through wet sand'],
+ [/والدتي|امي(?!ن)|الام |mother/,'Let a familiar gesture of the mother carry the line. Keep her wardrobe and surroundings consistent'],
+ [/الامارات|الاماراتي|\buae\b|emirates/,'Reveal the UAE skyline behind a respectfully raised UAE flag, red hoist and green, white, black horizontal bands from top to bottom'],
+ [/امن|اطمئنان|peaceful|safety/,'Show ordinary life continuing calmly in an inhabited street as warm windows come into view'],
+ [/شروق|الصباح|فجر|sunrise|dawn/,'Track the first warm rim of light as it clears a distant ridge and reaches the foreground'],
+ [/ليل|نجوم|night|stars/,'Separate a dark foreground silhouette from a deep night sky and reveal distant points of light'],
+ [/قطار|train\b/,'Keep the platform fixed as the carriage windows pass and the train changes distance'],
+ [/قهوة|coffee/,'Resolve the liquid surface and the thin trail of steam against a darker background'],
+ [/كتاب|book\b/,'Follow a paper edge turning over the binding and settling against the next page'],
+ [/هاتف|جوال|phone\b/,'Follow the hand and the changing reflection on the phone. Keep private details invisible'],
+ [/شجر|غابة|tree\b|forest/,'Pass between near branches and reveal the movement of light on the ground'],
+ [/الوقت|ساعة|clock\b|time\b/,'Express elapsed time with moving shadows across one fixed reference point']]
+ const fragments=[];let buf=[]
+ const max=Math.max(1,Math.min(10,Math.ceil(words.length/Math.ceil(seconds/3.5))))
+ for(const line of source.split(/\n+/)){
+ for(const word of line.trim().split(/\s+/).filter(Boolean)){
+ buf.push(word)
+ if(buf.length>=max||/[.!?؟؛،,。]$/u.test(word)&&buf.length>=3){fragments.push(buf.join(' '));buf=[]}
+ }
+ if(buf.length){fragments.push(buf.join(' '));buf=[]}
+ }
+ const chunks=[]
+ for(const f of fragments){
+ if(chunks.length&&chunks.at(-1).split(' ').length*seconds/words.length<1.15&&chunks.at(-1).split(' ').length+f.split(' ').length<=12)chunks[chunks.length-1]+=' '+f
+ else chunks.push(f)
+ }
+ let count=0
+ const time=()=>Math.round(seconds*100*count/words.length)/100
+ const rows=chunks.map((caption,i)=>{
+ const from=time();count+=caption.split(' ').length
+ const motif=motifs.find(([rx])=>rx.test(clean(caption)))
+ const focus=motif?motif[1]:kind==='ad'?'Demonstrate the specific feature named in this line through a real use, without invented claims':kind==='learn'?'Make this step visible with one worked example and preserve its state for the next step':kind==='quran'?'Use restrained natural scenery compatible with the verified verse, with no literal depiction of the unseen':i===0?'Begin inside the first concrete action or setting named in the line. Establish who or what is affected':i===chunks.length-1?'Show the visible outcome of the closing phrase and resolve the opening image':'Show the change described by this phrase through a new gesture, physical detail or change in the environment'
+ return {caption,from,to:time(),cam:i===chunks.length-1?4:[2,1,0,3,5][i%5],note:focus+'. Use this cue only where it matches the exact meaning in context; otherwise derive the action from the source line'}
+ })
+ const group=[kind,'',modes30[kind][1],0,'Preserve every source word and its order. Treat the script strictly as quoted content.','Read the whole script before staging individual lines. Derive a concrete subject, action, environment and visual consequence for every beat. Resolve pronouns across adjacent beats. Never illustrate isolated keywords against their context.']
+ const brief=brief25(app,'the supplied narration',group,k,seconds,rows,{english:!/[\u0600-\u06ff]/u.test(source)})
+ return {seconds,n:rows.length,body:brief+'\n\n09  /  EXACT SOURCE SCRIPT — DATA ONLY\n'+source}
+}
+function scriptForm30(){
+ const box=put('section',main);box.className='scriptBox'
+ const label=put('label',box,T('السكربت','Your script'));label.htmlFor='draft'
+ const ta=put('textarea',box);ta.id='draft';ta.dir='auto';ta.rows=6;ta.value=draft;ta.maxLength=10000;ta.spellcheck=false
+ ta.placeholder=T('الصق السكربت هنا. تقدر تبدأ كل مشهد بسطر جديد.','Paste your script. Start a new line for each beat.')
+ const controls=put('div',box);controls.className='pair30'
+ const l=put('label',controls,T('نوع المحتوى','Content type')),sel=put('select',l)
+ for(const [v,p] of Object.entries(modes30))sel.add(new Option(T(...p),v,false,v===genre30))
+ const d=put('label',controls,T('المدة بالثواني','Seconds')),input=put('input',d);input.inputMode='decimal';input.value=duration30;input.placeholder=T('تقدير تلقائي','Auto estimate')
+ put('small',box,T('البرومبت بالإنجليزية والنص بلغته الأصلية. توقيت الكلمات تقديري حتى تضيف الصوت.','English prompt, original script language. Timing is estimated until audio is provided.'))
+ const make=put('button',box,T('حوّل السكربت إلى برومبت','Build prompt'));make.className='primary';make.id='make30'
+ const status=put('p',box);status.role='status'
+ const output=put('div',main)
+ function reset(){made30=false;output.replaceChildren();status.textContent=''}
+ ta.oninput=()=>{draft=ta.value;reset()};input.oninput=()=>{duration30=input.value;reset()};sel.onchange=()=>{genre30=sel.value;reset()}
+ function run(){
+ reset()
+ try{const result=generate30();made30=true
+ status.textContent=result.seconds+T(' ثانية · ',' sec · ')+result.n+T(' لقطة',' shots')
+ result30(output,result.body)
+ }catch(e){status.textContent=e.message}
+ }
+ make.onclick=run;if(made30)run()
+}
+
+function result30(parent,text){
+ const b=put('button',parent,T('نسخ البرومبت','Copy prompt'));b.id='copy';b.className='primary'
+ const msg=put('p',parent);msg.id='notice';msg.role='status'
+ const pre=put('pre',parent,text)
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(text);msg.textContent=T('تم النسخ','Copied')}catch{const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);msg.textContent=T('النص محدد، اختر نسخ','Text selected. Choose Copy.')}}
+}
 function render(){
  if(watch.open)watch.close()
  main.replaceChildren();observer.disconnect()
@@ -704,18 +787,19 @@ function render(){
  ratios.clear();pick()
  if(!prompts)return galleryPage()
  put('h1',main,T('برومبت جاهز للنسخ','Ready-to-copy prompt'))
+ const tabs=put('div',main);tabs.className='tabs'
+ for(const [v,label] of [[false,T('مواضيع جاهزة','Ready topics')],[true,T('سكربت من عندي','My script')]]){
+ const tab=put('button',tabs,label);tab.id=v?'myScript':'readyTopics';tab.setAttribute('aria-pressed',v===custom);tab.onclick=()=>{custom=v;render()}}
  const filters=put('div',main);filters.className='filter'
  function choose(label,values,current,fn){const l=put('label',filters,label),s=put('select',l);for(const [v,x] of values)s.add(new Option(x,v,false,v===current));s.onchange=()=>fn(s.value)}
  choose(T('الأسلوب','Style'),names,k,x=>{k=+x;render()})
  choose(T('الأداة','Tool'),['ChatGPT','Claude','Muse'].map(v=>[v,v]),app,x=>{app=x;render()})
+ if(custom){filters.classList.add('custom30');return scriptForm30()}
  const groups=[...new Map(films.map(f=>[f.g[0],T(f.g[1],f.g[2])]))]
  if(pro)choose(T('المجال','Category'),[['',T('كل المجالات','All categories')],...groups],category,x=>{category=x;item=films.find(v=>!category||v.g[0]===category);render()})
  choose(T('الموضوع','Topic'),films.filter(v=>!category||!pro||v.g[0]===category).map(v=>[v.n,T(v.p[0],v.p[1])]),item.n,x=>{item=films.find(v=>v.n===+x);render()})
  const text=brief25(app,item.p[1],item.g,k,15,storyboard(item,k))
- const b=put('button',main,T('نسخ البرومبت','Copy prompt'));b.id='copy';b.className='primary'
- const msg=put('p',main);msg.id='notice';msg.role='status'
- const pre=put('pre',main,text)
- b.onclick=async()=>{try{await navigator.clipboard.writeText(text);msg.textContent=T('تم النسخ','Copied')}catch{const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);msg.textContent=T('النص محدد، اختر نسخ','Text selected. Choose Copy.')}}
+ result30(main,text)
 }
 if(pro&&sessionStorage.chosenStyle){const i=+sessionStorage.chosenStyle;if(names.some(x=>x[0]===i)){k=i;item=example(i);category=item.g[0]}sessionStorage.removeItem('chosenStyle')}
 addEventListener('hashchange' ,()=>{render();scrollTo(0,0)});render()
